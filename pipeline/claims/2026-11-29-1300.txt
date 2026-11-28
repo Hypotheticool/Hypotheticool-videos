@@ -1,2 +1,2 @@
 format: story
-topic: TBD (market research)
+topic: Leo's phone caught fire under his pillow: cast story (Leo, Kai), 2 AM, charging under the pillow (Apple guide, FDNY: never under a pillow/on a bed); lithium-ion thermal runaway, >300 C/570 F (UL) > most ovens; hiss/pop, smell, smoke (NY DHSES); toxic fumes; get out, shut the door, call 911 (FDNY, Seattle FD); may reignite hours later; true twist: Galaxy Note7, ~1M US recall Sept 2016, replacements too, 1.9M total (CPSC) ~ one per Nebraskan, DOT banned it from all flights Oct 2016, two battery flaws from two makers (Samsung, Jan 2017); loops
