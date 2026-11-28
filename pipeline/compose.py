@@ -4,6 +4,7 @@ sys.path.insert(0, '/home/claude/pro')
 import numpy as np, cv2, skia
 import engine as E
 CAP_Y = float(os.environ.get('HC_CAP_Y', .62))   # captions sit just below the middle (reference style); keep subjects' faces above this line
+BLOOM = float(os.environ.get('HC_BLOOM', 1.0))   # bloom strength; lower it for bright daylight videos (white subjects/sky blow out)
 
 import re
 CFG = json.load(open(sys.argv[1]))
@@ -38,7 +39,7 @@ def bloom(img):
     small = cv2.resize(br, (img.shape[1] // 4, img.shape[0] // 4), interpolation=cv2.INTER_AREA)
     g1 = cv2.GaussianBlur(small, (0, 0), 6); g2 = cv2.GaussianBlur(small, (0, 0), 18)
     g = cv2.resize(g1 * .9 + g2 * 1.1, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
-    return np.clip(img + g * .9, 0, 255)
+    return np.clip(img + g * .9 * BLOOM, 0, 255)
 
 surf = skia.Surface(E.W, E.H); cv = surf.getCanvas()
 LBL = skia.Font(E.TF, 66)
