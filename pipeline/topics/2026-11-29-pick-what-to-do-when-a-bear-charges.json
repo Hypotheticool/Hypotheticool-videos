@@ -1,0 +1,149 @@
+{
+ "slug": "pick-what-to-do-when-a-bear-charges",
+ "title": "Pick what to do when a bear charges: run, climb a tree, play dead, or bear spray",
+ "format": "pick-a-scenario",
+ "root": "/home/claude/b3d/bear",
+ "lines": [
+  "A bear is charging. What do you do?",
+  "Pick one: run, climb a tree, play dead, or use bear spray.",
+  "Pick one, two, three or four, and comment. Think fast.",
+  "Number one, run. It's what every instinct screams.",
+  "But a grizzly can hit thirty-five miles an hour, as fast as a racehorse.",
+  "And like dogs, bears chase things that run away.",
+  "Number two, climb a tree. Also a bad idea.",
+  "Black bears are expert climbers, and grizzlies can climb too.",
+  "Number three, play dead. This one is tricky.",
+  "If a grizzly attacks you, lie flat on your stomach.",
+  "Hands behind your neck, legs spread, and keep your backpack on.",
+  "But if it's a black bear, don't play dead. Fight back, and hit its face.",
+  "Number four, bear spray. This is the winner.",
+  "Stand your ground. Many charges are bluffs: the bear veers away at the last second.",
+  "If it keeps coming, spray. It's made to stop a charging bear.",
+  "In an Alaska study, spray stopped aggressive bears ninety-two percent of the time.",
+  "Of a hundred and seventy-five people in those encounters, only three were hurt.",
+  "Guns? The same researcher found they worked only about two thirds of the time.",
+  "So don't run, don't climb, carry spray, and know your bear.",
+  "Because one day on a trail, you might hear this:"
+ ],
+ "hl": [
+  "bear",
+  "charging",
+  "run",
+  "climb",
+  "tree",
+  "dead",
+  "spray",
+  "comment",
+  "fast",
+  "instinct",
+  "grizzly",
+  "thirty-five",
+  "racehorse",
+  "dogs",
+  "chase",
+  "bad",
+  "Black",
+  "expert",
+  "too",
+  "tricky",
+  "flat",
+  "stomach",
+  "neck",
+  "spread",
+  "backpack",
+  "don't",
+  "Fight",
+  "face",
+  "winner",
+  "ground",
+  "bluffs",
+  "veers",
+  "stop",
+  "Alaska",
+  "ninety-two",
+  "three",
+  "hundred",
+  "Guns",
+  "two",
+  "thirds",
+  "know",
+  "trail",
+  "hear",
+  "Think",
+  "screams",
+  "grizzlies",
+  "last",
+  "second"
+ ],
+ "pops": true,
+ "durs": [
+  2.449,
+  4.084,
+  3.714,
+  3.384,
+  5.031,
+  3.258,
+  3.416,
+  4.051,
+  3.09,
+  3.359,
+  4.015,
+  4.478,
+  2.963,
+  5.282,
+  4.154,
+  5.423,
+  5.135,
+  5.071,
+  3.694,
+  3.069
+ ],
+ "sources": {
+  "dont_run_bears_chase": [
+   "https://www.nps.gov/subjects/bears/safety.htm",
+   "https://www.nps.gov/grte/planyourvisit/bearsafety.htm",
+   "https://www.nps.gov/articles/bearattacks.htm"
+  ],
+  "grizzly_35mph_racehorse": [
+   "https://www.nps.gov/yell/learn/yellowstone-grizzly-bear-facts.htm",
+   "https://www.popsci.com/environment/how-fast-can-a-bear-run/",
+   "https://www.nps.gov/subjects/bears/safety.htm"
+  ],
+  "both_species_climb": [
+   "https://www.nps.gov/subjects/bears/safety.htm",
+   "https://www.nps.gov/grte/planyourvisit/bearsafety.htm",
+   "https://www.nps.gov/yell/learn/yellowstone-grizzly-bear-facts.htm"
+  ],
+  "grizzly_play_dead_position_pack": [
+   "https://www.nps.gov/subjects/bears/safety.htm",
+   "https://www.nps.gov/articles/bearattacks.htm",
+   "https://www.nps.gov/grte/planyourvisit/bearsafety.htm"
+  ],
+  "black_bear_fight_face": [
+   "https://www.nps.gov/subjects/bears/safety.htm",
+   "https://www.nps.gov/articles/bearattacks.htm"
+  ],
+  "stalking_or_tent_fight_any_bear": [
+   "https://www.nps.gov/subjects/bears/safety.htm",
+   "https://www.nps.gov/articles/bearattacks.htm"
+  ],
+  "bluff_charges_common_veer": [
+   "https://www.nps.gov/articles/bearattacks.htm",
+   "https://www.nps.gov/subjects/bears/safety.htm",
+   "https://www.nps.gov/grte/planyourvisit/bearsafety.htm"
+  ],
+  "spray_made_to_stop_charging_bear": [
+   "https://www.nps.gov/subjects/bears/safety.htm",
+   "https://www.nps.gov/grte/planyourvisit/bearsafety.htm"
+  ],
+  "alaska_92pct_175_people_3_hurt": [
+   "https://news.byu.edu/news/byu-study-shows-bear-pepper-spray-viable-alternative-guns-deterring-bears",
+   "https://www.cbc.ca/technology/story/2008/03/26/bearspray.html",
+   "https://www.nationalgeographic.com/animals/article/150925-grizzly-bears-attacks-science-animals-bear-spray"
+  ],
+  "guns_67pct": [
+   "https://news.byu.edu/news/byu-study-shows-bear-pepper-spray-viable-alternative-guns-deterring-bears",
+   "https://www.cbc.ca/technology/story/2008/03/26/bearspray.html"
+  ]
+ }
+}

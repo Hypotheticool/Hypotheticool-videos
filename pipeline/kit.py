@@ -1274,3 +1274,156 @@ def hippo(gape_deg=0.0, name='hippo', stride=0.0, submerge=None, wet=True, head_
     for o in (body, up, lo): smooth(o, 1)
     bpy.context.view_layer.update()
     return root, {'jaw': jaw, 'legs': legs, 'mouth': root.matrix_world @ Vector((2.45, 0, .92))}
+
+# ---------------------------------------------------------------- bears (procedural, reusable): grizzly / brown bear and American black bear
+def mat_bear_hair(name, melanin=.8, tip_melanin=.55, redness=.6, rough=.35, random=.25):
+    """Principled Hair (melanin model) whose tips get lighter (grizzled silver-tipped guard hairs on a grizzly)"""
+    m = bpy.data.materials.new(name); nt, N, L = nodes(m); o = N.new('ShaderNodeOutputMaterial')
+    h = N.new('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'MELANIN'
+    h.inputs['Melanin Redness'].default_value = redness; h.inputs['Roughness'].default_value = rough; h.inputs['Random Color'].default_value = random
+    h.inputs['Random Roughness'].default_value = .2
+    hi = N.new('ShaderNodeHairInfo'); mr = N.new('ShaderNodeMapRange'); L.new(hi.outputs['Intercept'], mr.inputs['Value'])
+    mr.inputs['From Min'].default_value = .55; mr.inputs['From Max'].default_value = 1.0; mr.inputs['To Min'].default_value = melanin; mr.inputs['To Max'].default_value = tip_melanin
+    L.new(mr.outputs[0], h.inputs['Melanin']); L.new(h.outputs[0], o.inputs['Surface']); return m
+
+def _bear_fur(ob, hmat, count, length, align=(-.55, 0, -.25), seed=0, children=22, clump=.25):
+    """static particle hair combed toward the tail and down (object_align_factor), clumped children for a furry silhouette"""
+    ob.data.materials.append(hmat); slot = len(ob.data.materials)
+    ps = ob.modifiers.new('fur', 'PARTICLE_SYSTEM'); s = ps.particle_system.settings; ps.particle_system.seed = seed
+    s.type = 'HAIR'; s.use_advanced_hair = True; s.count = count; s.emit_from = 'FACE'; s.use_emit_random = True
+    f_ = length / 2.0; s.normal_factor = f_; s.object_align_factor = tuple(a * f_ for a in align); s.material = slot
+    s.child_type = 'INTERPOLATED'; s.rendered_child_count = children; s.child_length = .85; s.child_length_threshold = .3
+    s.clump_factor = clump; s.roughness_1 = .012; s.roughness_2 = .02; s.roughness_endpoint = .01; s.kink = 'NO'
+    s.root_radius = .9; s.tip_radius = .0; s.radius_scale = .0025; s.display_step = 3; s.render_step = 3; s.hair_step = 4
+    return ps
+
+def bear(kind='grizzly', pose='stand', gape=0.0, name=None, fur=True, head_yaw=0.0, head_pitch=0.0, stride=0.0, scale=1.0, fur_mul=1.0):
+    """an adult bear at real size (1 unit = 1 m), facing +X, feet on z=0.
+    kind='grizzly' (Ursus arctos): ~2.0 m nose to tail, ~1 m at the shoulder hump, dished (concave) face, short round ears, long pale
+      front claws (~5-10 cm), brown fur with silver/blond-tipped guard hairs.
+    kind='black' (Ursus americanus): smaller (~1.6 m), no hump (rump as high as the shoulders), straight 'Roman' profile, taller pointed ears,
+      short dark curved claws, black fur with a tan muzzle.
+    pose: 'stand' (all fours), 'gallop' (charging, front legs reaching, back legs pushing), 'climb' (body up a vertical trunk at +X),
+      'sniff' (head low). gape 0..1 opens the jaw. Returns (root, info dict with 'head', 'jaw', 'nose' world point, 'eye')."""
+    G = kind == 'grizzly'; nm = name or kind
+    root = link(bpy.data.objects.new(nm, None)); k_ = .82 if not G else 1.0
+    base = (.13, .075, .04) if G else (.012, .011, .011)
+    skin = mat_principled(f'{nm}_skin', base, .8)
+    hm = mat_bear_hair(f'{nm}_hair', .86, .45, .55, .38, .3) if G else mat_bear_hair(f'{nm}_hair', 1.0, .92, .3, .3, .1)
+    hm_face = mat_bear_hair(f'{nm}_hairf', .84, .5, .55, .4, .25) if G else mat_bear_hair(f'{nm}_hairf', 1.0, .9, .3, .3, .1)
+    hm_muz = mat_bear_hair(f'{nm}_hairm', .8, .5, .55, .4, .2) if G else mat_bear_hair(f'{nm}_hairm', .5, .42, .85, .45, .15)   # black bear: tan muzzle
+    muzzle = mat_principled(f'{nm}_muz', (.1, .06, .035) if G else (.28, .17, .08), .7)
+    dark = mat_principled(f'{nm}_dark', (.006, .005, .005), .45, coat=.15)
+    claw = mat_principled(f'{nm}_claw', (.55, .47, .36) if G else (.03, .025, .02), .35, coat=.4)
+    gum = mat_pbr('organ', f'{nm}_mouth'); gum.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.42, .12, .13, 1)
+    tooth = mat_principled(f'{nm}_tooth', (.85, .8, .68), .35, coat=.3)
+    # ---- body loft: (x, half-height up, down, half-width, center z)
+    if G: B = [(-0.9, 0.04, 0.04, 0.04, 0.82), (-0.84, 0.2, 0.2, 0.22, 0.82), (-0.68, 0.25, 0.25, 0.31, 0.8), (-0.38, 0.25, 0.26, 0.34, 0.81), (-0.04, 0.27, 0.26, 0.35, 0.83),
+               (0.22, 0.36, 0.26, 0.33, 0.84), (0.42, 0.33, 0.24, 0.28, 0.87), (0.56, 0.23, 0.19, 0.2, 0.91), (0.66, 0.18, 0.16, 0.17, 0.92)]
+    else: B = [(-0.76, 0.04, 0.04, 0.04, 0.76), (-0.7, 0.2, 0.19, 0.2, 0.76), (-0.56, 0.25, 0.23, 0.26, 0.75), (-0.28, 0.24, 0.24, 0.28, 0.75), (0.0, 0.23, 0.24, 0.28, 0.75),
+               (0.24, 0.23, 0.23, 0.26, 0.76), (0.4, 0.21, 0.2, 0.21, 0.78), (0.52, 0.16, 0.16, 0.15, 0.81), (0.6, 0.13, 0.13, 0.13, 0.82)]
+    body = _loft(f'{nm}_body', list(range(len(B))), [b[0] for b in B], [b[1] for b in B], [b[2] for b in B], [b[3] for b in B], [b[4] for b in B], 0, 2 * math.pi, 40)
+    body.data.materials.append(skin); body.parent = root
+    # ---- head (pivot at the neck end), upper part + lower jaw
+    hx, hz = B[-1][0] - .1, B[-1][4] + (.04 if G else .05)
+    head = link(bpy.data.objects.new(f'{nm}_head', None), root); head.location = (hx, 0, hz)
+    if G: Hd = [(0, .19, .15, .2, 0), (.08, .23, .15, .24, .03), (.16, .2, .14, .21, .02), (.22, .13, .12, .14, -.03), (.28, .105, .1, .11, -.045),
+                (.33, .095, .09, .095, -.05), (.36, .05, .05, .06, -.05), (.37, .012, .012, .02, -.05)]
+    else: Hd = [(0, .15, .13, .16, 0), (.09, .17, .13, .18, .02), (.17, .145, .12, .15, 0), (.25, .11, .105, .11, -.015), (.32, .09, .088, .088, -.03),
+                (.38, .078, .074, .076, -.04), (.42, .045, .045, .05, -.045), (.432, .012, .012, .014, -.045)]
+    up = _loft(f'{nm}_upper', list(range(len(Hd))), [h[0] for h in Hd], [h[1] for h in Hd], [h[1] for h in Hd], [h[3] for h in Hd], [h[4] for h in Hd], -.08, math.pi + .08, 32)
+    up.data.materials.append(skin); up.parent = head; _outward(up)
+    jx = .12; jaw = link(bpy.data.objects.new(f'{nm}_jaw', None), head); jaw.location = (jx, 0, -.02)
+    lo = _loft(f'{nm}_lower', list(range(len(Hd))), [h[0] - jx for h in Hd], [h[2] * .9 for h in Hd], [h[2] * .9 for h in Hd], [h[3] * .9 for h in Hd], [h[4] + .02 for h in Hd],
+               math.pi - .08, 2 * math.pi + .08, 32)
+    lo.data.materials.append(skin); lo.parent = jaw; _outward(lo)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1); mi = bpy.context.object; mi.parent = head
+    mi.location = (Hd[2][0], 0, Hd[2][4] - .03); mi.scale = (.13, Hd[2][3] * .7, .03 + .05 * gape); mi.data.materials.append(gum)
+    tip = Hd[-2]
+    def tooth_(par, loc, ln, r, down=True):
+        bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=r, radius2=r * .15, depth=ln); t = bpy.context.object; t.parent = par
+        t.location = loc; t.rotation_euler = (math.pi if down else 0, 0, 0); t.data.materials.append(tooth); return t
+    for sd in (-1, 1):
+        tooth_(head, (tip[0] - .03, sd * tip[3] * .62, tip[4] - .055), .05, .011)                   # upper canines
+        tooth_(jaw, (tip[0] - jx - .045, sd * tip[3] * .55, tip[4] + .02 - .035), .04, .01, False)   # lower canines
+        for q in range(3): tooth_(head, (tip[0] - .09 - q * .035, sd * tip[3] * .8, tip[4] - .05), .02, .008)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=.08); tg = bpy.context.object; tg.parent = jaw
+    tg.location = (.15, 0, -.035); tg.scale = (1.6, .7, .3); tg.data.materials.append(gum)
+    # nose pad, eyes, ears, muzzle
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.045); ns = bpy.context.object; ns.parent = head
+    ns.location = (Hd[-1][0] - .005, 0, Hd[-1][4] + .02); ns.scale = (.8, 1.1, .8); ns.data.materials.append(dark); smooth(ns, 1)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=.085); mz = bpy.context.object; mz.parent = head
+    mz.location = (Hd[-4][0] + .02, 0, Hd[-4][4] - .01); mz.scale = (1.25, .92, .85); mz.data.materials.append(muzzle); smooth(mz, 1)
+    eyes = []
+    for sd in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.022); e = bpy.context.object; e.parent = head
+        e.location = (.18 if G else .2, sd * (.11 if G else .1), .1 if G else .08); e.data.materials.append(dark); eyes.append(e)
+        if G: bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=.055)
+        else: bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=.06)
+        ea = bpy.context.object; ea.parent = head
+        ea.location = (.04, sd * (.16 if G else .11), .24 if G else .19); ea.scale = (.55, 1.15, 1.05 if G else 1.35)
+        ea.rotation_euler = (sd * math.radians(-25 if G else -12), 0, 0); ea.data.materials.append(skin); smooth(ea, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=.035); ei = bpy.context.object; ei.parent = ea; ei.location = (.03, 0, 0); ei.scale = (.4, .7, .75)
+        ei.data.materials.append(dark)
+    jaw.rotation_euler = (0, math.radians(38 * gape), 0)
+    # ---- legs: (name, hip/shoulder pivot, upper length, lower length, radius top, radius bottom, front?)
+    legs = {}
+    fr = (.36 if G else .32); bk = (-.66 if G else -.56)
+    for key_, lx, ly, front in (('fl', fr, .2, True), ('fr', fr, -.2, True), ('bl', bk, .2, False), ('br', bk, -.2, False)):
+        pz = (.86 if G else .78) if front else (.8 if G else .74)
+        piv = link(bpy.data.objects.new(f'{nm}_{key_}', None), root); piv.location = (lx, ly * k_, pz)
+        L1, L2 = (pz * .5, pz * .5)
+        r0 = (.12 if G else .1) if front else (.15 if G else .12)
+        bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=r0 * .75, radius2=r0, depth=L1); u = bpy.context.object; u.parent = piv; u.location = (0, 0, -L1 / 2)
+        u.data.materials.append(skin); smooth(u, 1)
+        knee = link(bpy.data.objects.new(f'{nm}_{key_}_k', None), piv); knee.location = (0, 0, -L1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=r0 * .78); kj = bpy.context.object; kj.parent = knee; kj.data.materials.append(skin); smooth(kj, 1)
+        bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=r0 * .62, radius2=r0 * .75, depth=L2); lw = bpy.context.object; lw.parent = knee; lw.location = (0, 0, -L2 / 2)
+        lw.data.materials.append(skin); smooth(lw, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=r0 * .72); pw = bpy.context.object; pw.parent = knee
+        pw.location = (.03 if front else .07, 0, -L2 + .02); pw.scale = (1.4 if front else 2.0, 1.05, .45); pw.data.materials.append(skin); smooth(pw, 1)
+        if front:
+            for q in range(5):
+                a = math.radians(-40 + q * 20); cl = .09 if G else .035
+                bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=.012, radius2=.002, depth=cl); c_ = bpy.context.object; c_.parent = knee
+                c_.location = (.03 + r0 * .95 + cl * .4, r0 * .55 * math.sin(a), -L2 + .0); c_.rotation_euler = (0, math.radians(100 if G else 125), 0)
+                sd_ = c_.modifiers.new('bend', 'SIMPLE_DEFORM'); sd_.deform_method = 'BEND'; sd_.angle = .5 if G else 1.1; sd_.deform_axis = 'Y'
+                c_.data.materials.append(claw)
+        legs[key_] = (piv, knee, (u, lw, pw))
+    # tail stub
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=.05); tl = bpy.context.object; tl.parent = root; tl.location = (B[0][0] + .02, 0, B[0][4] + .1); tl.data.materials.append(skin)
+    # ---- pose
+    R = math.radians
+    def leg(k, a, b): legs[k][0].rotation_euler = (0, R(a), 0); legs[k][1].rotation_euler = (0, R(b), 0)
+    if pose == 'stand':
+        s = stride; leg('fl', -12 * s, 8 * s); leg('fr', 12 * s, -4 * s); leg('bl', 14 * s, -6 * s); leg('br', -14 * s, 10 * s)
+    elif pose == 'gallop':   # charging: front legs reaching forward, back legs pushing, body pitched slightly down at the front
+        leg('fl', -38, 22); leg('fr', -8, 28); leg('bl', 22, -18); leg('br', 42, -32); root.rotation_euler = (0, R(6), 0); head_pitch = head_pitch + 14
+    elif pose == 'sniff':
+        leg('fl', -8, 8); leg('fr', 6, -4); leg('bl', 4, 0); leg('br', -6, 6); head_pitch = head_pitch - 38
+    elif pose == 'climb':   # body vertical against a trunk at +X; forelegs hugging up, hind legs pushing
+        root.rotation_euler = (0, R(-82), 0); leg('fl', -150, 40); leg('fr', -120, 60); leg('bl', -70, 50); leg('br', -40, 60); head_pitch = head_pitch + 50
+        for k in ('fl', 'fr'): legs[k][0].rotation_euler = (R(25 if k == 'fl' else -25), R(-150 if k == 'fl' else -120), 0)
+    head.rotation_euler = (0, R(-head_pitch), R(head_yaw))
+    if fur:
+        n = fur_mul; ln = .05 if G else .042
+        _bear_fur(body, hm, int(5200 * n), ln * 1.2, (-.9, 0, -.2), 1, clump=.3)
+        _bear_fur(up, hm_face, int(1300 * n), ln * .38, (-1.2, 0, .2), 2, clump=.15)
+        _bear_fur(lo, hm_face, int(500 * n), ln * .45, (-.7, 0, -.3), 3, clump=.15)
+        for k, (piv, knee, ms) in legs.items():
+            for j, m_ in enumerate(ms[:2]): _bear_fur(m_, hm, int(700 * n), ln * .55, (0, 0, -1.2), 10 + j, clump=.35)
+        _bear_fur(mz, hm_muz, int(400 * n), ln * .25, (.6, 0, -.3), 20, clump=.1)
+        for o in eyes: pass
+    for o in (body, up, lo): smooth(o, 1)
+    root.scale = (scale, scale, scale)
+    bpy.context.view_layer.update()
+    nose_w = ns.matrix_world.translation.copy(); eye_w = eyes[0].matrix_world.translation.copy()
+    return root, {'head': head, 'jaw': jaw, 'legs': legs, 'nose': nose_w, 'eye': eye_w}
+
+def _outward(ob, center_offset=(0, 0, 0)):
+    """flip faces whose normal points toward the mesh centroid (open lofts)"""
+    from mathutils import Vector as _V
+    me = ob.data; c = sum((v.co for v in me.vertices), _V()) / max(1, len(me.vertices)) + _V(center_offset)
+    for p in me.polygons:
+        if p.normal.dot(p.center - c) < 0: p.flip()
+    me.update()
