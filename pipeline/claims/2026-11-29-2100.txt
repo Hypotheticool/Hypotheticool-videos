@@ -1,3 +1,4 @@
 format: pick-a-scenario
 topic: Pick what to do when a bear charges: run, climb a tree, play dead, bear spray (NPS: never run, 35-40 mph; both species climb; play dead only for a grizzly attack, fight a black bear; bluff charges common; bear spray stopped 92% of aggressive bears, 3 of 175 hurt; guns ~67%; spray wins)
 status: made 2026-11-29 ~6:20 AM ET; video videos/2026-11-29-pick-what-to-do-when-a-bear-charges.mp4 (79.1 s)
+scheduled: Metricool 2026-11-29 21:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=-1052890779402155235
