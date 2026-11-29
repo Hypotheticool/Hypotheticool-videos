@@ -8,6 +8,8 @@ BLOOM = float(os.environ.get('HC_BLOOM', 1.0))   # bloom strength; lower it for 
 
 import re
 CFG = json.load(open(sys.argv[1]))
+# per-topic caption style (mystery format: top of frame, ALL CAPS, like the user's 3rd reference)
+CAP_Y = float(CFG.get('cap_y', CAP_Y)); E.CAP_UPPER = bool(CFG.get('cap_upper', E.CAP_UPPER))
 ROOT = CFG['root']; FPS = 24; XF = 0.35
 DURS = CFG['durs']; LINES = CFG['lines']
 HL = {re.sub(r'[^A-Z0-9-]', '', h.upper()) for h in CFG['hl']}

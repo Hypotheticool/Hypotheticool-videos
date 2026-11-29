@@ -1,9 +1,9 @@
 # Hypotheticool Short formats
 
-Every Short is one of four formats. Store the format in the topic JSON as `"format": "story" | "what-if" | "would-you-rather" | "pick-a-scenario"`. **story** = a cartoon-cast story (STORY MODE below); the other three are **fact videos** (HOUSE STYLE, no cast needed). Older topic files with no `format` field count as `what-if`.
+Every Short is one of five formats. Store the format in the topic JSON as `"format": "story" | "mystery" | "what-if" | "would-you-rather" | "pick-a-scenario"`. **story** = a cartoon-cast science story (STORY MODE below); **mystery** = an original fictional mystery story (MYSTERY MODE below, the user's 3rd reference); the other three are **fact videos** (HOUSE STYLE, no cast needed). Older topic files with no `format` field count as `what-if`.
 
 ## Rotation (Shorts only; the weekly long video is always What If)
-Repeat this 6-step cycle (half stories, half fact videos): **story → what-if → story → would-you-rather → story → pick-a-scenario**.
+Repeat this 7-step cycle (added 2026-11-29: mystery stories): **story → what-if → mystery → would-you-rather → story → pick-a-scenario → mystery**. Older claims/topics written under the previous 6-step cycle: find the latest format and continue from that format's FIRST position in this new cycle.
 **Part 2s:** when a story's topic json has `"cliffhanger": true`, the NEXT story slot makes its Part 2 (same `series`, `part` + 1, same cast and set, a 1-line "Previously…" recap, then the payoff). It's still 60–90 s, still accurate, and it can end on another cliffhanger for a Part 3 (max 3 parts), otherwise it resolves. Story topic jsons carry `"series": "<slug of part 1>"`, `"part": N`, `"cliffhanger": true|false`. Titles: "... (Part 2)".
 Special posts (claim/topic format starting with `special-`, e.g. a trending-event special the user asked for) are SKIPPED when working out the rotation. To find the next format, sort the Short topic files in `pipeline/topics/` and the claims in `pipeline/claims/` by post date/time and take the latest one that has a format (a claim file's first line can start with `format: <name>`). Then use the next step of the cycle. If two runs collide on the same slot, the claim file decides.
 
@@ -21,6 +21,21 @@ Study pipeline/reference/story_ref_*.jpg. Copy the techniques, never the story, 
 - **Captions:** 1–2 words, white with a heavy dark outline and the key word highlighted, placed just below the middle of the frame (compose.py CAP_Y = 0.62). Keep faces and key action above that line.
 - **Ending:** end on a twist that loops back into line 1, or on a cliffhanger with on-screen "PART 2?" (set `"cliffhanger": true`; the next story slot continues it). Viewers should feel they must follow to see what happens.
 - **Titles:** story-style, e.g. "The Sun went out at 8:12 AM 🌑" / "... (Part 2)", plus #shorts. Hashtags include #story #whatif #shorts #science.
+
+## MYSTERY MODE (format: mystery): the user's 3rd reference ("Roll Call", a viral animated mystery Short, 2026-11-29)
+Study what made it work; copy the techniques, NEVER its story, building, characters, names or visuals. Original stories only. This is FICTION: no fact sourcing needed for the plot, but any real-world fact it mentions must still be true, and it must never be presented as a true story (description says "An original fictional story.").
+- **Premise: an ordinary place with a strange daily system.** One location everyone knows (apartment block, night bus, motel, school, lighthouse, hospital ward, ferry), a routine that repeats every day with NUMBERS (a board of lights for every flat, a roll-call sheet, a 7:00 AM buzz, a count of passengers, room keys on hooks). Told first person by someone who lives in it ("I've lived in flat 23 for six years.").
+- **The rule, then the break.** First 15 s: show how the system always works. Then one day it changes: a light doesn't come on, a number is crossed off, the count is one short. Everything after is the narrator noticing more.
+- **A clue every 5–8 s.** Small sensory details that stack up: knocking at night, a buzz, rain, footsteps, a whisper through a vent, a name on a list, a door with planks across it. Each clue gets its own close-up shot.
+- **One unexplained figure** (e.g. a caretaker in a hazmat suit, a conductor nobody has seen the face of). Never fully explained; seen through a peephole, at the end of a corridor, at a window.
+- **Twist + loop.** The last 10 s reveal what was really going on and reframe the opening; the final line flows straight back into line 1 (the reference opens and ends on the same two words). Or end on a cliffhanger and use the Part 2 rules.
+- **Tone:** eerie and tense, not gory. No blood, injuries or violence on screen; implied only. Fine for a general audience (still madeForKids false).
+- **Voice:** one narrator (am_puck), first person, short plain sentences, past tense. At most 2–4 short dialogue lines with @voice tags. Same pronunciation rules.
+- **Visuals (our own cast and sets in kit.py, never Roblox/game assets):** rainy night exterior establishing shot (volume_cloud/rain particles, wet street lamps), then moody interiors: cold green corridors with flickering strip lights vs warm lamp-lit rooms, a dark-blue night palette. The numbered motif prop (light board, list, clock) gets repeated extreme close-ups that change as the story escalates (lights going out one by one). POV shots (peephole fisheye, under-door gap, through rain on glass), slow push-ins, whip-pans between beats. A new shot every 1.5–2.5 s. Use the recurring cast (kai/leo/mia/nora) as residents with set_expr reactions.
+- **Captions:** TOP of the frame, ALL CAPS, 1–2 words, white with a heavy dark outline, key words highlighted. Set `"cap_y": 0.12, "cap_upper": true` in the topic json. Keep overlays out of the top 20% (use the middle/lower half), and skip badges: the story carries it.
+- **Length:** 60–90 s like every Short (the reference ran ~2:25; if a story needs more, split it with the Part 2 rules instead of going over 90 s).
+- **Market research:** same table rule: 10+ recent animated mystery/creepy story Shorts with views and views/day; pick the premise type (place + system) that's winning, then write an original story.
+- **Title:** short ominous phrase + emoji + #shorts, e.g. "The 7 AM count was one short 🚪 #shorts", "... (Part 2)". Hashtags: #story #mystery #shorts #animation #creepy. Description starts with the hook and includes "An original fictional story."
 
 ## HOUSE STYLE: the user's reference video (applies to EVERY Short, all formats; overrides older "calm pacing / one cut per scene" rules)
 The user showed a reference Short they love (a story-explainer about the Titan sub implosion). It's the target for animation, speed, detail and facts. Copy its *techniques*, never its script, visuals or topic.
@@ -97,7 +112,7 @@ When counting posts for the monthly cap or the 2-a-day cap, ignore Metricool pos
 - ACCURACY IS #1. Every claim is backed by at least two reputable sources (NASA, ESA, NOAA, USGS, universities, peer-reviewed summaries, major science outlets). Hedge where the science is uncertain. Options must be real-science hypotheticals, never made-up "facts".
 - Hook first (line 1 = punchy true payoff under 8 words over the most dramatic shot), seamless loop (the last line flows back into line 1 and the last shot matches the first), calm pacing (at most one camera cut per scene), the same voice and pace, and 3D scenes built with kit.py.
 - The last scene carries `{"type":"cta"}`. Never put `cta` in the same scene as `choice` or `options`, because they share the top of the frame.
-- Captions stay in the lower third, so overlays only use the top ~25% and the middle.
+- Captions sit just below the middle (mystery: at the top, see MYSTERY MODE), so overlays only use the free part of the frame.
 
 ## what-if
 18–26 lines, 60–90 s. As before: line 2 asks "What if…?", then explains what would really happen. CTA uses the default text. Titles keep the "What if" framing. Hashtags include #whatif #shorts.
