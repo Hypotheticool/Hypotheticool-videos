@@ -82,7 +82,8 @@ def frame(T):
             cv.drawString(ov['text'], x - w / 2, y, lf, E.P(E.C(r, g, b, 255 * a)))
         elif ov['type'] == 'cta':   # loop-friendly call to action at the top of the last scene (no spoken outro)
             f1, f2 = skia.Font(E.TF, 58), skia.Font(E.TF, 74)
-            for txt, f, yy, col in [(ov.get('text', 'FOLLOW FOR MORE WHAT IFS'), f1, E.H * .1, (255, 222, 40)), ('@HypotheticoolHQ', f2, E.H * .1 + 84, (255, 255, 255))]:
+            cy = E.H * ov.get('y', .1)   # optional y (mystery: captions sit at the top, so the CTA moves down)
+            for txt, f, yy, col in [(ov.get('text', 'FOLLOW FOR MORE WHAT IFS'), f1, cy, (255, 222, 40)), ('@HypotheticoolHQ', f2, cy + 84, (255, 255, 255))]:
                 w = f.measureText(txt)
                 cv.drawString(txt, E.W / 2 - w / 2, yy, f, E.P(E.C(0, 0, 0, 220 * a), 'stroke', 12))
                 cv.drawString(txt, E.W / 2 - w / 2, yy, f, E.P(E.C(*col, 255 * a)))
