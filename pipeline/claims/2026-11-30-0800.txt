@@ -1,3 +1,4 @@
 format: mystery
 topic: Eighteen umbrellas. Seventeen names. (original fictional mystery: Larch House, the porter counts ledger names vs wet umbrellas at 10 PM; first autumn rain, one umbrella too many; wet footprints to flat 12, three knocks, an umbrella nobody holds; twist: narrator crossed out one year ago tonight, the black umbrella is his; loops)
 status: made 2026-11-29 ~10:10 AM ET; video videos/2026-11-30-eighteen-umbrellas-seventeen-names.mp4 (75.2 s)
+scheduled: Metricool 2026-11-30 08:00 America/New_York, https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=-7679820445166384635
