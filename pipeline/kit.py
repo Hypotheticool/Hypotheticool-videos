@@ -1076,3 +1076,201 @@ def humpback(length=14.0, gape_deg=0.0, pouch=0.0, name='humpback', seed=3, skin
     bpy.context.view_layer.update()
     mouth = root.matrix_world @ Vector((xs_(.88), 0, zc_(.88)))
     return root, {'mouth': mouth, 'hinge': (hx, hz), 'jaw': jaw}
+
+# ------------------------------------------------------------------ animals: great white shark + hippopotamus (stylized, real proportions)
+def _fin(name, pts, thick, parent=None, mat=None, sub=2):
+    """a flat fin from a 2D outline [(x, z), ...] in the XZ plane, given thickness (Y), smoothed"""
+    import bmesh as _bm
+    me = bpy.data.meshes.new(name); bm = _bm.new(); vs = [bm.verts.new((x, 0, z)) for x, z in pts]; f = bm.faces.new(vs)
+    r = _bm.ops.extrude_face_region(bm, geom=[f]); nv = [g for g in r['geom'] if isinstance(g, _bm.types.BMVert)]
+    _bm.ops.translate(bm, verts=nv, vec=(0, thick, 0)); _bm.ops.translate(bm, verts=bm.verts, vec=(0, -thick / 2, 0))
+    _bm.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    ob = link(bpy.data.objects.new(name, me), parent)
+    if mat: ob.data.materials.append(mat)
+    smooth(ob, sub); return ob
+
+def great_white(length=5.0, gape_deg=0.0, name='gws', seed=5):
+    """great white shark (Carcharodon carcharias) to real proportions: conical snout, deepest under the first dorsal fin,
+    big triangular first dorsal, long falcate pectorals, 5 gill slits, keeled tail stalk, near-symmetric crescent tail,
+    small 2nd dorsal/anal/pelvic fins, black eye, sharp grey-over-white countershading line, underslung mouth whose lower jaw
+    opens by gape_deg, rows of white triangular teeth. Points along +X, centered at the origin. Returns (root, info)."""
+    import random as _r
+    rnd = _r.Random(seed); Lm = length; root = link(bpy.data.objects.new(name, None))
+    skin = mat_whale_skin(f'{name}_skin', top=(.16, .18, .2), belly=(.86, .87, .87), belly_z=-.03 * Lm, mottle=.06 * Lm)
+    skinj = mat_whale_skin(f'{name}_skinj', top=(.16, .18, .2), belly=(.86, .87, .87), belly_z=.03 * Lm, mottle=.02 * Lm)
+    finm = mat_principled(f'{name}_fin', (.13, .15, .17), .45, coat=.2)
+    gum = mat_principled(f'{name}_gum', (.45, .12, .13), .45, coat=.3); cav = mat_principled(f'{name}_cav', (.08, .015, .02), .7)
+    tooth = mat_principled(f'{name}_tooth', (.92, .9, .84), .3, coat=.5)
+    K = [(0.0, .016, .012), (.08, .028, .022), (.2, .055, .044), (.34, .085, .068), (.48, .103, .083), (.58, .106, .086),
+         (.7, .098, .082), (.8, .082, .072), (.88, .062, .058), (.94, .042, .04), (.98, .022, .022), (1.0, .006, .006)]
+    def prof(t):
+        for (t0, h0, w0), (t1, h1, w1) in zip(K, K[1:]):
+            if t <= t1: u = (t - t0) / (t1 - t0); u = u * u * (3 - 2 * u); return h0 + (h1 - h0) * u, w0 + (w1 - w0) * u
+        return K[-1][1], K[-1][2]
+    xs_ = lambda t: (t - .5) * Lm
+    zc_ = lambda t: Lm * .012 * max(0, (t - .75) / .25) ** 1.5      # snout tip slightly up
+    TH, JT, A = .80, .935, .42     # jaw hinge, lower-jaw tip, split angle below the midline (rad)
+    tsb = [i / 50 * TH for i in range(51)]
+    body = _loft(f'{name}_body', tsb, [xs_(t) for t in tsb], [prof(t)[0] * Lm for t in tsb], [prof(t)[0] * Lm for t in tsb],
+                 [prof(t)[1] * Lm for t in tsb], [zc_(t) for t in tsb], 0, 2 * math.pi, 48)
+    body.data.materials.append(skin); body.parent = root
+    tsu = [TH + i / 30 * (1 - TH) for i in range(31)]
+    up = _loft(f'{name}_head', tsu, [xs_(t) for t in tsu], [prof(t)[0] * Lm for t in tsu], [prof(t)[0] * Lm for t in tsu],
+               [prof(t)[1] * Lm for t in tsu], [zc_(t) for t in tsu], -A, math.pi + A, 40)
+    up.data.materials.append(skin); up.parent = root
+    s1 = up.modifiers.new('sol', 'SOLIDIFY'); s1.thickness = Lm * .004; s1.material_offset = 1; up.data.materials.append(gum)
+    tsn = [JT + i / 10 * (1 - JT) for i in range(11)]     # underside of the overhanging snout
+    sn = _loft(f'{name}_snoutlo', tsn, [xs_(t) for t in tsn], [prof(t)[0] * Lm for t in tsn], [prof(t)[0] * Lm for t in tsn],
+               [prof(t)[1] * Lm for t in tsn], [zc_(t) for t in tsn], math.pi + A - .05, 2 * math.pi - A + .05, 16)
+    sn.data.materials.append(skin); sn.parent = root
+    hx, hz = xs_(TH), zc_(TH) - prof(TH)[0] * Lm * .35
+    jaw = link(bpy.data.objects.new(f'{name}_jaw', None), root); jaw.location = (hx, 0, hz)
+    tsl = [TH + i / 24 * (JT - TH) for i in range(25)]
+    lo = _loft(f'{name}_lower', tsl, [xs_(t) - hx for t in tsl], [prof(t)[0] * Lm * .98 for t in tsl], [prof(t)[0] * Lm * .98 for t in tsl],
+               [prof(t)[1] * Lm * .97 for t in tsl], [zc_(t) - hz for t in tsl], math.pi + A - .08, 2 * math.pi - A + .08, 24)
+    lo.data.materials.append(skinj); lo.parent = jaw
+    s2 = lo.modifiers.new('sol', 'SOLIDIFY'); s2.thickness = Lm * .004; s2.material_offset = 1; lo.data.materials.append(gum)
+    # dark throat cavity behind the teeth
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16); cv = bpy.context.object; cv.parent = root
+    cv.location = (xs_(.84), 0, zc_(.84) - prof(.84)[0] * Lm * .15); cv.scale = (Lm * .06, prof(.84)[1] * Lm * .85, prof(.84)[0] * Lm * .6); cv.data.materials.append(cav)
+    jaw.rotation_euler = (0, math.radians(gape_deg), 0)
+    # teeth: triangles along the upper rim (point down) and the lower rim (point up)
+    def tri(loc, size, down, par):
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=size * .45, depth=size, location=loc); t_ = bpy.context.object
+        t_.scale = (1, .35, 1); t_.rotation_euler = (math.pi if down else 0, 0, 0); t_.parent = par; t_.data.materials.append(tooth); return t_
+    rim = lambda t, th, k=1.0: (xs_(t), prof(t)[1] * Lm * k * math.cos(th), zc_(t) + prof(t)[0] * Lm * k * math.sin(th))
+    n = 13
+    for i in range(n):          # upper: both side rims then the front arc under the snout
+        t = TH + .03 + (JT - TH - .03) * i / (n - 1); sz = Lm * (.012 + .008 * i / (n - 1))
+        for th in (-A, math.pi + A):
+            x, y, z = rim(t, th, .96); tri((x, y, z - sz * .45), sz, True, root)
+    for j in range(9):
+        th = math.pi + A + (math.pi - 2 * A) * (j + .5) / 9; x, y, z = rim(JT, th, .93); tri((x, y, z - Lm * .011), Lm * .022, True, root)
+    for i in range(n):          # lower jaw teeth (narrower, pointing up), parented to the jaw
+        t = TH + .04 + (JT - TH - .05) * i / (n - 1); sz = Lm * (.01 + .007 * i / (n - 1))
+        for th in (math.pi + A - .08, 2 * math.pi - A + .08):
+            x, y, z = rim(t, th, .94); tri((x - hx, y, z - hz + sz * .45), sz, False, jaw)
+    for j in range(7):
+        th = math.pi + A + (math.pi - 2 * A) * (j + .5) / 7; x, y, z = rim(JT - .004, th, .9); tri((x - hx, y, z - hz + Lm * .009), Lm * .018, False, jaw)
+    # fins (outline in XZ; local origin at the fin root)
+    h58 = prof(.58)[0] * Lm
+    d1 = _fin(f'{name}_dorsal', [(Lm * .1, 0), (Lm * .02, Lm * .07), (-Lm * .04, Lm * .125), (-Lm * .055, Lm * .12), (-Lm * .045, Lm * .06), (-Lm * .07, 0)], Lm * .012, root, finm)
+    d1.location = (xs_(.6), 0, zc_(.6) + h58 * .9)
+    d2 = _fin(f'{name}_dorsal2', [(Lm * .015, 0), (-Lm * .01, Lm * .025), (-Lm * .02, 0)], Lm * .006, root, finm); d2.location = (xs_(.17), 0, prof(.17)[0] * Lm * .9)
+    an = _fin(f'{name}_anal', [(Lm * .015, 0), (-Lm * .012, -Lm * .022), (-Lm * .02, 0)], Lm * .006, root, finm); an.location = (xs_(.16), 0, -prof(.16)[0] * Lm * .9)
+    # crescent tail: two near-equal lobes (upper a bit longer)
+    cf = _fin(f'{name}_caudal', [(Lm * .03, Lm * .01), (-Lm * .07, Lm * .2), (-Lm * .1, Lm * .2), (-Lm * .045, Lm * .04), (-Lm * .045, -Lm * .03),
+                                 (-Lm * .085, -Lm * .16), (-Lm * .06, -Lm * .165), (Lm * .03, -Lm * .01)], Lm * .01, root, finm)
+    cf.location = (xs_(0) + Lm * .01, 0, 0)
+    for side in (-1, 1):
+        piv = link(bpy.data.objects.new(f'{name}_pec{side}', None), root)
+        piv.location = (xs_(.7), side * prof(.7)[1] * Lm * .75, -prof(.7)[0] * Lm * .55)
+        pf = _fin(f'{name}_pecf{side}', [(Lm * .05, 0), (-Lm * .02, -Lm * .19), (-Lm * .055, -Lm * .2), (-Lm * .035, -Lm * .09), (-Lm * .04, 0)], Lm * .012, piv, finm)
+        piv.rotation_euler = (side * math.radians(62), math.radians(-10), side * math.radians(-12))
+        pv = link(bpy.data.objects.new(f'{name}_pel{side}', None), root); pv.location = (xs_(.33), side * prof(.33)[1] * Lm * .6, -prof(.33)[0] * Lm * .8)
+        _fin(f'{name}_pelf{side}', [(Lm * .02, 0), (-Lm * .02, -Lm * .04), (-Lm * .035, -Lm * .035), (-Lm * .02, 0)], Lm * .007, pv, finm)
+        pv.rotation_euler = (side * math.radians(50), 0, 0)
+        # caudal keel
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8); kl = bpy.context.object; kl.parent = root
+        kl.location = (xs_(.06), side * prof(.06)[1] * Lm * .9, 0); kl.scale = (Lm * .05, Lm * .006, Lm * .008); kl.data.materials.append(skin)
+        # 5 gill slits (dark curved lines ahead of the pectoral fin)
+        for g in range(5):
+            t = .73 + g * .016; hh = prof(t)[0] * Lm; ww = prof(t)[1] * Lm
+            bpy.ops.mesh.primitive_cube_add(size=1); gs = bpy.context.object; gs.parent = root
+            gs.location = (xs_(t), side * ww * .985, zc_(t) - hh * .05); gs.scale = (Lm * .0035, Lm * .002, hh * 1.05); gs.rotation_euler = (side * math.radians(-8), math.radians(8), 0)
+            gs.data.materials.append(cav); smooth(gs, 1)
+        # eye: black, round, no visible white
+        t = .905; hh = prof(t)[0] * Lm; ww = prof(t)[1] * Lm
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=Lm * .0075); e = bpy.context.object; e.parent = root
+        e.location = (xs_(t), side * ww * .93, zc_(t) + hh * .28); e.data.materials.append(mat_principled(f'{name}_eye', (.005, .005, .006), .05, coat=1))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=Lm * .002); nb = bpy.context.object; nb.parent = root   # nostril
+        nb.location = (xs_(.97), side * prof(.97)[1] * Lm * .7, zc_(.97) - prof(.97)[0] * Lm * .55); nb.data.materials.append(cav)
+    for o in (body, up, lo, sn): smooth(o, 1)
+    bpy.context.view_layer.update()
+    return root, {'mouth': root.matrix_world @ Vector((xs_(.88), 0, zc_(.88) - prof(.88)[0] * Lm * .4)), 'jaw': jaw}
+
+def hippo(gape_deg=0.0, name='hippo', stride=0.0, submerge=None, wet=True, head_up=0.0):
+    """common hippopotamus (Hippopotamus amphibius), adult male to scale (~3.9 m nose to tail, ~1.5 m at the shoulder):
+    barrel body on short legs (4 toes), massive head with a broad muzzle, eyes/ears/nostrils high on the head, jaws that open up to
+    ~150 deg (gape_deg), huge curved lower canines (tusks), forward-pointing lower incisors, smaller upper canines, pink mouth.
+    Grey-brown skin with pinkish tones around the eyes, ears, mouth and underside. Faces +X, feet on z=0. stride (-1..1) swings the legs.
+    Returns (root, info)."""
+    root = link(bpy.data.objects.new(name, None))
+    skin = mat_whale_skin(f'{name}_skin', top=(.075, .06, .062), belly=(.3, .17, .16), belly_z=.55, mottle=.18)
+    skinh = mat_whale_skin(f'{name}_skinh', top=(.08, .065, .066), belly=(.34, .19, .18), belly_z=.86, mottle=.12)
+    skinj = mat_whale_skin(f'{name}_skinj', top=(.34, .19, .18), belly=(.12, .09, .09), belly_z=-.2, mottle=.08)
+    for m in (skin, skinh, skinj):
+        b = m.node_tree.nodes.get('Principled BSDF'); b.inputs['Roughness'].default_value = .32 if wet else .6; b.inputs['Coat Weight'].default_value = .45 if wet else .1
+    skinl = mat_whale_skin(f'{name}_skinl', top=(.085, .068, .068), belly=(.2, .13, .13), belly_z=-.4, mottle=.1)
+    skint = mat_principled(f'{name}_skint', (.08, .064, .064), .35 if wet else .6, coat=.45 if wet else .1)
+    mouth = mat_pbr('organ', f'{name}_mouth'); mouth.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.62, .25, .27, 1)
+    ivory = mat_principled(f'{name}_ivory', (.88, .82, .68), .35, coat=.4); dark = mat_principled(f'{name}_dark', (.02, .015, .015), .2, coat=1)
+    # body: (x, half-height up, half-height down, half-width, center z)
+    B = [(-1.95, .1, .1, .1, 1.0), (-1.85, .44, .46, .44, 1.0), (-1.6, .58, .66, .62, 1.0), (-1.0, .62, .74, .7, 1.0), (-.2, .62, .76, .74, 1.0),
+         (.6, .63, .74, .72, 1.03), (1.15, .6, .66, .64, 1.07), (1.5, .52, .54, .54, 1.1), (1.72, .5, .5, .5, 1.1)]
+    body = _loft(f'{name}_body', list(range(len(B))), [b[0] for b in B], [b[1] for b in B], [b[2] for b in B], [b[3] for b in B], [b[4] for b in B], 0, 2 * math.pi, 48)
+    body.data.materials.append(skin); body.parent = root
+    # head: (x, up, down, width, zc)
+    Hd = [(1.6, .5, .48, .5, 1.1), (1.85, .46, .42, .47, 1.08), (2.05, .38, .36, .39, 1.0), (2.25, .34, .32, .37, .95), (2.45, .38, .33, .47, .92),
+          (2.62, .37, .32, .48, .9), (2.76, .28, .26, .43, .9), (2.84, .12, .12, .27, .9), (2.86, .02, .02, .1, .9)]
+    _before = set(bpy.data.objects)
+    up = _loft(f'{name}_upper', list(range(len(Hd))), [h[0] for h in Hd], [h[1] for h in Hd], [h[1] for h in Hd], [h[3] for h in Hd], [h[4] for h in Hd], -.05, math.pi + .05, 40)
+    up.data.materials.append(skinh); up.parent = root
+    s1 = up.modifiers.new('sol', 'SOLIDIFY'); s1.thickness = .03; s1.material_offset = 1; up.data.materials.append(mouth)
+    hx, hz = 1.8, 1.05
+    jaw = link(bpy.data.objects.new(f'{name}_jaw', None), root); jaw.location = (hx, 0, hz)
+    lo = _loft(f'{name}_lower', list(range(len(Hd))), [h[0] - hx for h in Hd], [h[2] for h in Hd], [h[2] for h in Hd], [h[3] * .98 for h in Hd], [h[4] - hz for h in Hd], math.pi - .05, 2 * math.pi + .05, 40)
+    lo.data.materials.append(skinj); lo.parent = jaw
+    s2 = lo.modifiers.new('sol', 'SOLIDIFY'); s2.thickness = .03; s2.material_offset = 1; lo.data.materials.append(mouth)
+    # tongue + throat
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16); tg = bpy.context.object; tg.parent = jaw
+    tg.location = (.45, 0, -.2); tg.scale = (.45, .28, .1); tg.data.materials.append(mouth); smooth(tg, 1)
+    bpy.ops.mesh.primitive_circle_add(vertices=40, fill_type='NGON', radius=1); cp = bpy.context.object; cp.parent = root
+    cp.location = (1.66, 0, 1.08); cp.rotation_euler = (0, math.radians(90), 0); cp.scale = (.45, .45, 1); cp.data.materials.append(mat_principled(f'{name}_gullet', (.12, .02, .03), .8))
+    def tusk(par, loc, length, r, rot, curve=.35):
+        """a curved tooth: tapered cylinder bent with a SimpleDeform"""
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=r, radius2=r * .12, depth=length, end_fill_type='NGON'); t_ = bpy.context.object
+        for v in t_.data.vertices: v.co.z += length / 2
+        bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
+        sd = t_.modifiers.new('bend', 'SIMPLE_DEFORM'); sd.deform_method = 'BEND'; sd.angle = curve; sd.deform_axis = 'Y'
+        t_.location = loc; t_.rotation_euler = tuple(math.radians(a) for a in rot); t_.parent = par; t_.data.materials.append(ivory); smooth(t_, 1); return t_
+    for side in (-1, 1):
+        tusk(jaw, (.72, side * .38, -.12), .5 if gape_deg > 20 else .2, .085, (side * -12, -18, 0), .6)   # closed: hidden behind the lips            # lower canines: up, outward, curving back
+        tusk(jaw, (.98, side * .12, -.16), .26, .032, (0, 72, side * 8), .1)               # lower incisors: forward
+        tusk(jaw, (.93, side * .25, -.16), .22, .03, (0, 66, side * 15), .1)
+        tusk(root, (2.55, side * .4, .9), .16, .04, (180 + side * 8, 15, 0), .3)      # upper canines: down
+        # eyes on raised turrets, ears, nostrils
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.11); tr = bpy.context.object; tr.parent = root
+        tr.location = (2.0, side * .27, 1.4); tr.scale = (1, .8, .75); tr.data.materials.append(skint); smooth(tr, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.045); e = bpy.context.object; e.parent = root
+        e.location = (2.06, side * .33, 1.44); e.data.materials.append(dark)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.055); ea = bpy.context.object; ea.parent = root
+        ea.location = (1.78, side * .24, 1.6); ea.scale = (.5, .6, 1.1); ea.rotation_euler = (side * math.radians(-25), 0, 0); ea.data.materials.append(skint); smooth(ea, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.07); nb = bpy.context.object; nb.parent = root
+        nb.location = (2.66, side * .14, 1.25); nb.scale = (1.2, .8, .5); nb.data.materials.append(skint); smooth(nb, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.03); ns = bpy.context.object; ns.parent = root
+        ns.location = (2.7, side * .14, 1.285); ns.scale = (1.2, .6, .4); ns.data.materials.append(dark)
+    bpy.context.view_layer.update(); head = link(bpy.data.objects.new(f'{name}_head', None), root); head.location = (1.6, 0, 1.05)
+    bpy.context.view_layer.update()
+    for o in set(bpy.data.objects) - _before:
+        if o.parent == root and o is not head:
+            mw = o.matrix_world.copy(); o.parent = head; o.matrix_world = mw
+    head.scale = (1.2, 1.22, 1.22); head.rotation_euler = (0, math.radians(-head_up), 0)
+    # legs: short pillars on pivots at the hip/shoulder, broad feet with 4 toes each
+    legs = []
+    for k, (lx, ly, ph) in enumerate(((1.15, .38, 0), (1.15, -.38, 1), (-1.35, .4, 1), (-1.35, -.4, 0))):
+        piv = link(bpy.data.objects.new(f'{name}_leg{k}', None), root); piv.location = (lx, ly, .85)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=.25, depth=.85); lg = bpy.context.object; lg.parent = piv; lg.location = (0, 0, -.42)
+        lg.scale = (1, .95, 1); lg.data.materials.append(skinl); smooth(lg, 1, .04)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=.28); ft = bpy.context.object; ft.parent = piv; ft.location = (.03, 0, -.8); ft.scale = (1.05, 1, .35)
+        ft.data.materials.append(skinl); smooth(ft, 1)
+        for q in range(4):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=.06); toe = bpy.context.object; toe.parent = piv
+            a = math.radians(-55 + q * 37); toe.location = (.03 + .26 * math.cos(a), .24 * math.sin(a), -.82); toe.scale = (1, .9, .7); toe.data.materials.append(ivory)
+        sw = stride * (1 if ph else -1); piv.rotation_euler = (0, math.radians(-28 * sw), 0); legs.append(piv)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.12); tl = bpy.context.object; tl.parent = root
+    tl.location = (-1.98, 0, 1.15); tl.scale = (1.4, .35, .6); tl.rotation_euler = (0, math.radians(30), 0); tl.data.materials.append(skint); smooth(tl, 1)
+    jaw.rotation_euler = (0, math.radians(gape_deg), 0)
+    for o in (body, up, lo): smooth(o, 1)
+    bpy.context.view_layer.update()
+    return root, {'jaw': jaw, 'legs': legs, 'mouth': root.matrix_world @ Vector((2.45, 0, .92))}

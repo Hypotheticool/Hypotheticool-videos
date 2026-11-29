@@ -1,0 +1,155 @@
+{
+ "slug": "wyr-great-white-or-hippo",
+ "title": "Would you rather swim with a great white shark, or a hippo?",
+ "format": "would-you-rather",
+ "root": "/home/claude/b3d/hippo",
+ "lines": [
+  "This animal likely kills more people than sharks.",
+  "Would you rather swim with a great white shark, or a hippo?",
+  "Pick one now, and comment A or B. Think fast.",
+  "Option [A](eh): the great white. Up to twenty feet long, longer than a car.",
+  "It hunts seals by rushing up at them from below.",
+  "In [2025](twenty twenty-five), sharks made just sixty-five unprovoked bites worldwide.",
+  "Nine were deadly. On the whole planet.",
+  "Scientists think many bites are a mistake. From below, a swimmer looks a lot like a seal.",
+  "Option B: the hippo. Up to four and a half tons, like three small cars.",
+  "Its lower tusks grow up to twenty inches. Longer than a bowling pin.",
+  "And the weird part? Hippos can't swim, or even float.",
+  "They walk the river bottom, holding their breath for about five [minutes](minnits).",
+  "Males guard their river, and charge boats that get too [close](klose).",
+  "No one counts exactly, but estimates say hippos kill about five hundred people a year.",
+  "Zambezi River, [1996](nineteen ninety-six). Guide Paul Templer is in a canoe.",
+  "Suddenly, a hippo surges up and pulls him out.",
+  "He said, I realized I was up to my waist down a hippo's throat.",
+  "It let go, then attacked again. He lived, but lost his left arm.",
+  "Option [A](eh) wins: the great white. Its bites are rare, and often a mistake.",
+  "So remember the giant that can't even swim."
+ ],
+ "hl": [
+  "animal",
+  "kills",
+  "sharks",
+  "great",
+  "white",
+  "hippo",
+  "A",
+  "B",
+  "fast",
+  "twenty",
+  "car",
+  "seals",
+  "below",
+  "2025",
+  "sixty-five",
+  "Nine",
+  "planet",
+  "mistake",
+  "seal",
+  "four",
+  "tons",
+  "three",
+  "tusks",
+  "inches",
+  "bowling",
+  "weird",
+  "swim",
+  "float",
+  "walk",
+  "five",
+  "guard",
+  "charge",
+  "counts",
+  "hundred",
+  "1996",
+  "Templer",
+  "canoe",
+  "surges",
+  "waist",
+  "throat",
+  "three",
+  "arm",
+  "wins",
+  "rare",
+  "giant"
+ ],
+ "sources": {
+  "hippo_deaths_estimated_500_per_year_uncertain": [
+   "https://africacheck.org/fact-checks/meta-programme-fact-checks/yes-hippos-kill-around-500-people-year-africa",
+   "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+   "https://amp.cnn.com/cnn/travel/article/hippo-attack-avoid-survive-paul-templer",
+   "https://www.king5.com/article/news/verify/no-hippos-are-not-the-deadliest-animal-in-the-world/536-d09a667b-d2e4-47e4-9447-49690cbfede8",
+   "https://www.iflscience.com/a-killer-hippo-is-heading-to-cinemas-this-summer-but-are-hippos-really-that-deadly-83401"
+  ],
+  "shark_deaths_2025_9_unprovoked_of_65_bites": [
+   "https://www.floridamuseum.ufl.edu/shark-attacks/yearly-worldwide-summary/",
+   "https://news.ufl.edu/2026/02/shark-bites/"
+  ],
+  "white_shark_up_to_21ft_4500lb": [
+   "https://www.fisheries.noaa.gov/species/white-shark",
+   "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark"
+  ],
+  "white_sharks_hunt_seals_from_below": [
+   "https://lighthouse.mq.edu.au/article/october-2021/world-first-study-confirms-mistaken-identity-may-explain-why-sharks-bite-humans",
+   "https://www.bristol.ac.uk/news/2021/november/shark-attacks.html",
+   "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark"
+  ],
+  "mistaken_identity_swimmer_looks_like_seal_no_colour": [
+   "https://www.bristol.ac.uk/news/2021/november/shark-attacks.html",
+   "https://lighthouse.mq.edu.au/article/october-2021/world-first-study-confirms-mistaken-identity-may-explain-why-sharks-bite-humans",
+   "https://www.cbsnews.com/news/great-white-sharks-bite-humans-mistaken-identity"
+  ],
+  "hippo_male_up_to_4500kg_9920lb": [
+   "https://animals.sandiegozoo.org/animals/hippo",
+   "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+   "https://www.pbs.org/wnet/nature/blog/hippo-fact-sheet/"
+  ],
+  "hippo_canines_20in": [
+   "https://animals.sandiegozoo.org/animals/hippo",
+   "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+   "https://www.pbs.org/wnet/nature/blog/hippo-fact-sheet/"
+  ],
+  "hippos_cannot_swim_or_float_walk_gallop_bottom_5min": [
+   "https://www.snopes.com/fact-check/hippos-dense-swim/",
+   "https://animals.sandiegozoo.org/animals/hippo",
+   "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+   "https://www.pbs.org/wnet/nature/blog/hippo-fact-sheet/"
+  ],
+  "males_territorial_charge_boats": [
+   "https://animals.sandiegozoo.org/animals/hippo",
+   "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+   "https://www.iflscience.com/a-killer-hippo-is-heading-to-cinemas-this-summer-but-are-hippos-really-that-deadly-83401",
+   "https://amp.cnn.com/cnn/travel/article/hippo-attack-avoid-survive-paul-templer"
+  ],
+  "templer_mar_9_1996_zambezi_canoe_3_attacks_left_arm": [
+   "https://archive.seattletimes.com/archive/19960524/2330965/guide-survives-harrowing-attack-by-persistent-hippo----4000--pounder-struck-3-times",
+   "https://en.wikipedia.org/wiki/1996_Zambezi_River_hippopotamus_attack",
+   "https://amp.cnn.com/cnn/travel/article/hippo-attack-avoid-survive-paul-templer"
+  ],
+  "templer_quote_up_to_my_waist": [
+   "https://amp.cnn.com/cnn/travel/article/hippo-attack-avoid-survive-paul-templer",
+   "https://whdh.com/news/i-was-up-to-my-waist-down-a-hippos-throat-he-survived-and-heres-his-advice/"
+  ]
+ },
+ "durs": [
+  3.284,
+  3.624,
+  3.526,
+  4.626,
+  3.221,
+  5.542,
+  2.738,
+  6.058,
+  4.992,
+  4.744,
+  3.803,
+  4.361,
+  4.084,
+  5.793,
+  5.17,
+  3.33,
+  4.364,
+  4.544,
+  5.063,
+  2.972
+ ]
+}
