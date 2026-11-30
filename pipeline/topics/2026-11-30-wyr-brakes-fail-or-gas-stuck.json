@@ -1,0 +1,171 @@
+{
+ "slug": "wyr-brakes-fail-or-gas-stuck",
+ "title": "Would you rather your brakes fail or your gas pedal get stuck?",
+ "format": "would-you-rather",
+ "root": "/home/claude/b3d/wyrbrake",
+ "lines": [
+  "Your car won't stop.",
+  "Would you rather your brakes fail, or your gas pedal get stuck?",
+  "Pick one now, and comment A or B. Think fast.",
+  "Option A: you hit the brake, and the pedal sinks to the floor.",
+  "Good news: most cars have two brake circuits, so total failure is rare.",
+  "Pump the pedal hard to build back pressure.",
+  "Shift to a lower gear, so the engine slows you.",
+  "Ease the parking brake on. Yank it, and you can spin out.",
+  "Keep the engine on, so steering stays easy.",
+  "Last resort: scrape along a guardrail to bleed off speed.",
+  "Option B: a floor mat traps the gas pedal, and the engine roars.",
+  "Stand on the brake, firm and steady, with both feet if needed.",
+  "Don't pump it. That drains the vacuum boost behind your brakes.",
+  "Shift into neutral. The engine screams, but can't push the wheels.",
+  "Can't shift? Many cars shut off if you hold the start button three seconds.",
+  "But never pull out the key. The steering wheel can lock.",
+  "And here's the surprise: your brakes are stronger than your engine.",
+  "Edmunds tested it: a [Camry](Kamree) at sixty, gas floored, brakes on hard.",
+  "It still stopped in a hundred forty-nine feet, half a football field.",
+  "Normal took a hundred twenty. Car and Driver, at seventy, lost just sixteen feet.",
+  "So by the science, B wins: a stuck gas pedal leaves you your brakes.",
+  "Failed brakes take away your best tool. Remember that, the day"
+ ],
+ "hl": [
+  "stop",
+  "brakes",
+  "stuck",
+  "A",
+  "B",
+  "floor",
+  "two",
+  "rare",
+  "pump",
+  "pressure",
+  "lower",
+  "engine",
+  "slowly",
+  "spin",
+  "steering",
+  "Hazards",
+  "guardrail",
+  "speed",
+  "mat",
+  "roars",
+  "steady",
+  "feet",
+  "pump",
+  "vacuum",
+  "neutral",
+  "wheels",
+  "three",
+  "key",
+  "lock",
+  "stronger",
+  "Edmunds",
+  "sixty",
+  "forty-nine",
+  "half",
+  "twenty",
+  "sixteen",
+  "wins",
+  "tool"
+ ],
+ "sources": {
+  "dual_brake_circuits_total_failure_rare": [
+   "https://www.motor1.com/news/793919/what-to-do-if-brakes-fail/ (quoting Allstate)",
+   "https://www.slashgear.com/1592026/what-to-do-if-brakes-fail-while-driving",
+   "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+   "https://auto.howstuffworks.com/auto-parts/brakes/brake-problems/brake-failure3.htm"
+  ],
+  "pump_brake_pedal_restore_pressure": [
+   "https://jalopnik.com/1952842/what-to-do-if-brakes-fail-at-highway-speed/",
+   "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure",
+   "https://dmv.ri.gov/node/1246",
+   "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html"
+  ],
+  "downshift_engine_braking": [
+   "https://auto.howstuffworks.com/auto-parts/brakes/brake-problems/brake-failure3.htm",
+   "https://dmv.ri.gov/node/1246",
+   "https://jalopnik.com/1952842/what-to-do-if-brakes-fail-at-highway-speed/"
+  ],
+  "parking_brake_gradually_rear_lock_skid": [
+   "https://dit.sa.gov.au/ontherighttrack/driving_safely/be_ready_for_emergencies/footbrake_failure",
+   "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+   "https://jalopnik.com/1952842/what-to-do-if-brakes-fail-at-highway-speed/"
+  ],
+  "keep_engine_on_power_steering_hazards": [
+   "https://jalopnik.com/1952842/what-to-do-if-brakes-fail-at-highway-speed/",
+   "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html",
+   "https://www.motor1.com/news/793919/what-to-do-if-brakes-fail/"
+  ],
+  "guardrail_shallow_angle_last_resort": [
+   "https://jalopnik.com/1952842/what-to-do-if-brakes-fail-at-highway-speed/",
+   "https://www.slashgear.com/1592026/what-to-do-if-brakes-fail-while-driving",
+   "https://www.racv.com.au/royalauto/transport/cars/what-to-do-if-your-brakes-fail.html"
+  ],
+  "floor_mat_traps_gas_pedal": [
+   "https://www.edmunds.com/car-safety/how-to-stop-a-runaway-vehicle.html",
+   "https://www.statefarm.com/simple-insights/auto-and-vehicles/quick-steps-to-take-if-your-gas-pedal-sticks",
+   "https://www.cars.com/articles/how-to-handle-a-stuck-gas-pedal-1420663106270/"
+  ],
+  "brake_firm_steady_both_feet": [
+   "https://media.toyota.ca/en/releases/2010/sticking-accelerator-pedal---what-to-do-in-the-event-of-unwanted-acceleration.html",
+   "https://www.nbcnews.com/news/amp/wbna35783011 (NHTSA advice)",
+   "https://www.cars.com/articles/how-to-handle-a-stuck-gas-pedal-1420663106270/"
+  ],
+  "dont_pump_vacuum_assist": [
+   "https://media.toyota.ca/en/releases/2010/sticking-accelerator-pedal---what-to-do-in-the-event-of-unwanted-acceleration.html",
+   "https://www.nbcnews.com/news/amp/wbna35783011",
+   "https://www.cars.com/articles/how-to-handle-a-stuck-gas-pedal-1420663106270/",
+   "https://www.statefarm.com/simple-insights/auto-and-vehicles/quick-steps-to-take-if-your-gas-pedal-sticks"
+  ],
+  "shift_to_neutral_engine_revs": [
+   "https://www.edmunds.com/car-safety/could-you-please-stop.html",
+   "https://www.edmunds.com/car-safety/how-to-stop-a-runaway-vehicle.html",
+   "https://media.toyota.ca/en/releases/2010/sticking-accelerator-pedal---what-to-do-in-the-event-of-unwanted-acceleration.html"
+  ],
+  "push_button_hold_3s": [
+   "https://media.toyota.ca/en/releases/2010/sticking-accelerator-pedal---what-to-do-in-the-event-of-unwanted-acceleration.html",
+   "https://www.statefarm.com/simple-insights/auto-and-vehicles/quick-steps-to-take-if-your-gas-pedal-sticks",
+   "https://www.edmunds.com/car-safety/how-to-stop-a-runaway-vehicle.html (some brands: press 3 times)"
+  ],
+  "never_remove_key_steering_lock": [
+   "https://media.toyota.ca/en/releases/2010/sticking-accelerator-pedal---what-to-do-in-the-event-of-unwanted-acceleration.html",
+   "https://www.nbcnews.com/news/amp/wbna35783011",
+   "https://www.cars.com/articles/how-to-handle-a-stuck-gas-pedal-1420663106270/"
+  ],
+  "brakes_beat_engine_edmunds_60mph_148.8_vs_119.9_neutral_120.5": [
+   "https://www.edmunds.com/car-safety/could-you-please-stop.html",
+   "https://cei.org/blog/can-a-runaway-toyota-be-stopped-with-the-brakes/ (Car and Driver: 'the brakes easily overcame all 268 horsepower')"
+  ],
+  "car_and_driver_70mph_190ft_16ft_longer": [
+   "https://cei.org/blog/can-a-runaway-toyota-be-stopped-with-the-brakes/ (quoting Car and Driver)",
+   "https://clublexus.com/forums/car-chat/473765-c-d-tests-v6-camry-unintended-acceleration-stops-better-than-taurus-normally.html (quoting Car and Driver)"
+  ],
+  "football_field_300ft_149ft_half": [
+   "https://operations.nfl.com/the-rules/nfl-video-rulebook/ (100 yd between goal lines)",
+   "https://www.britannica.com/sports/football-American-football"
+  ]
+ },
+ "durs": [
+  1.771,
+  3.884,
+  3.526,
+  3.942,
+  4.875,
+  2.901,
+  3.201,
+  3.831,
+  3.2,
+  4.021,
+  4.565,
+  3.985,
+  4.099,
+  4.382,
+  4.874,
+  3.667,
+  3.972,
+  4.941,
+  4.521,
+  5.801,
+  4.595,
+  4.07
+ ]
+}
