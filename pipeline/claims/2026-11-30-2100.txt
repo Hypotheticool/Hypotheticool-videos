@@ -1,2 +1,2 @@
 format: would-you-rather
-topic: TBD (market research)
+topic: Would you rather your brakes fail or your gas pedal get stuck? (brake failure: dual circuits make total failure rare; pump, downshift, parking brake gradually, engine on, guardrail; stuck gas: floor mat, brake firm and steady with no pumping (vacuum assist), neutral, hold start button ~3 s, never remove key; Edmunds 2010 Camry V6 60 mph floored 148.8 ft vs 119.9 ft normal, 120.5 ft in neutral; Car and Driver 70 mph floored 190 ft, 16 ft longer; gas pedal wins)
