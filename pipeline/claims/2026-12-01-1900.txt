@@ -1,3 +1,4 @@
 format: story
 topic: Leo put grapes in the microwave (cast story, midnight snack: microwaves ~2.45 billion flips/s make water shake -> heat (FDA, Live Science); fork sparks: charge piles up on sharp tips, rips electrons off air, like a lightning rod (Live Science, NPR); opening the door trips 2 interlocks (FDA, 21 CFR 1030.10); two touching grapes trap microwaves like a flute, ~2 mm hotspot, salts ionize -> plasma (PNAS 2019 via PBS, Physics World, Science News); can melt a hole in the oven; twist: Percy Spencer, Raytheon, melted candy bar; first oven ~6 ft, 750 lb; loops)
 status: made 2026-11-30 ~6:10 PM ET; video videos/2026-12-01-leo-put-grapes-in-the-microwave.mp4 (88.0 s)
+scheduled: Metricool 2026-12-01 19:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=-3227279991821678781
