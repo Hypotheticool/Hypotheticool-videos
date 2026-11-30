@@ -1,0 +1,163 @@
+{
+ "slug": "2026-12-01-leos-tongue-froze-to-the-pole",
+ "title": "Leo's tongue froze to the pole \ud83e\udd76",
+ "format": "story",
+ "series": "2026-12-01-leos-tongue-froze-to-the-pole",
+ "part": 1,
+ "cliffhanger": false,
+ "cast": [
+  "kai",
+  "leo",
+  "mia"
+ ],
+ "root": "/home/claude/b3d/tongue",
+ "lines": [
+  "Leo's tongue froze to the pole.",
+  "December. Seven A M. Eighteen degrees at the bus stop.",
+  "@am_echo: \"[Does](duz) your tongue really stick, like in the movie?\"",
+  "@am_michael: \"Leo. Don't.\"",
+  "He licked the metal pole. Stuck.",
+  "Here's why. Your spit is over ninety-nine percent water.",
+  "Metal pulls heat out of your tongue faster than your blood can bring it back.",
+  "So the spit freezes into ice, gripping every tiny bump in the metal.",
+  "Same reason metal feels colder than wood.",
+  "@af_heart: \"Leo, don't pull! You could [tear](tair) your tongue!\"",
+  "In a new Norwegian study, scientists stuck eighty-four pig tongues to cold metal.",
+  "Pulled off, the tongues tore in more than half the tests.",
+  "The worst range: five to twenty-three degrees Fahrenheit. Leo's eighteen was right in it.",
+  "@af_heart: \"Kai! Warm water!\"",
+  "Pour warm water where the tongue meets the metal, or breathe warm air on it.",
+  "The ice melts, and the tongue lets go. Still stuck? Call nine one one.",
+  "Leo was free, with a very sore tongue.",
+  "@am_echo: \"But in the movie, Flick was stuck for real!\"",
+  "@af_heart: \"Nope. That was a trick.\"",
+  "In A Christmas Story, the pole wore a plastic sleeve. A hidden vacuum tube held the tongue.",
+  "Real kids still try it. In [2018](twenty eighteen), an eleven-year-old in Illinois got stuck after watching the movie.",
+  "@am_michael: \"Next time, Leo, just watch the movie.\"",
+  "Because the movie is exactly how Leo's tongue froze to the pole."
+ ],
+ "hl": [
+  "Leo",
+  "tongue",
+  "froze",
+  "pole",
+  "December",
+  "Eighteen",
+  "stick",
+  "movie",
+  "Don't",
+  "licked",
+  "stuck",
+  "spit",
+  "ninety-nine",
+  "water",
+  "heat",
+  "faster",
+  "blood",
+  "freezes",
+  "ice",
+  "bump",
+  "spoon",
+  "colder",
+  "pull",
+  "tear",
+  "Norwegian",
+  "eighty-four",
+  "pig",
+  "tore",
+  "half",
+  "worst",
+  "five",
+  "twenty-three",
+  "right",
+  "Warm",
+  "water",
+  "breathe",
+  "melts",
+  "go",
+  "nine",
+  "free",
+  "sore",
+  "Flick",
+  "real",
+  "trick",
+  "Christmas",
+  "plastic",
+  "hidden",
+  "tube",
+  "vacuum",
+  "kids",
+  "eleven-year-old",
+  "Illinois",
+  "Next",
+  "watch"
+ ],
+ "sources": {
+  "metal conducts heat away from the tongue faster than the body can replace it, so the saliva freezes (below 32 F) in the metal's pores and surface irregularities": [
+   "https://www.livescience.com/32237-will-your-tongue-really-stick-to-a-frozen-flagpole.html",
+   "https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843"
+  ],
+  "metal feels colder than other things at the same temperature because it conducts heat faster (metal vs wood)": [
+   "https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843",
+   "https://www.livescience.com/32237-will-your-tongue-really-stick-to-a-frozen-flagpole.html"
+  ],
+  "don't pull: it can tear the tongue": [
+   "https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=abs1697",
+   "https://www.livescience.com/32237-will-your-tongue-really-stick-to-a-frozen-flagpole.html",
+   "https://www.eurekalert.org/news-releases/1118538"
+  ],
+  "NTNU study (Jarmund et al., Head & Face Medicine; press release Mar 2026): 84 pig tongues at body temperature stuck to cold metal and pulled off with a force sensor; tearing in 54% of experiments; risk greatest between -5 and -15 C (23 to 5 F)": [
+   "https://norwegianscitechnews.com/2026/03/tundra-tongue-the-science-behind-a-very-cold-mistake/",
+   "https://www.eurekalert.org/news-releases/1118538",
+   "https://partner.sciencenorway.no/natural-sciences-ntnu-research/getting-your-tongue-stuck-the-science-behind-a-very-cold-mistake/2643787",
+   "https://doi.org/10.1186/s13005-025-00581-y"
+  ],
+  "18 F = about -7.8 C, inside the -5 to -15 C range": [
+   "https://www.nist.gov/pml/owm/si-units-temperature",
+   "https://norwegianscitechnews.com/2026/03/tundra-tongue-the-science-behind-a-very-cold-mistake/"
+  ],
+  "pour warm water on the metal and stuck part, or breathe warm breath on it; if that doesn't work, call 911": [
+   "https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=abs1697",
+   "https://www.livescience.com/32237-will-your-tongue-really-stick-to-a-frozen-flagpole.html",
+   "https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843"
+  ],
+  "A Christmas Story (1983): Flick (Scott Schwartz) was held by suction: a plastic sleeve over the pole with a pinkie-nail hole and a tube to a small vacuum-like motor": [
+   "https://www.mentalfloss.com/article/565218/a-christmas-story-flagpole-scene-how-it-was-filmed",
+   "https://www.cinemablend.com/news/625269/How-Christmas-Story-Actually-Filmed-Infamous-Tongue-Scene",
+   "https://www.slashfilm.com/1133036/a-technical-error-forced-a-christmas-storys-famous-flagpole-tongue-scene-to-be-reshot"
+  ],
+  "Nov/Dec 2018: an 11-year-old in Sandwich, Illinois got his tongue stuck on a frozen pole after being inspired by A Christmas Story; he freed himself, treated and released": [
+   "https://abc7ny.com/frozen-pole-tongue-a-christmas-story-movie/4833020",
+   "https://foxnews.com/us/illinois-boy-11-inspired-by-a-christmas-story-gets-tongue-stuck-on-frozen-pole.amp"
+  ],
+  "saliva is over 99% water (99.5%)": [
+   "https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843",
+   "https://pubmed.ncbi.nlm.nih.gov/11789563/"
+  ]
+ },
+ "durs": [
+  2.151,
+  4.05,
+  3.668,
+  1.865,
+  2.437,
+  3.96,
+  4.593,
+  4.627,
+  3.037,
+  2.975,
+  5.543,
+  3.316,
+  6.016,
+  2.06,
+  4.78,
+  4.861,
+  2.663,
+  3.267,
+  2.145,
+  6.014,
+  7.356,
+  3.286,
+  4.339
+ ]
+}
