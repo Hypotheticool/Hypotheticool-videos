@@ -39,6 +39,19 @@ Study what made it work; copy the techniques, NEVER its story, building, charact
 - **Market research:** same table rule: 10+ recent animated mystery/creepy story Shorts with views and views/day; pick the premise type (place + system) that's winning, then write an original story.
 - **Title:** short ominous phrase + emoji + #shorts, e.g. "The 7 AM count was one short 🚪 #shorts", "... (Part 2)". Hashtags: #story #mystery #shorts #animation #creepy. Description starts with the hook and includes "An original fictional story."
 
+## DETAIL LEVEL (ALL videos, user's 4th reference "The Midnight Offer", 2026-12-01)
+The user wants graphics this detailed. Study pipeline/reference/detail_ref_*.jpg (never reuse them). What makes it look rich:
+- **Fully dressed sets, never empty space.** Every frame is a complete place: a street of 4–6 houses with porches, windows, doors, fences, mailboxes, trees and bushes, parked cars, lamp posts, sidewalks; interiors with furniture, shelves, wall art, lamps, clutter. Build sets from kit.py parts (terrain, mat_pbr, simple modeled props, instanced trees/cars/houses) and reuse them across shots of the same video. No plain backgrounds, no floating subjects, no grey voids.
+- **Golden-hour / dusk lighting with a gradient sky** (warm sun, purple-pink sky, long soft shadows), or a clear night look for night scenes. Saturated but not neon.
+- **Crowds where the story has people:** 6–15 background extras (reuse the cast rig with different hair/shirt/pants colors and props), each doing something (checking a phone, holding a sign, talking).
+- **Characters with distinct outfits and props** that tell you who they are at a glance (beanie + backpack, black suit + sunglasses + briefcase, police uniform), kept identical in every shot.
+- **Props carry the facts/story** in close-up inserts: a contract, a phone at 0%, a briefcase, a gauge, a map.
+- **Story trackers (HUD):** when a number or deadline drives the video, put it in a persistent tracker card that stays on screen and updates as the story escalates (topic json "trackers", drawn by compose.py): a running value (highest bid, depth, people count, temperature) and/or a countdown clock that ticks in real seconds. Place them top-left under the hook area, out of the caption zone.
+- **Shot variety:** wide establishing → over-the-shoulder → close-up reactions → insert of the prop, a new angle every 1.5–2.5 s, the subject always big and clearly lit.
+- **Clean cartoon line art:** for cast stories/mysteries, render plates with outlines (Blender Freestyle if it fits the render budget, otherwise a 2D ink pass in the anim step: dark edges from a depth/normal or luminance edge map, 2–3 px) so it reads like an illustrated cartoon.
+- **Choice endings:** stories can end on an A/B decision ("A: sell for two million / B: wait until midnight", "COMMENT A OR B") and make the Part 2 follow the winning comment (Part 2 rules).
+- Before rendering, compare 3–4 of your stills side by side with the detail_ref frames at phone size: if ours look emptier, add set dressing and extras before rendering.
+
 ## HOUSE STYLE: the user's reference video (applies to EVERY Short, all formats; overrides older "calm pacing / one cut per scene" rules)
 The user showed a reference Short they love (a story-explainer about the Titan sub implosion). It's the target for animation, speed, detail and facts. Copy its *techniques*, never its script, visuals or topic.
 **Story and facts**

@@ -168,6 +168,27 @@ def frame(T):
             f = skia.Font(E.TF, 80); w = f.measureText('@HypotheticoolHQ')
             cv.drawString('@HypotheticoolHQ', E.W / 2 - w / 2 + 120, y, f, E.P(E.C(0, 0, 0, 220 * a), 'stroke', 14))
             cv.drawString('@HypotheticoolHQ', E.W / 2 - w / 2 + 120, y, f, E.P(E.C(255, 255, 255, 255 * a)))
+    # persistent story trackers (reference 4, "The Midnight Offer"): HUD cards that stay on screen across scenes and update as the story escalates.
+    # topic json: "trackers": [{"label": "HIGHEST BID", "pos": [.2, .07], "from": 0, "values": {"0": "$500,000", "9": "$2,000,000"}},
+    #                          {"label": "MIDNIGHT IN", "pos": [.2, .13], "from": 7, "clock": "05:58:46"}]   (clock ticks down in real seconds)
+    for tr in CFG.get('trackers', []):
+        if i < tr.get('from', 0) or ('to' in tr and i > tr['to']): continue
+        t_on = T - starts[tr.get('from', 0)]; a = E.eout(t_on / .35)
+        if 'clock' in tr:
+            h_, m_, s_ = [int(v) for v in tr['clock'].split(':')]; left = max(0, h_ * 3600 + m_ * 60 + s_ - int(t_on))
+            val = f'{left // 3600:02d}:{left % 3600 // 60:02d}:{left % 60:02d}'; pop = 0
+        else:
+            ks = sorted(int(k) for k in tr['values']); k = max([q for q in ks if q <= i] or [ks[0]]); val = tr['values'][str(k)]
+            pop = max(0.0, 1 - (T - starts[k]) / .35) if k > tr.get('from', 0) else 0
+        sc = 1 + .18 * pop; tx, ty = tr.get('pos', [.22, .07])[0] * E.W, tr.get('pos', [.22, .07])[1] * E.H
+        fv = skia.Font(E.TF, 62 * sc); fl = skia.Font(E.TF, 26); wv = max(fv.measureText(val), fl.measureText(tr['label'])) + 48
+        x0 = tx - wv / 2
+        cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0 + 5, ty + 7, wv, 118 * sc), 18, 18), E.P(E.C(0, 0, 0, 120 * a)))
+        cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0, ty, wv, 118 * sc), 18, 18), E.P(E.C(252, 248, 238, 250 * a)))
+        cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0, ty, wv, 118 * sc), 18, 18), E.P(E.C(25, 25, 30, 255 * a), 'stroke', 5))
+        cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0 + 8, ty + 8, wv - 16, 34), 9, 9), E.P(E.C(*tr.get('color', (205, 40, 45)), 255 * a)))
+        cv.drawString(tr['label'], tx - fl.measureText(tr['label']) / 2, ty + 34, fl, E.P(E.C(255, 255, 255, 255 * a)))
+        cv.drawString(val, tx - fv.measureText(val) / 2, ty + 42 + 62 * sc, fv, E.P(E.C(25, 25, 30, 255 * a)))
     for words, t0, t1 in caps:
         if t0 <= T < max(t1, t0 + .25):
             E.caption(cv, words, t0, T, HL, y=(E.H * CAP_Y if E.H > E.W else E.H * .9)); break
