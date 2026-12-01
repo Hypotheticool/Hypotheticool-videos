@@ -1,0 +1,153 @@
+{
+ "slug": "pick-how-to-escape-a-rip-current",
+ "title": "A rip current is pulling you out: swim to shore, swim sideways, float, or wave for help?",
+ "format": "pick-a-scenario",
+ "root": "/home/claude/b3d/rip",
+ "lines": [
+  "A rip current is dragging you out.",
+  "Pick one: swim to shore, swim sideways, float, or wave for help.",
+  "Pick one, two, three or four, and comment. Think fast.",
+  "Rip currents can flow up to eight feet per second.",
+  "That's faster than an Olympic swimmer can sprint.",
+  "In the U.S., they kill about a hundred people a year.",
+  "Number one, swim straight back to shore. It's what everyone tries.",
+  "But you'd be fighting the current head on, and even strong swimmers wear out.",
+  "Number two, swim sideways, parallel to the beach.",
+  "It's what the weather service teaches, to slip out of the current's path.",
+  "But one study found it's a coin flip whether you swim into the current's loop.",
+  "Number three, float. Don't fight it at all.",
+  "Rip currents don't pull you under. They pull you out.",
+  "And one oceanographer found most of the rips he studied flow in giant circles.",
+  "Float calmly, and they often carry you back toward the waves within minutes.",
+  "Number four, wave and yell for help. Face the shore and signal a lifeguard.",
+  "Rips cause over eighty percent of lifeguard rescues on U.S. surf beaches.",
+  "So which one wins? It's not just one.",
+  "Float first, stay calm, and wave for help.",
+  "Then swim sideways out of the current, and back to shore at an angle.",
+  "The only wrong answer is number one.",
+  "So swim near a lifeguard, because one day, out of nowhere,"
+ ],
+ "pops": true,
+ "durs": [
+  2.238,
+  4.477,
+  3.714,
+  3.353,
+  3.065,
+  3.519,
+  4.308,
+  4.677,
+  3.441,
+  4.233,
+  4.76,
+  2.824,
+  3.385,
+  5.499,
+  4.712,
+  5.116,
+  5.454,
+  2.724,
+  3.04,
+  4.239,
+  2.67,
+  3.759
+ ],
+ "sources": {
+  "speed_8fts_olympic": [
+   "https://oceanservice.noaa.gov/facts/ripcurrent.html",
+   "https://www.weather.gov/safety/ripcurrent-surviving",
+   "https://www.nesdis.noaa.gov/about/k-12-education/oceans-coasts/how-do-i-escape-rip-currents"
+  ],
+  "about_100_deaths_us": [
+   "https://oceanservice.noaa.gov/facts/ripcurrent.html",
+   "https://www.nesdis.noaa.gov/about/k-12-education/oceans-coasts/how-do-i-escape-rip-currents",
+   "https://nhess.copernicus.org/articles/19/389/2019/"
+  ],
+  "dont_swim_straight_in": [
+   "https://www.weather.gov/safety/ripcurrent-surviving",
+   "https://www.nesdis.noaa.gov/about/k-12-education/oceans-coasts/how-do-i-escape-rip-currents",
+   "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+  ],
+  "swim_parallel_official": [
+   "https://www.weather.gov/safety/ripcurrent-surviving",
+   "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+  ],
+  "parallel_50_50": [
+   "https://nps.edu/-/littoral-research-revolutionizes-understanding-of-rip-currents",
+   "https://www.outsideonline.com/outdoor-adventure/water-activities/everything-you-know-about-surviving-rip-currents-wrong"
+  ],
+  "not_under": [
+   "https://www.weather.gov/safety/ripcurrent-surviving",
+   "https://www.nesdis.noaa.gov/about/k-12-education/oceans-coasts/how-do-i-escape-rip-currents"
+  ],
+  "circulate_80_90_float_3_6_min": [
+   "https://nps.edu/-/littoral-research-revolutionizes-understanding-of-rip-currents",
+   "https://www.outsideonline.com/outdoor-adventure/water-activities/everything-you-know-about-surviving-rip-currents-wrong"
+  ],
+  "wave_for_help": [
+   "https://www.weather.gov/safety/ripcurrent-surviving",
+   "https://www.nesdis.noaa.gov/about/k-12-education/oceans-coasts/how-do-i-escape-rip-currents"
+  ],
+  "over_80pct_rescues": [
+   "https://nhess.copernicus.org/articles/19/389/2019/",
+   "https://nps.edu/-/littoral-research-revolutionizes-understanding-of-rip-currents",
+   "https://www.accuweather.com/en/accuweather-ready/rip-current-safety-what-to-know-and-how-to-escape/967120"
+  ]
+ },
+ "hl": [
+  "rip",
+  "current",
+  "dragging",
+  "out",
+  "swim",
+  "shore",
+  "sideways",
+  "float",
+  "wave",
+  "help",
+  "comment",
+  "fast",
+  "eight",
+  "feet",
+  "Olympic",
+  "sprint",
+  "hundred",
+  "kill",
+  "straight",
+  "everyone",
+  "fighting",
+  "head",
+  "strong",
+  "wear",
+  "parallel",
+  "weather",
+  "slip",
+  "path",
+  "coin",
+  "flip",
+  "loop",
+  "fight",
+  "under",
+  "pull",
+  "oceanographer",
+  "circles",
+  "calmly",
+  "back",
+  "minutes",
+  "yell",
+  "lifeguard",
+  "eighty",
+  "percent",
+  "rescues",
+  "wins",
+  "calm",
+  "angle",
+  "wrong",
+  "one",
+  "nowhere",
+  "Navy",
+  "Face",
+  "signal",
+  "first"
+ ]
+}
