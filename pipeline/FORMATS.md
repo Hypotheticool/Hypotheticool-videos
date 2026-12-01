@@ -4,11 +4,11 @@ Every Short is one of five formats. Store the format in the topic JSON as `"form
 
 ## Rotation (Shorts only; the weekly long video is always What If)
 Repeat this 7-step cycle (added 2026-11-29: mystery stories): **story → what-if → mystery → would-you-rather → story → pick-a-scenario → mystery**. Older claims/topics written under the previous 6-step cycle: find the latest format and continue from that format's FIRST position in this new cycle.
-**Part 2s:** when a story's topic json has `"cliffhanger": true`, the NEXT story slot makes its Part 2 (same `series`, `part` + 1, same cast and set, a 1-line "Previously…" recap, then the payoff). It's still 60–90 s, still accurate, and it can end on another cliffhanger for a Part 3 (max 3 parts), otherwise it resolves. Story topic jsons carry `"series": "<slug of part 1>"`, `"part": N`, `"cliffhanger": true|false`. Titles: "... (Part 2)".
+**Part 2s:** when a story's topic json has `"cliffhanger": true`, the NEXT story slot makes its Part 2 (same `series`, `part` + 1, same cast and set, a 1-line "Previously…" recap, then the payoff). It's still 35–50 s, still accurate, and it can end on another cliffhanger for a Part 3 (max 3 parts), otherwise it resolves. Story topic jsons carry `"series": "<slug of part 1>"`, `"part": N`, `"cliffhanger": true|false`. Titles: "... (Part 2)".
 Special posts (claim/topic format starting with `special-`, e.g. a trending-event special the user asked for) are SKIPPED when working out the rotation. To find the next format, sort the Short topic files in `pipeline/topics/` and the claims in `pipeline/claims/` by post date/time and take the latest one that has a format (a claim file's first line can start with `format: <name>`). Then use the next step of the cycle. If two runs collide on the same slot, the claim file decides.
 
-## LENGTH: every Short is 60–90 seconds (user's rule, 2026-11-22). Never over 1:30.
-About 18–26 narration lines. Longer Shorts must still move: a new shot every 1.5–2.5 s, and the story keeps escalating so nobody swipes. Keep the full render within the run's time: use plates + 2D motion, simple sets and cheaper samples on wide shots.
+## LENGTH: every Short is 35–50 seconds (user's rule, 2026-12-01; replaces the old 60–90 s rule). Never over 50 s.
+Why: our 85–90 s Shorts were watched for only ~25–35 s on average (about a third), so YouTube/Instagram stopped pushing them past ~1,000 views. About 11–16 narration lines. Cut ruthlessly: one setup line at most, every line adds something new, no recap, no filler. A new shot every 1.5–2.5 s. Keep the full render within the run's time: use plates + 2D motion, simple sets and cheaper samples on wide shots.
 
 ## STORY MODE (format: story): the user's 2nd reference ("The Bottom Floor Disappears Every Day", a viral cartoon story Short). Fact videos (what-if, would-you-rather, pick-a-scenario) follow HOUSE STYLE instead, though they may borrow the cast for a quick reaction shot.
 Study pipeline/reference/story_ref_*.jpg. Copy the techniques, never the story, characters or visuals.
@@ -19,7 +19,7 @@ Study pipeline/reference/story_ref_*.jpg. Copy the techniques, never the story, 
 - **Escalation and countdown:** a timer, a shrinking number or rising stakes all the way through ("41 floors left", "12 hours of oxygen").
 - **Shot grammar:** wide establishing shot → over-the-shoulder → extreme close-up on a face reaction → prop insert → wide. Quick whip-pans or motion-blur transitions between beats. Shallow depth of field on close-ups. Warm practical lights (lamps, screens) in moody, dark-blue/industrial sets.
 - **Captions:** 1–2 words, white with a heavy dark outline and the key word highlighted, placed just below the middle of the frame (compose.py CAP_Y = 0.62). Keep faces and key action above that line.
-- **PACING (user's rule 2026-11-30: stories were too slow, too much build-up):** cold open IN the action: line 1 is the most dramatic moment, not setup. Explain the premise in ONE line within the first 5 s. At most 2 lines of setup in the whole video. Something new happens EVERY line (a clue, a reaction, a number changing, a turn); cut any line that only describes mood or restates. The first turn/escalation lands by 10 s, the twist or payoff by ~50 s. Aim for 60–70 s, never padded toward 90. Fast cuts (1–2 s) during escalation; save `{pause}` for reveals only.
+- **PACING (user's rule 2026-11-30: stories were too slow, too much build-up):** cold open IN the action: line 1 is the most dramatic moment, not setup. Explain the premise in ONE line within the first 5 s. At most 2 lines of setup in the whole video. Something new happens EVERY line (a clue, a reaction, a number changing, a turn); cut any line that only describes mood or restates. The first turn/escalation lands by 10 s, the twist or payoff by ~40 s. Aim for 40–50 s. Fast cuts (1–2 s) during escalation; save `{pause}` for reveals only.
 - **Ending:** end on a twist that loops back into line 1, or on a cliffhanger with on-screen "PART 2?" (set `"cliffhanger": true`; the next story slot continues it). Viewers should feel they must follow to see what happens.
 - **Titles:** story-style, e.g. "The Sun went out at 8:12 AM 🌑" / "... (Part 2)", plus #shorts. Hashtags include #story #whatif #shorts #science.
 
@@ -29,13 +29,13 @@ Study what made it work; copy the techniques, NEVER its story, building, charact
 - **The rule, then the break.** First 15 s: show how the system always works. Then one day it changes: a light doesn't come on, a number is crossed off, the count is one short. Everything after is the narrator noticing more.
 - **A clue every 5–8 s.** Small sensory details that stack up: knocking at night, a buzz, rain, footsteps, a whisper through a vent, a name on a list, a door with planks across it. Each clue gets its own close-up shot.
 - **One unexplained figure** (e.g. a caretaker in a hazmat suit, a conductor nobody has seen the face of). Never fully explained; seen through a peephole, at the end of a corridor, at a window.
-- **PACING (user's rule 2026-11-30: applies to mystery too, too much build-up):** cold open IN the action: line 1 is the most dramatic moment, not setup. Explain the premise in ONE line within the first 5 s. At most 2 lines of setup in the whole video. Something new happens EVERY line (a clue, a reaction, a number changing, a turn); cut any line that only describes mood or restates. The first turn/escalation lands by 10 s, the twist or payoff by ~50 s. Aim for 60–70 s, never padded toward 90. Fast cuts (1–2 s) during escalation; save `{pause}` for reveals only.
+- **PACING (user's rule 2026-11-30: applies to mystery too, too much build-up):** cold open IN the action: line 1 is the most dramatic moment, not setup. Explain the premise in ONE line within the first 5 s. At most 2 lines of setup in the whole video. Something new happens EVERY line (a clue, a reaction, a number changing, a turn); cut any line that only describes mood or restates. The first turn/escalation lands by 10 s, the twist or payoff by ~40 s. Aim for 40–50 s. Fast cuts (1–2 s) during escalation; save `{pause}` for reveals only.
 - **Twist + loop.** The last 10 s reveal what was really going on and reframe the opening; the final line flows straight back into line 1 (the reference opens and ends on the same two words). Or end on a cliffhanger and use the Part 2 rules.
 - **Tone:** eerie and tense, not gory. No blood, injuries or violence on screen; implied only. Fine for a general audience (still madeForKids false).
 - **Voice:** one narrator (am_puck), first person, short plain sentences, past tense. At most 2–4 short dialogue lines with @voice tags. Same pronunciation rules.
 - **Visuals (our own cast and sets in kit.py, never Roblox/game assets):** rainy night exterior establishing shot (volume_cloud/rain particles, wet street lamps), then moody interiors: cold green corridors with flickering strip lights vs warm lamp-lit rooms, a dark-blue night palette. The numbered motif prop (light board, list, clock) gets repeated extreme close-ups that change as the story escalates (lights going out one by one). POV shots (peephole fisheye, under-door gap, through rain on glass), slow push-ins, whip-pans between beats. A new shot every 1.5–2.5 s. Use the recurring cast (kai/leo/mia/nora) as residents with set_expr reactions.
 - **Captions:** TOP of the frame, ALL CAPS, 1–2 words, white with a heavy dark outline, key words highlighted. Set `"cap_y": 0.12, "cap_upper": true` in the topic json. Keep overlays out of the top 20% (use the middle/lower half), and skip badges: the story carries it.
-- **Length:** 60–90 s like every Short (the reference ran ~2:25; if a story needs more, split it with the Part 2 rules instead of going over 90 s).
+- **Length:** 35–50 s like every Short (the reference ran ~2:25; if a story needs more, split it with the Part 2 rules instead of going over 50 s).
 - **Market research:** same table rule: 10+ recent animated mystery/creepy story Shorts with views and views/day; pick the premise type (place + system) that's winning, then write an original story.
 - **Title:** short ominous phrase + emoji + #shorts, e.g. "The 7 AM count was one short 🚪 #shorts", "... (Part 2)". Hashtags: #story #mystery #shorts #animation #creepy. Description starts with the hook and includes "An original fictional story."
 
@@ -70,7 +70,10 @@ The narration must breathe like a person telling it, not read like a list. Mark 
 - After audio_prep, listen check: pronunciation.txt plus the durations; if a pause feels dead (nothing changes on screen), cut it or put a visual beat (cut, zoom, reaction) on it.
 
 ## The first second (ALL Shorts): stop the swipe
-Our first Short kept only 54% of viewers (46% swiped away immediately). Top Shorts keep 70%+. Every Short must win the first second:
+Our first Short kept only 54% of viewers (46% swiped away immediately). Top Shorts keep 70%+. On Instagram (Nov 2026) our Reels that lost only 25–31% in the first 3 s got 1,300–2,000 views; the ones that lost 35–50% got ~150. Every Short must win the first second:
+- **STRONGER FIRST FRAME (user's rule 2026-12-01):** frame 1 is an EXTREME close-up or the single most shocking image of the video, mid-action, filling the frame (a face in panic, a wave about to hit, a red-hot meteor inches away, the number exploding onto the screen). Bright subject on a dark background, saturated warm accent, strong contrast, motion already happening (fast push-in, shake, debris flying). Never a wide/establishing shot, a calm scene, text on black, or anything that needs context. Check it as a still: would it stop YOUR thumb at phone size? If not, redo it.
+- **Hook text = the payoff or a shocking number, 2–5 words, huge** (e.g. "120 MPH INTO WATER", "ONLY 27 PEOPLE", "IT WASN'T EMPTY"). Line 1 spoken says the same thing in ≤7 words, starting on frame 1.
+- **Answer the hook only at the end** so the loop pays off; never resolve it in the first half.
 - **Frame 1 is the payoff.** The most dramatic, high-contrast shot of the video is already in motion on the very first frame: the subject is big in frame, bright against the dark, with something visibly happening (exploding, falling, collapsing, glowing). No black or empty frames, no fade-in, no intro, no logo, no slow establishing shot.
 - **The voice starts on frame 1.** audio_prep/engine do this automatically (HOOK_LEAD = 0.02 s for line 1); never add silence or music before it. Line 1 is at most ~2 seconds when spoken (under 8 words).
 - **On-screen hook text from frame 1:** scene 0's meta.json must include `{"type":"hook","text":"<2-6 punchy words>"}`, a short, bold, TRUE version of the payoff (e.g. "THE SKY WOULD GO DARK", "2 TONS WOULD SURVIVE"). It's drawn big at the top (white, last row yellow) and is visible from frame 1, so people who scroll with the sound off are hooked too. Keep the line-1 caption too.
@@ -124,9 +127,9 @@ When counting posts for the monthly cap or the 2-a-day cap, ignore Metricool pos
 - Captions sit just below the middle (mystery: at the top, see MYSTERY MODE), so overlays only use the free part of the frame.
 
 ## what-if
-18–26 lines, 60–90 s. As before: line 2 asks "What if…?", then explains what would really happen. CTA uses the default text. Titles keep the "What if" framing. Hashtags include #whatif #shorts.
+11–16 lines, 35–50 s. As before: line 2 asks "What if…?", then explains what would really happen. CTA uses the default text. Titles keep the "What if" framing. Hashtags include #whatif #shorts.
 
-## would-you-rather (18–26 lines, 60–90 s)
+## would-you-rather (11–16 lines, 35–50 s)
 - Two science-based options that are interesting to compare, e.g. "a day on Mars or a day on the Moon", "swim in the Dead Sea or float on Titan's lakes".
 - Line 2: "Would you rather <A> or <B>?". Keep a `{"type":"choice","a":"<A, max ~4 words>","b":"<B>"}` overlay on every scene from line 2 until the verdict.
 - Next scene: "Comment A or B." with a `{"type":"prompt","text":"Comment A or B","pos":[0.5,0.42]}` overlay and a `{"type":"countdown","secs":3,"pos":[0.5,0.55]}` overlay. Make this scene at least 3.5 s; a pause or "Think about it" line helps.
@@ -135,7 +138,7 @@ When counting posts for the monthly cap or the 2-a-day cap, ignore Metricool pos
 - Last line loops back into the hook. Use `{"type":"cta","text":"FOLLOW FOR MORE WOULD YOU RATHERS"}` on the last scene with no choice overlay there.
 - Title: "Would you rather <A> or <B>? 🤔 #shorts" (accurate, under 100 chars). Hashtags include #wouldyourather #shorts #science.
 
-## pick-a-scenario (18–26 lines, 60–90 s)
+## pick-a-scenario (11–16 lines, 35–50 s)
 - 3 or 4 short options in one theme, e.g. "Pick a planet to stand on for 10 seconds: Venus, Mars, Jupiter, Neptune".
 - Line 2: "Pick one: <theme>." Show `{"type":"options","items":["<option 1, max ~5 words>", ...]}` on that scene and the next one.
 - Next scene: "Pick 1, 2, 3 or 4 and comment." with `{"type":"countdown","secs":3,"pos":[0.5,0.55]}` (at least 3.5 s).
