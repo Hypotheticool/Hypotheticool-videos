@@ -292,9 +292,12 @@ AUTO_SAY = [   # words the voice gets wrong on its own; fixed automatically ever
 VOICE_TAG = re.compile(r'^@([a-z]{2}_[a-z]+):\s*')   # '@af_heart: "Kai, stop."' = this line is spoken by a character voice
 def line_voice(line):
     m = VOICE_TAG.match(line); return m.group(1) if m else VOICE
-def shown(line): line = VOICE_TAG.sub('', line); return MARK.sub(lambda m: m.group(1), line)
+# Pauses: '{beat}' = 0.35 s, '{pause}' = 0.6 s, '{pause 1.2}' = custom. Anywhere in a line (mid-line or at the end = extra hold after the line).
+PAUSE = re.compile(r'\s*\{(pause|beat)(?:\s+([\d.]+))?\}\s*')
+def pause_len(m): return float(m.group(2)) if m.group(2) else (.35 if m.group(1) == 'beat' else .6)
+def shown(line): line = VOICE_TAG.sub('', line); line = PAUSE.sub(' ', line).strip(); return MARK.sub(lambda m: m.group(1), line)
 def spoken(line):
-    line = VOICE_TAG.sub('', line); line = MARK.sub(lambda m: m.group(2), line)
+    line = VOICE_TAG.sub('', line); line = PAUSE.sub(' ', line).strip(); line = MARK.sub(lambda m: m.group(2), line)
     for a, b in AUTO_SAY: line = re.sub(a, b, line)
     return line
 def unmarked_heteronyms(line):
@@ -306,11 +309,35 @@ def tts_lines(lines):
     k = Kokoro(f'{TTS_DIR}/kokoro-v1.0.onnx', f'{TTS_DIR}/voices-v1.0.bin')
     out = []
     for ln in lines:
-        a, sr = k.create(spoken(ln), voice=line_voice(ln), speed=VOICE_SPEED, lang='en-us')
-        a = np.asarray(a, np.float32); env = np.abs(a) > 0.01
-        i0 = max(0, np.argmax(env) - int(.03 * sr)); i1 = min(len(a), len(a) - np.argmax(env[::-1]) + int(.08 * sr))
-        out.append((a[i0:i1], sr))
+        voice = line_voice(ln); body = VOICE_TAG.sub('', ln)
+        parts, pauses, pos = [], [], 0
+        for m in PAUSE.finditer(body): parts.append(body[pos:m.start()]); pauses.append(pause_len(m)); pos = m.end()
+        parts.append(body[pos:]); pauses.append(0.0)
+        chunks, sr = [], 24000
+        for txt, p in zip(parts, pauses):
+            if txt.strip():
+                a, sr = k.create(spoken(txt), voice=voice, speed=VOICE_SPEED, lang='en-us')
+                a = np.asarray(a, np.float32); env = np.abs(a) > 0.01
+                i0 = max(0, np.argmax(env) - int(.03 * sr)); i1 = min(len(a), len(a) - np.argmax(env[::-1]) + int(.08 * sr))
+                chunks.append(a[i0:i1])
+            if p: chunks.append(np.zeros(int(p * sr), np.float32))
+        out.append((np.concatenate(chunks) if chunks else np.zeros(int(.3 * sr), np.float32), sr))
     return out
+
+def line_word_times(line, dur):
+    """word timings for a raw script line (with {pause}/{beat} tokens): words wait out the pauses, so captions stay in sync"""
+    body = VOICE_TAG.sub('', line); segs, pos, gaps = [], 0, []
+    for m in PAUSE.finditer(body): segs.append(body[pos:m.start()]); gaps.append(pause_len(m)); pos = m.end()
+    segs.append(body[pos:]); gaps.append(0.0)
+    segs = [MARK.sub(lambda m: m.group(1), x).split() for x in segs]
+    speech = max(.1, dur - sum(gaps)); wsum = lambda ws: sum(len(re.sub(r'[^\w]', '', w)) + 2.2 + (2.5 if re.search(r'[,.!?…]$', w) else 0) for w in ws)
+    total = sum(wsum(ws) for ws in segs) or 1; res, t = [], 0.0
+    for ws, g in zip(segs, gaps):
+        if ws:
+            d = speech * wsum(ws) / total
+            res += [(t + a, t + b) for a, b in word_times(' '.join(ws), d)]; t += d
+        t += g
+    return res
 
 def word_times(line, dur):
     words = line.split(); wts = [len(re.sub(r'[^\w]', '', w)) + 2.2 + (2.5 if re.search(r'[,.!?…]$', w) else 0) for w in words]

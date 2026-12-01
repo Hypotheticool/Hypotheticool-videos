@@ -23,7 +23,7 @@ if cfg.get('pops', True):   # soft pop on every caption chunk (pacing)
     L = int(.045 * sr); tt = np.arange(L) / sr
     pop = (np.sin(2 * np.pi * (950 - 4000 * tt) * tt) * np.exp(-tt * 90)).astype(np.float32) * .07
     for i, ((a, _), ln) in enumerate(zip(clips, cfg['lines'])):
-        for words, t0, t1 in E.chunk_words(E.shown(ln), E.word_times(E.shown(ln), len(a) / sr)):
+        for words, t0, t1 in E.chunk_words(E.shown(ln), E.line_word_times(ln, len(a) / sr)):
             k = int(max(0, starts[i] + E.lead(i) + t0 - .05) * sr)
             if 0 <= k < n - L: voice[k:k + L] += pop
 sf.write(f'{out}/voice_raw.wav', voice, sr)

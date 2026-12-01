@@ -19,6 +19,7 @@ Study pipeline/reference/story_ref_*.jpg. Copy the techniques, never the story, 
 - **Escalation and countdown:** a timer, a shrinking number or rising stakes all the way through ("41 floors left", "12 hours of oxygen").
 - **Shot grammar:** wide establishing shot → over-the-shoulder → extreme close-up on a face reaction → prop insert → wide. Quick whip-pans or motion-blur transitions between beats. Shallow depth of field on close-ups. Warm practical lights (lamps, screens) in moody, dark-blue/industrial sets.
 - **Captions:** 1–2 words, white with a heavy dark outline and the key word highlighted, placed just below the middle of the frame (compose.py CAP_Y = 0.62). Keep faces and key action above that line.
+- **PACING (user's rule 2026-11-30: stories were too slow, too much build-up):** cold open IN the action: line 1 is the most dramatic moment, not setup. Explain the premise in ONE line within the first 5 s. At most 2 lines of setup in the whole video. Something new happens EVERY line (a clue, a reaction, a number changing, a turn); cut any line that only describes mood or restates. The first turn/escalation lands by 10 s, the twist or payoff by ~50 s. Aim for 60–70 s, never padded toward 90. Fast cuts (1–2 s) during escalation; save `{pause}` for reveals only.
 - **Ending:** end on a twist that loops back into line 1, or on a cliffhanger with on-screen "PART 2?" (set `"cliffhanger": true`; the next story slot continues it). Viewers should feel they must follow to see what happens.
 - **Titles:** story-style, e.g. "The Sun went out at 8:12 AM 🌑" / "... (Part 2)", plus #shorts. Hashtags include #story #whatif #shorts #science.
 
@@ -28,6 +29,7 @@ Study what made it work; copy the techniques, NEVER its story, building, charact
 - **The rule, then the break.** First 15 s: show how the system always works. Then one day it changes: a light doesn't come on, a number is crossed off, the count is one short. Everything after is the narrator noticing more.
 - **A clue every 5–8 s.** Small sensory details that stack up: knocking at night, a buzz, rain, footsteps, a whisper through a vent, a name on a list, a door with planks across it. Each clue gets its own close-up shot.
 - **One unexplained figure** (e.g. a caretaker in a hazmat suit, a conductor nobody has seen the face of). Never fully explained; seen through a peephole, at the end of a corridor, at a window.
+- **PACING (user's rule 2026-11-30: applies to mystery too, too much build-up):** cold open IN the action: line 1 is the most dramatic moment, not setup. Explain the premise in ONE line within the first 5 s. At most 2 lines of setup in the whole video. Something new happens EVERY line (a clue, a reaction, a number changing, a turn); cut any line that only describes mood or restates. The first turn/escalation lands by 10 s, the twist or payoff by ~50 s. Aim for 60–70 s, never padded toward 90. Fast cuts (1–2 s) during escalation; save `{pause}` for reveals only.
 - **Twist + loop.** The last 10 s reveal what was really going on and reframe the opening; the final line flows straight back into line 1 (the reference opens and ends on the same two words). Or end on a cliffhanger and use the Part 2 rules.
 - **Tone:** eerie and tense, not gory. No blood, injuries or violence on screen; implied only. Fine for a general audience (still madeForKids false).
 - **Voice:** one narrator (am_puck), first person, short plain sentences, past tense. At most 2–4 short dialogue lines with @voice tags. Same pronunciation rules.
@@ -59,6 +61,13 @@ The voice engine reads words without context, so it guesses wrong on words spell
 - audio_prep.py stops with "PRONUNCIATION CHECK FAILED" if a common heteronym (lead, read, live, wind, tear, minute, close, bass, bow, row, wound, object, present, record, content, produce, project…) isn't marked. Mark it even when the default reading is right (e.g. `[lead](leed)` for "to lead").
 - After audio_prep, READ `<root>/pronunciation.txt` (the phonemes the voice will use for every line) and fix anything wrong: names (people, probes, places), units and symbols (write "kilometers", "degrees Celsius", never "km" or "°C" in the spoken part), abbreviations (NASA = "NASA", ESA = "E S A" or "ee-sa" as officially said), big numbers (write them in words), and years.
 - Listen check: render line 1 and any line with a name or number, and confirm by its phonemes that it matches the intended pronunciation before the full render.
+
+## DELIVERY: pauses and rhythm (EVERY video, user's rule 2026-11-30)
+The narration must breathe like a person telling it, not read like a list. Mark pauses in the script:
+- `{beat}` = 0.35 s, `{pause}` = 0.6 s, `{pause 1.0}` = custom. Use them mid-line or at the end of a line (= a hold before the next line). Captions stay in sync automatically.
+- Where to pause: right before a reveal or twist ("Nobody had opened it." {pause}), after a big number lands, between a question and its answer, after a character's line before the reaction, before the last line of a story. Never pause in the first 2 seconds, and never more than about one pause every 3 lines.
+- Vary rhythm: mix very short lines ("Silence.", "Then it moved.") with normal ones. Use commas and full stops the way a speaker breathes. No line over ~18 words.
+- After audio_prep, listen check: pronunciation.txt plus the durations; if a pause feels dead (nothing changes on screen), cut it or put a visual beat (cut, zoom, reaction) on it.
 
 ## The first second (ALL Shorts): stop the swipe
 Our first Short kept only 54% of viewers (46% swiped away immediately). Top Shorts keep 70%+. Every Short must win the first second:
