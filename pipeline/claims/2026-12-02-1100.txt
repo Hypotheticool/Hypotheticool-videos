@@ -1,2 +1,4 @@
 format: pick-a-scenario
 topic: A rip current is pulling you out: swim to shore, swim sideways, float, or wave for help? (NOAA/NWS: up to 8 ft/s > Olympic swimmer, ~100 US deaths/yr; swimming straight in exhausts you; parallel = NWS advice but MacMahan 50-50 into a circulating loop; rips pull out not under; 80-90% of rips studied circulate, floating often returns you in 3-6 min; face shore + wave; >80% of surf rescues; verdict: float + wave, then sideways and back at an angle; loops)
+status: made 2026-11-30 ~8:40 PM ET; video videos/2026-12-02-pick-how-to-escape-a-rip-current.mp4 (85.2 s)
+scheduled: Metricool 2026-12-02 11:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=6136223238608865352
