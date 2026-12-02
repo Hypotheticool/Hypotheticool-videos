@@ -1,0 +1,94 @@
+{
+ "slug": "2026-12-04-wyr-no-seatbelt-or-no-airbag",
+ "title": "Would you rather crash with no seatbelt or no airbag?",
+ "format": "would-you-rather",
+ "root": "/home/claude/b3d/crash",
+ "lines": [
+  "Your car is about to crash.",
+  "Would you rather have no seatbelt, or no airbag?",
+  "Comment A or B. {beat} Think fast. {pause}",
+  "Option A, no belt: the car stops, {beat} but you don't.",
+  "At thirty miles an hour, that's like falling three stories.",
+  "And the airbag bursts out at up to two hundred miles an hour.",
+  "Option B, no airbag: the belt holds you in your seat.",
+  "In a head-on crash, a belt alone cuts your risk of dying by half.",
+  "An airbag alone? {beat} About a third.",
+  "B wins. {beat} Keep the belt.",
+  "Yet nearly half of people killed in crashes weren't buckled.",
+  "In [1959](nineteen fifty-nine), Volvo gave its new belt design away, free.",
+  "It's credited with saving over a million [lives](lyves).",
+  "So buckle up, {beat} because one day,"
+ ],
+ "hl": [
+  "crash",
+  "seatbelt",
+  "airbag",
+  "A",
+  "B",
+  "stops",
+  "don't",
+  "thirty",
+  "three",
+  "stories",
+  "two",
+  "hundred",
+  "belt",
+  "hurt",
+  "hips",
+  "chest",
+  "half",
+  "third",
+  "wins",
+  "Keep",
+  "half",
+  "buckled",
+  "1959",
+  "Volvo",
+  "free",
+  "million",
+  "buckle"
+ ],
+ "durs": [
+  2.001,
+  3.254,
+  3.676,
+  3.842,
+  3.796,
+  4.164,
+  3.811,
+  4.592,
+  3.038,
+  2.688,
+  3.77,
+  4.848,
+  3.165,
+  3.03
+ ],
+ "sources": {
+  "belt_50_airbag_34_both_61_frontal": [
+   "https://www.iihs.org/topics/airbags",
+   "https://www.boston.com/cars/car-guides/2019/05/30/despite-deaths-injuries-and-recalls-air-bags-still-save-lives/ (NHTSA 29%, 61%)",
+   "https://www.nhtsa.gov/vehicle-safety/seat-belts (45% cars, 60% light trucks)"
+  ],
+  "airbag_works_with_belt_can_injure_unbelted": [
+   "https://www.iihs.org/topics/airbags",
+   "https://www.nhtsa.gov/vehicle-safety/seat-belts"
+  ],
+  "airbag_up_to_200mph_1_25s": [
+   "https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/airbag1.htm",
+   "https://www.popsci.com/how-airbags-are-supposed-to-work/"
+  ],
+  "30mph_equals_30ft_fall": [
+   "physics: v^2=2gh, 13.4 m/s -> 9.2 m"
+  ],
+  "nearly_half_killed_unbelted": [
+   "https://iihs.org/topics/seat-belts",
+   "https://www.nhtsa.gov/vehicle-safety/seat-belts (48% in 2024)"
+  ],
+  "volvo_1959_free_1M_lives": [
+   "https://www.volvogroup.com/en/about-us/heritage/three-point-safety-belt.html",
+   "https://www.history.com/this-day-in-history/july-17/three-point-seatbelt-inventor-nils-bohlin-born",
+   "https://lemelson.mit.edu/resources/nils-bohlin"
+  ]
+ }
+}
