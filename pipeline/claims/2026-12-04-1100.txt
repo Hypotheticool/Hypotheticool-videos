@@ -1,3 +1,4 @@
 format: would-you-rather
 topic: Your car is about to crash: no seatbelt or no airbag? (30 mph = 3-story fall; airbag up to 200 mph, built to work with a belt; IIHS frontal: belt alone -50%, airbag alone -34%, both -61%; B wins; ~half of 2024 crash deaths unbelted (NHTSA 48%); twist: Volvo 1959 3-point belt shared free, 1M+ lives; loops)
 status: made 2026-12-02 ~1:10 PM ET; video videos/2026-12-04-wyr-no-seatbelt-or-no-airbag.mp4 (49.7 s)
+scheduled: Metricool 2026-12-04 11:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=-3652071241143202298
