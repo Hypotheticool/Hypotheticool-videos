@@ -1,0 +1,129 @@
+{
+ "slug": "2026-12-03-what-if-every-human-vanished",
+ "title": "What if every human vanished?",
+ "format": "what-if",
+ "root": "/home/claude/b3d/vanish",
+ "lines": [
+  "Every human on Earth just vanished.",
+  "What if we never came back?",
+  "Within days, the power fails, and cities go dark.",
+  "New York's subway pumps out thirteen million gallons a day.",
+  "Without us, it floods in about two days.",
+  "Nuclear backup fuel lasts about a week. Then many reactors could melt down.",
+  "Yet around Chernobyl, evacuated in nineteen eighty-six, wolves thrive.",
+  "In about ten years, trees sprout from parking lots.",
+  "Within centuries, steel bridges could rust and fall.",
+  "Stone lasts. Mount Rushmore wears one inch every ten thousand years.",
+  "But our farthest trace isn't on Earth. {pause}",
+  "Our radio and TV signals have raced over a hundred light-years into space.",
+  "Fainter every year, they'll keep going, long after..."
+ ],
+ "hl": [
+  "HUMAN",
+  "VANISHED",
+  "EIGHT",
+  "BILLION",
+  "GOOD",
+  "HOURS",
+  "DARK",
+  "NEW",
+  "YORK",
+  "THIRTEEN",
+  "MILLION",
+  "GALLONS",
+  "SUBWAY",
+  "FLOODS",
+  "TWO",
+  "DAYS",
+  "NUCLEAR",
+  "WEEK",
+  "FUEL",
+  "MELT",
+  "CHERNOBYL",
+  "NINETEEN",
+  "EIGHTY-SIX",
+  "WOLVES",
+  "SEVEN",
+  "TIMES",
+  "TEN",
+  "YEARS",
+  "TREES",
+  "CENTURIES",
+  "BRIDGES",
+  "FALL",
+  "STONE",
+  "RUSHMORE",
+  "ONE",
+  "INCH",
+  "THOUSAND",
+  "FARTHEST",
+  "EARTH",
+  "RADIO",
+  "TV",
+  "SPACE",
+  "HUNDRED",
+  "LIGHT-YEARS",
+  "FAINTER",
+  "AFTER"
+ ],
+ "pops": true,
+ "durs": [
+  2.396,
+  2.142,
+  3.674,
+  4.096,
+  2.84,
+  5.241,
+  5.01,
+  3.513,
+  3.607,
+  4.722,
+  3.241,
+  5.456,
+  3.457
+ ],
+ "sources": {
+  "power_fails_days": [
+   "https://www.futura-sciences.com/en/if-humanity-disappeared-tomorrow-how-long-would-new-york-last_27788/",
+   "https://qz.com/what-happens-to-earth-without-humans",
+   "https://gizmodo.com/what-would-happen-if-humans-disappeared-from-earth-1779763996"
+  ],
+  "subway_13m_gallons": [
+   "https://www.atlasobscura.com/articles/the-anatomy-of-a-subway-tunnel-2",
+   "https://www.6sqft.com/new-york-citys-subway-system-has-a-water-problem-a-13-million-gallon-one/",
+   "https://www.scientificamerican.com/article/an-earth-without-people/"
+  ],
+  "subway_floods_2_days": [
+   "https://www.scientificamerican.com/article/an-earth-without-people/",
+   "https://qz.com/what-happens-to-earth-without-humans"
+  ],
+  "backup_fuel_7_days": [
+   "https://www.govinfo.gov/content/pkg/FR-2012-12-18/html/2012-30452.htm",
+   "https://qz.com/what-happens-to-earth-without-humans"
+  ],
+  "reactors_could_melt": [
+   "https://www.popsci.com/science/earth-without-humans/",
+   "https://qz.com/what-happens-to-earth-without-humans"
+  ],
+  "chernobyl_wolves_7x": [
+   "https://news.uga.edu/?p=14241",
+   "https://www.sciencedaily.com/releases/2015/10/151005132553.htm"
+  ],
+  "trees_parking_10y": [
+   "https://www.futura-sciences.com/en/if-humanity-disappeared-tomorrow-how-long-would-new-york-last_27788/",
+   "https://qz.com/what-happens-to-earth-without-humans"
+  ],
+  "bridges_centuries": [
+   "https://qz.com/what-happens-to-earth-without-humans",
+   "https://gizmodo.com/what-would-happen-if-humans-disappeared-from-earth-1779763996"
+  ],
+  "rushmore_1in_10000y": [
+   "https://www.nps.gov/moru/learn/nature/geologicactivity.htm",
+   "https://www.nationalgeographic.com/travel/intelligent-travel/2013/09/09/the-icon-mount-rushmore/"
+  ],
+  "radio_bubble_100ly": [
+   "https://earthsky.org/space/earths-radio-bubble-extent-of-radio-signals/",
+   "https://www.planetary.org/articles/3390"
+  ]
+ }
+}
