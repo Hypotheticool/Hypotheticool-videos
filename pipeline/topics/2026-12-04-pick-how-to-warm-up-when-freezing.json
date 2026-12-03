@@ -1,0 +1,91 @@
+{
+ "slug": "2026-12-04-pick-how-to-warm-up-when-freezing",
+ "title": "You're freezing: whiskey, eat snow, keep running, or huddle up?",
+ "format": "pick-a-scenario",
+ "root": "/home/claude/b3d/cold",
+ "lines": [
+  "Two of these will make you colder.",
+  "You're freezing. Pick one: whiskey, eat snow, keep running, or huddle up.",
+  "Pick one, two, three or four, and comment. {pause}",
+  "Number one, whiskey. {beat} It feels warm going down.",
+  "But alcohol opens the blood vessels in your skin, so your core heat leaks out.",
+  "Number two, eat snow. {beat} Melting it burns your own body heat.",
+  "Number three, keep running. Your muscles make heat, {beat} but you sweat.",
+  "And wet clothes pull heat out of you fast.",
+  "Number four, huddle up. Out of the [wind](winnd), off the snow, sharing body heat.",
+  "Four wins. {beat} Three works too, if you go slow enough not to sweat.",
+  "And rescue dogs with brandy barrels? {beat} Mostly a myth, from an [1820](eighteen twenty) painting.",
+  "So next time it's freezing, remember: {beat}"
+ ],
+ "pops": true,
+ "hl": [
+  "colder",
+  "freezing",
+  "whiskey",
+  "snow",
+  "running",
+  "huddle",
+  "warm",
+  "alcohol",
+  "skin",
+  "core",
+  "leaks",
+  "melt",
+  "heat",
+  "sweat",
+  "wet",
+  "fast",
+  "wind",
+  "body",
+  "wins",
+  "slow",
+  "brandy",
+  "myth",
+  "1820",
+  "painting",
+  "remember",
+  "burns"
+ ],
+ "sources": {
+  "alcohol_skin_vessels_core_heat": [
+   "https://health.clevelandclinic.org/having-a-cold-one-out-in-the-cold-5-safety-tips",
+   "https://www.healthlinkbc.ca/healthwise/alcohol-increases-risk-cold-injury",
+   "https://www.livescience.com/55435-does-drinking-alcohol-warm-your-body.html",
+   "https://www.mentalfloss.com/science/biology/does-drinking-alcohol-really-keep-you-warm-when-its-cold-out"
+  ],
+  "eating_snow_costs_body_heat_melt_first": [
+   "https://healthcare.utah.edu/healthfeed/2022/03/three-winter-wilderness-survival-myths",
+   "https://health.clevelandclinic.org/can-you-eat-snow",
+   "https://www.advnture.com/features/dont-eat-snow"
+  ],
+  "exercise_heat_but_avoid_sweat_wet_clothes": [
+   "https://www.fs.usda.gov/visit/know-before-you-go/hypothermia",
+   "https://dnr.alaska.gov/parks/safety/hypother.htm",
+   "https://www.popsci.com/story/diy/how-to-avoid-hypothermia/"
+  ],
+  "shelter_from_wind_insulate_from_ground_share_heat": [
+   "https://www.fs.usda.gov/visit/know-before-you-go/hypothermia",
+   "https://dnr.alaska.gov/parks/safety/hypother.htm",
+   "https://www.aafp.org/pubs/afp/issues/2020/1101/p571.html"
+  ],
+  "st_bernard_brandy_barrel_myth_landseer_1820": [
+   "https://www.nga.gov/artworks/220510-alpine-mastiffs-reanimating-distressed-traveler",
+   "https://www.akc.org/expert-advice/dog-breeds/saint-bernard-history/",
+   "https://press.jhu.edu/newsroom/st-bernard-alpine-rescue-dog-or-manchester-manufacture"
+  ]
+ },
+ "durs": [
+  2.04,
+  4.768,
+  3.496,
+  3.668,
+  5.338,
+  4.156,
+  4.436,
+  2.779,
+  4.785,
+  4.66,
+  5.441,
+  2.836
+ ]
+}
