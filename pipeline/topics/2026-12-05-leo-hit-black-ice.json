@@ -1,0 +1,112 @@
+{
+ "slug": "2026-12-05-leo-hit-black-ice",
+ "title": "Leo hit black ice on the bridge \u2744\ufe0f\ud83d\ude97",
+ "format": "story",
+ "series": "2026-12-05-leo-hit-black-ice",
+ "part": 1,
+ "cliffhanger": false,
+ "cast": [
+  "leo",
+  "mia",
+  "kai"
+ ],
+ "root": "/home/claude/b3d/blkice",
+ "lines": [
+  "The road looked wet. {beat} It wasn't.",
+  "Leo was driving his friends home at [2 AM](two A M).",
+  "@af_heart: \"Leo, slow down. That's not water.\"",
+  "It was black ice: a thin glaze that blends into the road.",
+  "And bridges freeze first, because cold air flows underneath them.",
+  "The back end slid out sideways.",
+  "@am_echo: \"I'm slamming the brakes!\"",
+  "@af_heart: \"Don't! Ease off the gas!\"",
+  "On ice, stopping can take up to ten times as far.",
+  "@af_heart: \"Look where you want to go. Steer there, gently.\"",
+  "Leo steered gently. {beat} The tires bit.",
+  "Over [1,300](thirteen hundred) people die on snowy or icy U.S. roads every year.",
+  "@am_michael: \"So why did it look wet?\"",
+  "Because black ice isn't black. {pause} It's clear, and you see the dark road right through it. So to Leo,"
+ ],
+ "hl": [
+  "wet",
+  "wasn't",
+  "2",
+  "AM",
+  "water",
+  "black",
+  "ice",
+  "glaze",
+  "blends",
+  "bridges",
+  "first",
+  "underneath",
+  "sideways",
+  "slamming",
+  "Don't!",
+  "gas!",
+  "ten",
+  "times",
+  "Look",
+  "gently",
+  "bit",
+  "1,300",
+  "die",
+  "icy",
+  "wet?",
+  "clear",
+  "through",
+  "Leo,"
+ ],
+ "sources": {
+  "black_ice_thin_clear_blends_in": [
+   "https://www.nationalgeographic.com/environment/article/black-ice ('a thin, transparent layer of ice on a dark asphalt road surface')",
+   "https://highwaypatrol.utah.gov/winter-driving/black-ice ('Despite its nickname, black ice is actually clear... blends into whatever it covers')",
+   "https://weather.com/science/weather-explainers/news/black-ice-winter-weather-explainer ('looks black, like the color of the road pavement')"
+  ],
+  "looks_wet": [
+   "https://www.nationalgeographic.com/environment/article/black-ice ('appear a bit shinier or wetter than the surrounding pavement')",
+   "https://weather.com/science/weather-explainers/news/black-ice-winter-weather-explainer (blends in with the pavement)"
+  ],
+  "more_common_at_night": [
+   "https://www.nationalgeographic.com/environment/article/black-ice ('prevalent after nightfall and in the early morning hours')",
+   "https://highwaypatrol.utah.gov/winter-driving/black-ice ('more prevalent at night')"
+  ],
+  "bridges_freeze_first_cold_air_underneath": [
+   "https://www.nationalgeographic.com/environment/article/black-ice ('cold air flows beneath them')",
+   "https://weather.com/science/weather-explainers/news/black-ice-winter-weather-explainer ('cold air is able to flow underneath the road surface, since it is elevated')",
+   "https://highwaypatrol.utah.gov/winter-driving/black-ice"
+  ],
+  "dont_slam_brakes_ease_off_gas": [
+   "https://magazine.northeast.aaa.com/daily/life/cars-trucks/what-to-do-if-your-car-start-to-skid/ ('avoid slamming the brakes, as this can lock the wheels and make the skid worse'; 'Slowly take your foot off the accelerator')",
+   "https://www.modot.org/recovering-skid ('Take your foot off of the accelerator')"
+  ],
+  "look_and_steer_where_you_want_to_go": [
+   "https://magazine.northeast.aaa.com/daily/life/cars-trucks/what-to-do-if-your-car-start-to-skid/ ('look and steer in the direction you want to go')",
+   "https://www.modot.org/recovering-skid ('Steer in the direction you want the front wheels to go')"
+  ],
+  "stopping_up_to_10x_on_ice": [
+   "https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237 (Rule 230: 'stopping distances can be ten times greater than on dry roads')",
+   "https://weather.metoffice.gov.uk/warnings-and-advice/seasonal-advice/travel/travelling-in-heavy-snow-and-ice"
+  ],
+  "1300_deaths_per_year_snowy_slushy_icy_pavement": [
+   "https://ops.fhwa.dot.gov/Weather/weather_events/snow_ice.htm ('Over 1,300 people are killed and more than 116,800 people are injured ... on snowy, slushy or icy pavement annually')",
+   "https://www.thezebra.com/resources/research/winter-driving-statistics/ (citing FHWA)"
+  ]
+ },
+ "durs": [
+  2.75,
+  3.099,
+  2.949,
+  3.893,
+  4.201,
+  2.368,
+  2.555,
+  2.289,
+  3.549,
+  3.392,
+  3.324,
+  5.64,
+  2.265,
+  6.432
+ ]
+}
