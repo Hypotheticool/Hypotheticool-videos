@@ -1,3 +1,4 @@
 format: story
 topic: Leo's car died on the train tracks (cast story: stalls on a crossing, bells start; trains are always closer and faster than they look (OLI, UP, NE DOT); 55 mph freight needs 1+ mile = 18 football fields to stop (OLI, UP); get out, leave bags; Leo runs down the tracks; Mia: toward the train at an angle, off the tracks, debris flies ahead (CT DOT, LAist/SoundTransit); Mia calls the blue ENS sign (OLI, CT DOT); car vs train = soda can vs car (OLI, UP); loops)
 status: made 2026-12-05 ~6:10 AM ET; video videos/2026-12-06-leo-car-died-on-the-tracks.mp4 (49.0 s)
+scheduled: Metricool 2026-12-06 19:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=6321258553574179297
