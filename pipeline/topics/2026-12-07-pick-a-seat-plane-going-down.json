@@ -1,0 +1,97 @@
+{
+ "slug": "2026-12-07-pick-a-seat-plane-going-down",
+ "title": "Your plane is going down: first class, over the wing, the back, or by an exit?",
+ "format": "pick-a-scenario",
+ "root": "/home/claude/b3d/seat",
+ "lines": [
+  "Your plane is going down. Pick a seat.",
+  "Pick one: first class, over the wing, the back, or an exit [row](roh).",
+  "Pick one, two, three or four, and comment. {pause}",
+  "One, first class. {beat} The front often takes the first hit.",
+  "In twenty crashes studied, only [49 percent](forty-nine percent) up front survived.",
+  "Two, over the wing: {beat} [56 percent](fifty-six percent).",
+  "Three, the back: {beat} [69 percent](sixty-nine percent). Time magazine's data agreed.",
+  "Four, an exit [row](roh). {beat} Survivors moved about five [rows](rohz) to get out.",
+  "Four wins. {beat} Sit within five [rows](rohz) of an exit.",
+  "In [2025](twenty twenty-five), one man walked out of a crash that killed everyone else on board.",
+  "His seat? {beat} [11A](eleven A), {beat} right by an exit.",
+  "So next time you fly, {beat} where will you sit?"
+ ],
+ "pops": true,
+ "hl": [
+  "going",
+  "down",
+  "seat",
+  "first",
+  "wing",
+  "back",
+  "exit",
+  "front",
+  "hit",
+  "49",
+  "percent",
+  "56",
+  "69",
+  "Time",
+  "agreed",
+  "five",
+  "rows",
+  "wins",
+  "2025",
+  "walked",
+  "everyone",
+  "11A",
+  "fly",
+  "sit"
+ ],
+ "sources": {
+  "popular_mechanics_2007_rear_69_overwing_56_front_49_20_crashes_since_1971": [
+   "https://www.mentalfloss.com/transportation/planes-airports/the-safest-place-to-sit-on-an-airplane",
+   "https://huffingtonpost.co.uk/entry/safest-seat-on-a-plane_n_58f7dbd8e4b091e58f382505",
+   "https://aerocorner.com/blog/safest-seat-on-a-plane/"
+  ],
+  "time_2015_faa_data_17_crashes_back_third_32pct_fatality_lowest": [
+   "https://time.com/3934663/safest-seat-airplane/",
+   "https://www.livescience.com/technology/whats-the-safest-seat-on-a-plane",
+   "https://www.iflscience.com/this-is-the-best-place-to-be-sitting-if-your-plane-is-about-to-crash-47234"
+  ],
+  "front_takes_first_hit_shock_absorber_2012_727_test": [
+   "https://www.ladbible.com/travel/captain-steve-safest-seat-plane-american-airlines-667342-20260611",
+   "https://www.iflscience.com/this-is-the-best-place-to-be-sitting-if-your-plane-is-about-to-crash-47234"
+  ],
+  "greenwich_galea_survivors_moved_avg_5_rows_6plus_rows_most_dangerous": [
+   "https://www.goodmorningamerica.com/travel/story/asiana-airlines-crash-survive-plane-crash-19599159",
+   "https://6abc.com/archive/6236010/",
+   "https://www.flyertalk.com/?p=23424",
+   "https://aerocorner.com/blog/safest-seat-on-a-plane/"
+  ],
+  "experts_sit_near_exit": [
+   "https://www.afar.com/magazine/what-are-the-safest-seats-on-airplanes",
+   "https://6abc.com/archive/6236010/",
+   "https://www.ladbible.com/travel/captain-steve-safest-seat-plane-american-airlines-667342-20260611"
+  ],
+  "air_india_171_june_12_2025_sole_survivor_seat_11a_exit_row_front": [
+   "https://www.npr.org/2025/06/13/nx-s1-5432566/india-plane-crash-survivor",
+   "https://www.cbsnews.com/news/air-india-plane-crash-survivor-seat-11a",
+   "https://www.pbs.org/newshour/amp/world/how-an-air-india-passenger-survived-the-crash-that-killed-241-people"
+  ],
+  "faa_no_safest_seat_caveat": [
+   "https://time.com/3934663/safest-seat-airplane/",
+   "https://huffingtonpost.co.uk/entry/safest-seat-on-a-plane_n_58f7dbd8e4b091e58f382505"
+  ]
+ },
+ "durs": [
+  2.598,
+  4.181,
+  3.496,
+  4.09,
+  4.864,
+  3.326,
+  5.005,
+  4.674,
+  3.684,
+  5.736,
+  4.107,
+  3.24
+ ]
+}
