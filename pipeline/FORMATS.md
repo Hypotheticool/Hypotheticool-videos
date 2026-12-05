@@ -11,7 +11,7 @@ Special posts (claim/topic format starting with `special-`, e.g. a trending-even
 YouTube views collapsed around Nov 29 (from ~400–1,300 per Short to 1–45), right after we went to 6 posts a day, posted 7 videos 15 minutes apart, and deleted + re-uploaded near-duplicate cuts. Instagram stayed ~150 per Reel. So now:
 - **One Short a day at 16:00 America/New_York**, to YouTube + Instagram. Never two Shorts within 20 hours of each other.
 - **Never re-upload, repost or re-cut a video that has been published.** Never delete videos to repost them. Every upload must be new, original work.
-- **Spend the time on quality:** a stronger topic (proven by the research table), a frame-1 image that would stop a thumb, more shots and detail (DETAIL LEVEL), tighter script (35–50 s). Each Short now gets two production runs (see TOP-TIER ANIMATION).
+- **Spend the time on quality:** a stronger topic (proven by the research table), a frame-1 image that would stop a thumb, more shots and detail (DETAIL LEVEL), tighter script (35–50 s). Each Short now gets one long production run (see TOP-TIER ANIMATION).
 - **Vary the look between videos:** different color palettes, settings and opening shot types, so the channel doesn't look templated or mass-produced.
 - Each research log must also note how the last 5 of our Shorts did (YouTube views + avg view duration, Instagram views + skip rate) and one thing this video does differently because of it.
 
@@ -48,7 +48,7 @@ Study what made it work; copy the techniques, NEVER its story, building, charact
 - **Title:** short ominous phrase + emoji + #shorts, e.g. "The 7 AM count was one short 🚪 #shorts", "... (Part 2)". Hashtags: #story #mystery #shorts #animation #creepy. Description starts with the hook and includes "An original fictional story."
 
 ## TOP-TIER ANIMATION (user's rule 2026-12-05: "top of the line animations" now that we post once a day)
-Each Short now gets two production runs (START + FINISH, ~6 hours of rendering total). Spend it on motion and polish, not on more static plates:
+Each Short now gets one long daily production run (up to ~6 hours, ~4 of them rendering; an unfinished video is resumed by the next run from work/<slug>/STATUS.md). Spend it on motion and polish, not on more static plates:
 - **Real motion in every shot.** No shot is a still plate with only a 2D zoom. Every shot has a moving camera (dolly, orbit, crane, handheld drift, whip pan between beats) AND something moving in the scene (characters, debris, water, smoke, traffic, lights flickering, crowds). Plates + 2D are allowed only for map/diagram inserts.
 - **Character acting:** characters walk, turn, gesture, react (set_expr changes, blinks, head turns, leaning, recoil), mouths move on their dialogue (talk()), with anticipation and overshoot on big moves (ease-in/out, a small settle). Background extras idle (shift weight, look at phones). No frozen T-poses, no sliding feet.
 - **Cinematic camera & light:** 24 fps with motion blur on (Cycles motion blur, shutter ~0.5), depth of field on close-ups (focus on the subject, background soft), volumetric light shafts/haze where it fits, rim light to separate the subject, golden-hour or moody palette per DETAIL LEVEL. Cartoon line art for cast scenes: Blender Freestyle works with Cycles here (render.use_freestyle = True, line_thickness ~1.5–2.5 px at 1080p).
