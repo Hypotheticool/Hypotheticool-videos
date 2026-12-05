@@ -1,0 +1,111 @@
+{
+ "slug": "2026-12-06-wyr-moose-or-grizzly",
+ "title": "Would you rather be charged by a moose or a grizzly?",
+ "format": "would-you-rather",
+ "root": "/home/claude/b3d/moose",
+ "lines": [
+  "It's charging right at you.",
+  "Would you rather face a charging moose, or a grizzly?",
+  "Comment A or B. {beat} Think fast. {pause}",
+  "Option A, the moose: up to sixteen hundred pounds.",
+  "That's the weight of three or four grizzlies.",
+  "Ears back, neck hair up? {beat} It's about to charge.",
+  "And it kicks with its front hooves.",
+  "In Alaska, moose injure more people than bears, every year.",
+  "Option B, the grizzly: up to thirty-five miles an hour.",
+  "Run, and you could turn a bluff into an attack.",
+  "So stand your ground, bear spray ready.",
+  "If it attacks, {beat} you play dead.",
+  "[A](Eh) wins. {beat} From a moose, you're allowed to run.",
+  "It won't chase you far, and you can circle a tree faster than it.",
+  "Run from the moose, never the bear, {beat} when it's charging right at you."
+ ],
+ "hl": [
+  "charging",
+  "moose",
+  "grizzly",
+  "A",
+  "B",
+  "fast",
+  "sixteen",
+  "hundred",
+  "pounds",
+  "three",
+  "four",
+  "Ears",
+  "hair",
+  "charge",
+  "kicks",
+  "hooves",
+  "injure",
+  "bears",
+  "thirty-five",
+  "miles",
+  "bluff",
+  "attack",
+  "ground",
+  "spray",
+  "dead",
+  "wins",
+  "run",
+  "chase",
+  "far",
+  "tree",
+  "never"
+ ],
+ "sources": {
+  "moose_1600lb_3_4x_grizzly": [
+   "https://www.nps.gov/locations/alaska/wildlife-safety.htm",
+   "https://www.yahoo.com/news/moose-attack-alaska-kills-man-162056683.html (bull ~2x 800 lb cow)",
+   "NPS Yellowstone grizzly facts (males 200-700 lb)"
+  ],
+  "ears_back_hackles_charge": [
+   "https://www.adfg.alaska.gov/index.cfm%3Fadfg=livewith.aggressivemoose",
+   "https://www.nps.gov/wrst/planyourvisit/moose-safety.htm",
+   "https://www.adfg.alaska.gov/static/species/speciesinfo/moose/pdfs/staying-safe-in-moose-country-rack-card.pdf"
+  ],
+  "front_hooves": [
+   "https://www.adfg.alaska.gov/index.cfm%3Fadfg=livewith.aggressivemoose",
+   "https://nps.gov/dena/learn/news/moose-danger.htm"
+  ],
+  "moose_injure_more_than_bears_alaska": [
+   "https://www.adfg.alaska.gov/index.cfm%3Fadfg=livewith.aggressivemoose",
+   "https://nps.gov/dena/learn/news/moose-danger.htm",
+   "https://www.nps.gov/wrst/planyourvisit/moose-safety.htm"
+  ],
+  "grizzly_35mph": [
+   "NPS Yellowstone grizzly facts (35-40 mph)",
+   "Popular Science / Field & Stream (see 2026-11-29 bear research)"
+  ],
+  "dont_run_bluff_attack": [
+   "https://nps.gov/articles/bearattacks.htm",
+   "https://www.nps.gov/locations/alaska/wildlife-safety.htm"
+  ],
+  "stand_ground_spray_play_dead": [
+   "https://nps.gov/articles/bearattacks.htm",
+   "https://www.nps.gov/locations/alaska/wildlife-safety.htm"
+  ],
+  "run_from_moose_wont_chase_far_circle_tree": [
+   "https://www.adfg.alaska.gov/index.cfm%3Fadfg=livewith.aggressivemoose",
+   "https://www.nps.gov/wrst/planyourvisit/moose-safety.htm",
+   "https://nps.gov/dena/learn/news/moose-danger.htm"
+  ]
+ },
+ "durs": [
+  1.948,
+  3.326,
+  3.676,
+  3.452,
+  2.706,
+  3.583,
+  2.285,
+  4.069,
+  4.022,
+  3.001,
+  2.749,
+  2.92,
+  3.293,
+  4.239,
+  4.241
+ ]
+}
