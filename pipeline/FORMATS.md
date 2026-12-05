@@ -11,7 +11,7 @@ Special posts (claim/topic format starting with `special-`, e.g. a trending-even
 YouTube views collapsed around Nov 29 (from ~400–1,300 per Short to 1–45), right after we went to 6 posts a day, posted 7 videos 15 minutes apart, and deleted + re-uploaded near-duplicate cuts. Instagram stayed ~150 per Reel. So now:
 - **One Short a day at 16:00 America/New_York**, to YouTube + Instagram. Never two Shorts within 20 hours of each other.
 - **Never re-upload, repost or re-cut a video that has been published.** Never delete videos to repost them. Every upload must be new, original work.
-- **Spend the time on quality:** a stronger topic (proven by the research table), a frame-1 image that would stop a thumb, more shots and detail (DETAIL LEVEL), tighter script (35–50 s). Up to ~3 hours of rendering is fine now.
+- **Spend the time on quality:** a stronger topic (proven by the research table), a frame-1 image that would stop a thumb, more shots and detail (DETAIL LEVEL), tighter script (35–50 s). Each Short now gets two production runs (see TOP-TIER ANIMATION).
 - **Vary the look between videos:** different color palettes, settings and opening shot types, so the channel doesn't look templated or mass-produced.
 - Each research log must also note how the last 5 of our Shorts did (YouTube views + avg view duration, Instagram views + skip rate) and one thing this video does differently because of it.
 
@@ -46,6 +46,16 @@ Study what made it work; copy the techniques, NEVER its story, building, charact
 - **Length:** 35–50 s like every Short (the reference ran ~2:25; if a story needs more, split it with the Part 2 rules instead of going over 50 s).
 - **Market research:** same table rule: 10+ recent animated mystery/creepy story Shorts with views and views/day; pick the premise type (place + system) that's winning, then write an original story.
 - **Title:** short ominous phrase + emoji + #shorts, e.g. "The 7 AM count was one short 🚪 #shorts", "... (Part 2)". Hashtags: #story #mystery #shorts #animation #creepy. Description starts with the hook and includes "An original fictional story."
+
+## TOP-TIER ANIMATION (user's rule 2026-12-05: "top of the line animations" now that we post once a day)
+Each Short now gets two production runs (START + FINISH, ~6 hours of rendering total). Spend it on motion and polish, not on more static plates:
+- **Real motion in every shot.** No shot is a still plate with only a 2D zoom. Every shot has a moving camera (dolly, orbit, crane, handheld drift, whip pan between beats) AND something moving in the scene (characters, debris, water, smoke, traffic, lights flickering, crowds). Plates + 2D are allowed only for map/diagram inserts.
+- **Character acting:** characters walk, turn, gesture, react (set_expr changes, blinks, head turns, leaning, recoil), mouths move on their dialogue (talk()), with anticipation and overshoot on big moves (ease-in/out, a small settle). Background extras idle (shift weight, look at phones). No frozen T-poses, no sliding feet.
+- **Cinematic camera & light:** 24 fps with motion blur on (Cycles motion blur, shutter ~0.5), depth of field on close-ups (focus on the subject, background soft), volumetric light shafts/haze where it fits, rim light to separate the subject, golden-hour or moody palette per DETAIL LEVEL. Cartoon line art for cast scenes: Blender Freestyle works with Cycles here (render.use_freestyle = True, line_thickness ~1.5–2.5 px at 1080p).
+- **Effects with physics feel:** fire, smoke, sparks, splashes, dust, snow, glass shards: particle systems / volume_cloud with real motion and secondary bounce, never pasted sprites.
+- **Pacing in the edit:** a new angle every 1.5–2.5 s; match cuts and whip pans between beats; a punch-in (scale 1.0→1.08) on every reveal; screen shake (small) on impacts; sound-driven cuts on the narration beats.
+- **Quality gate before compose:** render a contact sheet of every shot (first/middle/last frame) and check at phone size: subject big and readable, nothing clipping or floating, no black/empty frames, lighting consistent, characters on-model, text not covering faces. Fix and re-render any failing shot. Then compare 4 frames with pipeline/reference/ (titan_ref, story_ref, detail_ref) and our last video: ours must look at least as rich.
+- Render settings for finals: 1080x1920, Cycles with OpenImageDenoise, samples 48–96 (more for volumes), adaptive sampling; render shots in parallel background processes only if memory allows; encode each finished shot to work/<slug>/shots/s<i>.mp4 so a later run can pick up where the last stopped.
 
 ## DETAIL LEVEL (ALL videos, user's 4th reference "The Midnight Offer", 2026-12-01)
 The user wants graphics this detailed. Study pipeline/reference/detail_ref_*.jpg (never reuse them). What makes it look rich:
