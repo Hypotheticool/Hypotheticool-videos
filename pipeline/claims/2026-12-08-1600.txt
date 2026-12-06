@@ -1,3 +1,0 @@
-format: story
-topic: TBD (market research)
-status: claimed 2026-12-06 ~5:30 AM ET by production run
