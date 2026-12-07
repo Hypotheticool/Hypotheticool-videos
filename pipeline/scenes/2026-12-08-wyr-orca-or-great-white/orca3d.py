@@ -320,6 +320,10 @@ def add_fog(k=.075, skip=('ray', 'snow', 'bub', 'snell')):
         L.new(mx.outputs[0], out.inputs['Surface'])
 
 add_fog()
+for _m in bpy.data.materials:   # no subsurface (render time)
+    if _m.node_tree:
+        for _n in _m.node_tree.nodes:
+            if _n.type == 'BSDF_PRINCIPLED': _n.inputs['Subsurface Weight'].default_value = 0.0
 REEF = [o for o in bpy.data.objects if o.name.startswith('seafloor') or o.name.startswith('Ico') or o in KELP]
 REEF_SHOTS = {'7a', '7b'}
 ACTORS = [r for r, _ in GW] + [r for r, _ in ORC] + [LEO, SCHOOL, BUB, BUB2, HULL, SNOW]

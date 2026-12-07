@@ -1,1 +1,1 @@
-{"frames": 117, "overlays": [{"type": "choice", "a": "Swim with a great white", "b": "Swim with an orca", "win": "b", "instant": true}]}
+{"frames": 117, "overlays": [{"type": "choice", "a": "Great white", "b": "Orca", "win": "b", "instant": true}]}

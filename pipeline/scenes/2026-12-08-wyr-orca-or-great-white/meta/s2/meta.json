@@ -1,1 +1,1 @@
-{"frames": 107, "overlays": [{"type": "choice", "a": "Swim with a great white", "b": "Swim with an orca", "instant": true}, {"type": "prompt", "text": "Comment A or B", "pos": [0.5, 0.42], "from": 0.1}, {"type": "countdown", "secs": 3, "pos": [0.5, 0.55]}]}
+{"frames": 107, "overlays": [{"type": "choice", "a": "Great white", "b": "Orca", "instant": true}, {"type": "prompt", "text": "Comment A or B", "pos": [0.5, 0.42], "from": 0.1}, {"type": "countdown", "secs": 3, "pos": [0.5, 0.55]}]}
