@@ -437,8 +437,8 @@ def s2a(f0, f1):   # Leo's face close-up, he looks down, worried; bubbles escape
 def s2b(f0, f1):   # wide from the deep: Leo tiny against the bright surface, the great white and the orca circling below
     place(LEO, (0, 0, -1.8), yaw=0); tread(f0, f1)
     pts = lambda r, z, a0, a1: [(f0 + int((f1 - f0) * k / 6), (r * math.cos(a0 + (a1 - a0) * k / 6), r * math.sin(a0 + (a1 - a0) * k / 6), z)) for k in range(7)]
-    path(G1, pts(6.5, -7.0, 0.0, 1.4)); path(O0, pts(8.5, -9.5, math.pi, math.pi + 1.0))
-    camk(f0, (2, -9.5, -12), (0, 0, -4.5), 18); camk(f1, (4, -8.5, -11.5), (0, 0, -4.8), 18)
+    path(G1, pts(3.6, -4.6, -.6, .9)); path(O0, pts(5.0, -6.6, math.pi - .3, math.pi + .6))
+    camk(f0, (1.0, -5.5, -7.8), (0, 0, -3.4), 18); camk(f1, (2.2, -5.0, -7.6), (0, 0, -3.6), 18)
     handheld(f0, f1, .05); snow_follow(f0, f1); return CAM
 @shot('3a', 3, -XF, 2.0)
 def s3a(f0, f1):   # A: the great white cruising straight toward camera (tracking back)
