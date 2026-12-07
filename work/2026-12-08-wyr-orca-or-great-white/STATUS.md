@@ -5,6 +5,6 @@ Scene script: pipeline/scenes/2026-12-08-wyr-orca-or-great-white/orca3d.py -> co
 Render (540x960, 12 spp, motion blur, on twos), started 2026-12-07 ~8:15 AM ET in two processes:
   cd /home/claude/b3d/orca && python3 ../orca3d.py 0 1 2 3 4 5 ; python3 ../orca3d.py 6 7 8 9 10 11
 Each line also needs /home/claude/b3d/orca/s<i>/meta.json (overlays) - see pipeline/scenes/2026-12-08-wyr-orca-or-great-white/meta/.
-Done shots: (none yet)
-Remaining: all lines 0-11
+Done shots (encoded in work/2026-12-08-wyr-orca-or-great-white/shots):
+Remaining lines: 0 1 2 3 4 5 6 7 8 9 10 11 (render: cd /home/claude/b3d/orca && python3 ../orca3d.py 0 1 2 3 4 5 6 7 8 9 10 11)
 Then: quality gate, compose (python3 /home/claude/b3d/compose.py <topic json> <out.mp4>), publish.

@@ -1,0 +1,1 @@
+{"frames": 105, "overlays": [{"type": "choice", "a": "Swim with a great white", "b": "Swim with an orca", "instant": true}, {"type": "label", "text": "B: ORCA", "pos": [0.5, 0.3], "color": [110, 170, 255], "from": 0.2}, {"type": "badge", "value": "32", "unit": "feet long", "pos": [0.5, 0.38], "from": 1.2}]}

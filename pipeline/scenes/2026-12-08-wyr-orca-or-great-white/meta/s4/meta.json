@@ -1,0 +1,1 @@
+{"frames": 125, "overlays": [{"type": "choice", "a": "Swim with a great white", "b": "Swim with an orca", "instant": true}, {"type": "badge", "value": "351", "unit": "unprovoked bites", "pos": [0.5, 0.3], "from": 0.3, "to": 2.2}, {"type": "badge", "value": "59", "unit": "deadly", "pos": [0.5, 0.3], "from": 2.45, "bg": [120, 20, 25]}]}

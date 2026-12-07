@@ -321,7 +321,7 @@ def add_fog(k=.075, skip=('ray', 'snow', 'bub', 'snell')):
 
 add_fog()
 REEF = [o for o in bpy.data.objects if o.name.startswith('seafloor') or o.name.startswith('Ico') or o in KELP]
-REEF_SHOTS = {'2b', '7a', '7b', '8b', '8c', '11a'}
+REEF_SHOTS = {'7a', '7b'}
 ACTORS = [r for r, _ in GW] + [r for r, _ in ORC] + [LEO, SCHOOL, BUB, BUB2, HULL, SNOW]
 FAR = Vector((0, 0, -900))
 
@@ -413,14 +413,14 @@ def s0a(f0, f1):   # HOOK: an orca lunges up, jaws wide, into a great white's fl
 @shot('1a', 1, -XF, 1.7)
 def s1a(f0, f1):   # from below: Leo treading water at the bright surface, a great white cruising beneath him
     place(LEO, (0, 0, -1.6), yaw=0); tread(f0, f1); expr(f0, 'neutral')
-    path(G1, [(f0, (-9, 2, -6.5)), (f1, (-1, .6, -5.2))]); bubble_puff(f0, (0, 0, -.8), 1.0, BUB, 40, .4)
-    camk(f0, (1.0, -3.8, -10.5), (-.2, .3, -2.2), 20); camk(f1, (.6, -3.2, -9.6), (-.4, .4, -2.4), 20)
+    path(G1, [(f0, (-6, 1.2, -4.3)), (f1, (.5, .4, -3.9))]); bubble_puff(f0, (0, 0, -.8), 1.0, BUB, 40, .4)
+    camk(f0, (1.4, -2.6, -6.8), (-.3, .3, -2.6), 20); camk(f1, (1.0, -2.2, -6.3), (-.2, .4, -2.6), 20)
     handheld(f0, f1, .05); snow_follow(f0, f1); return CAM
 @shot('1b', 1, 1.7, T(1))
 def s1b(f0, f1):   # same moment, other side: an orca's tall dorsal glides past beneath Leo
     place(LEO, (0, 0, -1.6), yaw=0); tread(f0, f1)
-    path(O0, [(f0, (10, -1, -6.6)), (f1, (1.5, -.4, -5.8))])
-    camk(f0, (-1.2, -4.2, -10.0), (.4, .2, -3.4), 20); camk(f1, (-.7, -3.4, -9.2), (.6, .2, -3.6), 20)
+    path(O0, [(f0, (9, .8, -5.0)), (f1, (2.0, .5, -4.6))])
+    camk(f0, (-1.4, -2.8, -7.4), (.4, .3, -2.8), 20); camk(f1, (-1.0, -2.3, -6.8), (.5, .3, -2.9), 20)
     handheld(f0, f1, .05); snow_follow(f0, f1); return CAM
 @shot('2a', 2, -XF, 1.75)
 def s2a(f0, f1):   # Leo's face close-up, he looks down, worried; bubbles escape

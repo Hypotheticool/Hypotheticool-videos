@@ -1,0 +1,1 @@
+{"frames": 127, "overlays": [{"type": "choice", "a": "Swim with a great white", "b": "Swim with an orca", "instant": true}, {"type": "label", "text": "A: GREAT WHITE", "pos": [0.5, 0.3], "color": [255, 90, 90], "from": 0.2}]}

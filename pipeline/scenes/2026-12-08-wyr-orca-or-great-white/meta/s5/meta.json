@@ -1,0 +1,1 @@
+{"frames": 117, "overlays": [{"type": "choice", "a": "Swim with a great white", "b": "Swim with an orca", "instant": true}, {"type": "label", "text": "EYE CONTACT", "pos": [0.5, 0.31], "color": [255, 222, 40], "from": 0.9, "to": 2.4}, {"type": "label", "text": "BACK AWAY SLOWLY", "pos": [0.5, 0.31], "color": [255, 222, 40], "from": 2.5}]}
