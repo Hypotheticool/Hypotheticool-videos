@@ -126,7 +126,7 @@ W = {
     'day': sky_world('day', 62, 150, .10, air=1.0, aer=1.0),
     'night': sky_world('night', -16, 175, 1.6, night_stars=1.0, tint=(.6, .6, .9)),
     'winter': sky_world('winter', 9, 10, .11, air=1.2, aer=3.0),
-    'equator': sky_world('equator', 30, 140, .11, air=1.1, aer=1.2),
+    'equator': sky_world('equator', 30, 140, .085, air=1.3, aer=.4),
     'ice': sky_world('ice', 4, -20, .15, air=1.4, aer=2.0, night_stars=.2),
 }
 kit.world(strength=.5); W['space'] = sc.world
@@ -640,7 +640,7 @@ def s0a(f0, f1):   # HOOK: dusk; low angle behind Nora; the ring's sunlit arch b
 def s1a(f0, f1):   # Saturn, real map + real ring profile, camera sweeping over the ring plane
     sc.world = W['space']; set_sun((-1, -.6, .25), 5.0, (1, .96, .9))
     key(S_SPIN, 'rotation_euler', f0, (0, 0, 0), 'LINEAR'); key(S_SPIN, 'rotation_euler', f1, (0, 0, math.radians(8)), 'LINEAR')
-    camk(f0, (-3.5, -6.5, 3.6), (.2, 0, -.1), 40); camk(f1, (-1.5, -7.0, 2.8), (.3, 0, 0), 42)
+    camk(f0, (-5.5, -12.5, 5.4), (.3, 0, -.2), 30); camk(f1, (-3.5, -13.0, 4.4), (.3, 0, 0), 31)
     handheld(f0, f1, .003)
 @shot('1b', 1, 1.05, T(1), 'space')
 def s1b(f0, f1):   # ...Earth with the same kind of ring: slow dolly back, Earth turning
@@ -649,7 +649,7 @@ def s1b(f0, f1):   # ...Earth with the same kind of ring: slow dolly back, Earth
     handheld(f0, f1, .003)
 @shot('2a', 2, -XF, 2.1, 'space')
 def s2a(f0, f1):   # an asteroid tumbles toward Earth and crosses the Roche-limit circle (not to scale)
-    sc.world = W['space']; set_sun(SUN_SPACE, 5.0); spin_earth(f0, f1, 5); ROCHE.hide_render = False; AST.hide_render = False
+    sc.world = W['space']; set_sun(SUN_SPACE, 5.0); spin_earth(f0, f1, 5); ROCHE.hide_render = False; AST.hide_render = False; RS.hide_render = True
     AST.scale = (.13, .09, .08)
     key(AST, 'location', f0, orbit_pt(3.3 * ER, -1.95, .25), 'LINEAR'); key(AST, 'location', f1, orbit_pt(1.86 * ER, -1.42, .03), 'LINEAR')
     key(AST, 'rotation_euler', f0, (0, 0, 0), 'LINEAR'); key(AST, 'rotation_euler', f1, (1.4, .8, .6), 'LINEAR')
@@ -658,14 +658,15 @@ def s2a(f0, f1):   # an asteroid tumbles toward Earth and crosses the Roche-limi
     handheld(f0, f1, .004)
 @shot('2b', 2, 2.1, T(2), 'space')
 def s2b(f0, f1):   # close: gravity tears it apart, the rubble stretches out along its orbit
-    sc.world = W['space']; set_sun(SUN_SPACE, 5.0); spin_earth(f0, f1, 5)
+    sc.world = W['space']; set_sun(SUN_SPACE, 5.0); spin_earth(f0, f1, 5); RS.hide_render = True
     fb = f0 + 6; AST.hide_render = False; AST.scale = (.13, .09, .08)
     key(AST, 'location', f0, orbit_pt(1.84 * ER, -1.4, .02), 'LINEAR'); key(AST, 'location', fb, orbit_pt(1.82 * ER, -1.36, .02), 'LINEAR')
     key(AST, 'scale', fb - 1, Vector((.13, .09, .08))); key(AST, 'scale', fb, Vector((0, 0, 0)), 'CONSTANT')
-    rubble(f0, f1, -1.36, .75, .004, .12, r=1.8 * ER, tilt_z=.02, scale=.05)
+    rubble(f0, f1, -1.36, .3, .004, .1, r=1.8 * ER, tilt_z=.02, scale=.05)
     for o in FRAG: key(o, 'scale', f0, Vector((0, 0, 0)), 'CONSTANT'); s_ = o['sz'] * .05; key(o, 'scale', fb, Vector((s_, s_, s_)), 'CONSTANT')
-    sc.frame_set(fb); c0 = eq2world(orbit_pt(1.82 * ER, -1.36, .02)); sc.frame_set(f1); c1 = eq2world(orbit_pt(1.8 * ER, -.95, .02))
-    camk(f0, c0 + Vector((.2, -1.1, .45)), c0, 30); camk(f1, c0 + Vector((-.4, -1.9, .75)), (c0 + c1) / 2, 28)
+    for j, u in enumerate((0, .5, 1)):
+        f = int(f0 + (f1 - f0) * u); c = eq2world(orbit_pt(1.8 * ER, -1.36 + .3 * u, .02))
+        camk(f, c + Vector((.25 - .5 * u, -1.0 - .5 * u, .4 + .25 * u)), c + Vector((.0, .0, -.05)), 30 - 2 * u)
     shake(fb, .02, 8); dof(4.0, None, 1.2)
 @shot('3a', 3, -XF, 2.15, 'space')
 def s3a(f0, f1):   # wide: the rubble stream wraps all the way around and flattens into a ring
@@ -678,17 +679,17 @@ def s3a(f0, f1):   # wide: the rubble stream wraps all the way around and flatte
 def s3b(f0, f1):   # skim just above the new ring: rubble rushing past, Earth huge alongside
     sc.world = W['space']; set_sun(SUN_SPACE, 5.0); spin_earth(f0, f1, 5)
     CAM.parent = SKIM; TGT.parent = SKIM; mat_val(RMAT_SPACE, 'opacity').default_value = .55
-    camk(f0, (.05, -.75, .03), (-.35, .4, -.02), 18, 'LINEAR'); camk(f1, (.03, -.2, .028), (-.35, .9, -.02), 18, 'LINEAR')
+    camk(f0, (.05, -.5, .03), (-.35, .1, -.02), 18, 'LINEAR'); camk(f1, (.04, -.95, .028), (-.35, -.3, -.02), 18, 'LINEAR')
     handheld(f0, f1, .004, 1.5); dof(5.6, None, .25)
 @shot('4a', 4, -XF, 2.0, 'beach')
 def s4a(f0, f1):   # EQUATOR: from the shore, the ring is edge-on: a thin bright line rising straight up from the horizon
-    sc.world = W['equator']; set_sun(sun_dir(30, 140), 2.4, (1, .78, .55)); ring_lat(.5); RG_SOL.show_render = True; mat_val(RMAT_SKY, 'glowv').default_value = 1.5
+    sc.world = W['equator']; set_sun(sun_dir(30, 140), 2.4, (1, .78, .55)); ring_lat(.5); RG_SOL.show_render = True; mat_val(RMAT_SKY, 'glowv').default_value = 4.0
     place(NORA_B, (1.8, -3.0, .5), 200); look_up(NBP, f0, f1, -35, f_turn=f0 + 4)
     camk(f0, (4.0, 6.0, 1.4), (-2, -60, 4), 18); camk(f1, (3.5, 4.5, 1.6), (-2, -60, 18), 18)
     handheld(f0, f1, .004)
 @shot('4b', 4, 2.0, T(4), 'beach')
 def s4b(f0, f1):   # low angle under the palms looking up the line toward the zenith
-    sc.world = W['equator']; set_sun(sun_dir(30, 140), 2.4, (1, .78, .55)); ring_lat(.5); RG_SOL.show_render = True; mat_val(RMAT_SKY, 'glowv').default_value = 1.5
+    sc.world = W['equator']; set_sun(sun_dir(30, 140), 2.4, (1, .78, .55)); ring_lat(.5); RG_SOL.show_render = True; mat_val(RMAT_SKY, 'glowv').default_value = 4.0
     place(NORA_B, (0, -2, .5), 180); look_up(NBP, f0, f1, -60, f_turn=f0); point_up(NBP, f0 + 8)
     camk(f0, (1.2, 1.5, .6), (-1, -8, 12), 15); camk(f1, (.8, 1.2, .5), (-.6, -5, 14), 15)
     handheld(f0, f1, .005); dof(4.0, None, 4.0)
@@ -773,9 +774,11 @@ def s10a(f0, f1):   # an asteroid passes too close to the ancient Earth and come
     fb = f0 + 18; AST.hide_render = False; AST.parent = G_ROOT; AST.scale = (.12, .085, .075)
     key(AST, 'location', f0, orbit_pt(3.0 * 2, -2.1, .2), 'LINEAR'); key(AST, 'location', fb, orbit_pt(1.82 * 2, -1.5, .02), 'LINEAR')
     key(AST, 'scale', fb - 1, Vector((.12, .085, .075))); key(AST, 'scale', fb, Vector((0, 0, 0)), 'CONSTANT')
-    rubble(fb, f1, -1.5, .6, .004, .14, r=1.8 * 2, tilt_z=.02, scale=.03, root=G_ROOT)
-    for o in FRAG: key(o, 'scale', f0, Vector((0, 0, 0)), 'CONSTANT'); s_ = o['sz'] * .03; key(o, 'scale', fb, Vector((s_, s_, s_)), 'CONSTANT')
-    camk(f0, (-3.2, -6.5, 1.6), (-.6, -2.4, 0), 28); camk(f1, (-1.2, -6.8, 1.2), (.4, -2.6, 0), 30)
+    rubble(fb, f1, -1.5, .25, .004, .12, r=1.8 * 2, tilt_z=.02, scale=.045, root=G_ROOT)
+    for o in FRAG: key(o, 'scale', f0, Vector((0, 0, 0)), 'CONSTANT'); s_ = o['sz'] * .045; key(o, 'scale', fb, Vector((s_, s_, s_)), 'CONSTANT')
+    g2w = lambda v: G_ROOT.matrix_world @ Vector(v)
+    pa = g2w(orbit_pt(4.6, -1.85, .12)); pb = g2w(orbit_pt(3.64, -1.5, .02)); pc = g2w(orbit_pt(3.6, -1.25, .02))
+    camk(f0, pa + Vector((-.6, -2.6, .9)), pa * .85, 28); camk(fb, pb + Vector((-.3, -1.6, .6)), pb, 30); camk(f1, pc + Vector((-.6, -1.9, .7)), pc, 28)
     shake(fb, .015, 6); handheld(f0, f1, .003)
 @shot('10b', 10, 2.3, 4.2, 'globe_space')
 def s10b(f0, f1):   # the stream wraps into a ring around the ancient Earth
