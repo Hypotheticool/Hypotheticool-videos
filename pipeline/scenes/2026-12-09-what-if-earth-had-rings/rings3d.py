@@ -638,9 +638,9 @@ def s0a(f0, f1):   # HOOK: dusk; low angle behind Nora; the ring's sunlit arch b
     handheld(f0, f1, .006, 1.2)
 @shot('1a', 1, -XF, 1.05, 'saturn')
 def s1a(f0, f1):   # Saturn, real map + real ring profile, camera sweeping over the ring plane
-    sc.world = W['space']; set_sun((-1, -.6, .25), 5.0, (1, .96, .9))
+    sc.world = W['space']; set_sun((-1, -.6, 1.2), 5.0, (1, .96, .9))
     key(S_SPIN, 'rotation_euler', f0, (0, 0, 0), 'LINEAR'); key(S_SPIN, 'rotation_euler', f1, (0, 0, math.radians(8)), 'LINEAR')
-    camk(f0, (-5.5, -12.5, 5.4), (.3, 0, -.2), 30); camk(f1, (-3.5, -13.0, 4.4), (.3, 0, 0), 31)
+    camk(f0, (-4.6, -9.8, 4.2), (.3, 0, -.2), 30); camk(f1, (-3.0, -10.2, 3.5), (.3, 0, 0), 31)
     handheld(f0, f1, .003)
 @shot('1b', 1, 1.05, T(1), 'space')
 def s1b(f0, f1):   # ...Earth with the same kind of ring: slow dolly back, Earth turning
