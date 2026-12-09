@@ -1,0 +1,1 @@
+{"frames": 131, "overlays": [{"type": "options", "items": ["Your car", "A palm tree", "A concrete hotel", "A hill"], "pick": 3, "instant": true}, {"type": "label", "text": "WAVE 2 CAN BE BIGGER", "color": [255, 222, 40], "pos": [0.5, 0.41], "size": 0.8, "from": 2.2}]}
