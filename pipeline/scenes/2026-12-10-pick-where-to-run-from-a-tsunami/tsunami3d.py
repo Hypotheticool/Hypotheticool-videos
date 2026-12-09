@@ -438,7 +438,9 @@ JET = jet()
 # ------------------------------------------------------------------ the classroom (x = 3000)
 CX = 3000.0
 clm = M('classwall', (.85, .8, .68), .85); flm = M('classfloor', (.45, .3, .18), .6)
-box('cfloor', (CX, 0, -.05), (14, 12, .1), flm); box('cwallB', (CX, 6, 2), (14, .2, 4.2), clm); box('cwallL', (CX - 7, 0, 2), (.2, 12, 4.2), clm); box('cwallR', (CX + 7, 0, 2), (.2, 12, 4.2), clm)
+box('cfloor', (CX, 0, -.05), (14, 12, .1), flm); box('cceil', (CX, 0, 4.1), (14, 12.4, .1), M('ceil', (.92, .9, .85), .9)); box('cwallF', (CX, -6.2, 2), (14, .2, 4.2), clm)
+for _x in (-3, 3): box('ceillamp', (CX + _x, 0, 4.02), (.5, 3.0, .06), M('clamp', (1, .95, .85), .3, 0, 0, (1, .93, .8), 5))
+box('cwallB', (CX, 6, 2), (14, .2, 4.2), clm); box('cwallL', (CX - 7, 0, 2), (.2, 12, 4.2), clm); box('cwallR', (CX + 7, 0, 2), (.2, 12, 4.2), clm)
 bm_board = bpy.data.materials.new('boardm'); nt, N, L = kit.nodes(bm_board); o_ = N.new('ShaderNodeOutputMaterial'); b_ = N.new('ShaderNodeBsdfPrincipled'); ti = N.new('ShaderNodeTexImage')
 ti.image = bpy.data.images.load(f'{ROOT}/board.png'); L.new(ti.outputs['Color'], b_.inputs['Base Color']); b_.inputs['Roughness'].default_value = .3
 L.new(ti.outputs['Color'], b_.inputs['Emission Color']); b_.inputs['Emission Strength'].default_value = .25; L.new(b_.outputs[0], o_.inputs[0])
@@ -740,10 +742,10 @@ def s9b(f0, f1):   # close on the girl: she knows that sign
     camk(f0, (1.0, -12 + 2.0, 1.05), (1.0, -12, 1.12), 40); camk(f1, (.8, -12 + 1.7, 1.05), (1.0, -12, 1.12), 44); dof(2.0, None, 1.85); handheld(f0, f1, .01); return CAM
 @shot('10a', 10, -XF, T(10))
 def s10a(f0, f1):   # two weeks before: the classroom, the whiteboard diagram, the girl at her desk
-    stand(GIRL, CX - .4, -2.1, 180); place(GIRL, (CX - .4, -2.1, -.05), 180); expr(GP, f0, 'neutral'); expr(GP, f0 + 30, 'surprised')
+    place(GIRL, (CX - 1.5, -1.3, 0), 145); expr(GP, f0, 'neutral'); expr(GP, f0 + 30, 'surprised')
     for k, (r, P) in enumerate(XS[:3]): place(r, (CX + (-3, 3, 0)[k], (1.6, 1.6, 1.6)[k], -.05), 180); idle(r, P, f0, f1, k)
     idle(GIRL, GP, f0, f1)
-    camk(f0, (CX - 1.4, -6.0, 1.7), (CX - .1, 4, 1.9), 24); camk(f1, (CX - .6, -3.6, 1.8), (CX, 5.8, 2.1), 26); dof(4.0, None, 9.5); handheld(f0, f1, .015); return CAM
+    camk(f0, (CX + .6, -4.6, 1.35), (CX - .9, 5.8, 1.75), 26); camk(f1, (CX + .2, -3.6, 1.4), (CX - .7, 5.8, 1.85), 28); handheld(f0, f1, .015); return CAM
 @shot('11a', 11, -XF, 1.9)
 def s11a(f0, f1):   # the girl leads the whole beach inland, the crowd streaming behind her toward camera
     run(GIRL, GP, f0, f1, (0, -11), (0, -20), 1.2); expr(GP, f0, 'worried')
