@@ -7,6 +7,6 @@ Render (540x960, 6 spp (line 0 at 8), adaptive .12, 2 bounces, motion blur, on t
   cd /home/claude/b3d/tsunami && SAMPLES=6 THR=.12 python3 ../tsunami3d.py <remaining lines>
 Compose with HC_BLOOM=0.3 (bright sunset; topic json has cap_y 0.72).
 Encode finished lines: python3 pipeline/scenes/2026-12-10-pick-where-to-run-from-a-tsunami/encode_done.py
-Done shots (encoded in work/2026-12-10-pick-where-to-run-from-a-tsunami/shots): 0
-Remaining lines: 1 2 3 4 5 6 7 8 9 10 11 12 (render running since 07:28 ET)
+Done shots (encoded in work/2026-12-10-pick-where-to-run-from-a-tsunami/shots): 0 1 2 3
+Remaining lines: 4 5 6 7 8 9 10 11 12 (render running, ~15-30 s per frame; updated 08:30 ET)
 Then: quality gate (sheet.py contact sheet), compose (python3 /home/claude/b3d/compose.py <topic json> <out.mp4>), publish.
