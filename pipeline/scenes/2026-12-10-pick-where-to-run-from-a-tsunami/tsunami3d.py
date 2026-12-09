@@ -18,7 +18,7 @@ ONLY = [int(a) for a in sys.argv[1:] if a.isdigit()]
 SHOTSEL = os.environ.get('SHOTS')
 PREVIEW = os.environ.get('PREVIEW')
 sc = kit.reset(res=(RX, RY), samples=SAMPLES)
-sc.cycles.adaptive_threshold = .1; sc.cycles.max_bounces = 2; sc.cycles.transparent_max_bounces = 4; sc.cycles.transmission_bounces = 1
+sc.cycles.adaptive_threshold = float(os.environ.get('THR', .1)); sc.cycles.max_bounces = 2; sc.cycles.transparent_max_bounces = 4; sc.cycles.transmission_bounces = 1
 sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 1
 sc.render.use_motion_blur = os.environ.get('MB', '1') == '1'; sc.render.motion_blur_shutter = .5
 sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.compression = 15
@@ -454,7 +454,7 @@ cl2 = bpy.data.lights.new('classfill', 'AREA'); cl2.energy = 1200; cl2.size = 8
 CL2 = kit.link(bpy.data.objects.new('classfill', cl2)); CL2.location = (CX, -3, 4.1)
 
 # ------------------------------------------------------------------ cast + extras
-kit.CAST['girl'] = dict(hair='bob', hair_c=(.55, .35, .15), shirt=(.98, .82, .25), stripe=None, pants=(.2, .45, .75), voice='af_heart')
+kit.CAST['girl'] = dict(hair='bob', hair_c=(.22, .12, .05), shirt=(.98, .82, .25), stripe=None, pants=(.2, .45, .75), voice='af_heart')
 kit.CAST['mom'] = dict(hair='bob', hair_c=(.75, .55, .3), shirt=(.95, .95, .95), stripe=(.3, .55, .85), pants=(.3, .3, .35), voice='af_heart')
 EXC = [('curly', (.1, .07, .05), (.2, .55, .85), None), ('spiky', (.9, .8, .5), (.9, .3, .3), None), ('bob', (.05, .04, .04), (.4, .75, .4), (.95, .95, .95)),
        ('beanie', (.2, .25, .6), (.95, .6, .2), None), ('curly', (.4, .2, .1), (.85, .85, .85), (.85, .2, .2)), ('bob', (.85, .6, .3), (.6, .3, .7), None),
@@ -515,7 +515,7 @@ def handheld(f0, f1, amp=.04, rate=.35):
             v = fc.evaluate(f); fc.keyframe_points.insert(f, v + amp * math.sin(f * rate + ax * 2.1) + amp * .5 * math.sin(f * rate * 2.3 + ax))
 def dof(fstop, target=None, dist=None):
     CAM.data.dof.use_dof = fstop is not None
-    if fstop and (dist or 99) < 5: fl.energy = 160   # close-ups: gentle fill
+    if fstop and (dist or 99) < 5: fl.energy = 60   # close-ups: gentle fill
     if fstop:
         CAM.data.dof.aperture_fstop = fstop
         if target is not None: CAM.data.dof.focus_object = target
@@ -589,7 +589,7 @@ def crowd(f0, f1, n, xr, yr, dest_dy=-40, speed=1.0, skip=()):
 def s0a(f0, f1):   # HOOK: low under the curling lip of the tsunami, backlit teal glow, spray flying, fast push-in; Leo sprinting toward camera
     wave_at(WAVE, f0, f1, 13, 7, 0, -.6); sea_level(f0, -1.2)
     run(LEO, LP, f0, f1, (-6.5, -4.0), (-7.5, -8.0), 1.3); expr(LP, f0, 'scared')
-    camk(f0, (-12, -12.5, 1.1), (4, 6, 8.0), 18); camk(f1, (-11, -11.8, 1.2), (4, 3, 8.5), 18)
+    camk(f0, (-10.2, -10.8, 1.0), (4, 6, 8.0), 18); camk(f1, (-9.6, -10.6, 1.1), (4, 3, 8.5), 18)
     handheld(f0, f1, .12, 1.1); return CAM
 @shot('0b', 0, 1.25, T(0))
 def s0b(f0, f1):   # the drained seabed: fish flopping on wet sand, stranded boats, the sea a thin line far out; Leo turns and runs
@@ -598,7 +598,7 @@ def s0b(f0, f1):   # the drained seabed: fish flopping on wet sand, stranded boa
     stand(LEO, .4, 4.0, 180); expr(LP, f0, 'surprised'); expr(LP, f0 + 14, 'scared')
     key(LEO, 'rotation_euler', f0, (0, 0, math.radians(180))); key(LEO, 'rotation_euler', f0 + 12, (0, 0, math.radians(20)))
     run(LEO, LP, f0 + 14, f1, (.4, 4.0), (-.4, -1.0), 1.2)
-    camk(f0, (3.4, .6, 1.2), (-.6, 14, .2), 24); camk(f1, (3.0, -.4, 1.3), (-.4, 10, .6), 24)
+    camk(f0, (1.7, -.4, 1.2), (-.2, 14, .2), 24); camk(f1, (1.5, -1.2, 1.3), (-.2, 10, .6), 24)
     handheld(f0, f1, .05); return CAM
 @shot('1a', 1, -XF, .95)
 def s1a(f0, f1):   # 1: the beach road, your car (jam)
@@ -675,10 +675,10 @@ def s5b(f0, f1):   # wide: palms standing in the churning flood, debris (a car) 
 def s6a(f0, f1):   # people rushing along the hotel balconies to the stairs, upper floors
     for k, (r, P) in enumerate(XS[:5]):
         fl_ = 4 + k % 3; z = .6 + fl_ * FLR + .12; x0 = HX - 12 + k * 3
-        run(r, P, f0, f1, (x0, HY + 8.0), (x0 + 7, HY + 8.0), 1.0, k, ground=False)
+        run(r, P, f0, f1, (x0 + 7, HY + 8.0), (x0, HY + 8.0), 1.0, k, ground=False)
         for f in range(f0, f1 + 1, 2): r.location.z = z + abs(math.cos((f - f0) * .55 + k)) * .1; r.keyframe_insert('location', index=2, frame=f)
         expr(P, f0, 'worried')
-    camk(f0, (HX - 9, HY + 15, 14.5), (HX - 2, HY + 8, 16), 24); camk(f1, (HX - 6, HY + 15, 15.5), (HX + 2, HY + 8, 16.5), 24); handheld(f0, f1, .03); return CAM
+    camk(f0, (HX - 17, HY + 9.4, .6 + 5 * FLR + 1.6), (HX + 4, HY + 7.6, .6 + 5 * FLR + .6), 24); camk(f1, (HX - 16, HY + 9.6, .6 + 5 * FLR + 1.7), (HX + 2, HY + 7.6, .6 + 5 * FLR + .6), 24); handheld(f0, f1, .03); return CAM
 @shot('6b', 6, 1.75, T(6))
 def s6b(f0, f1):   # water surging around the ground floor; Mia + extras up on the roof, safe-ish
     flood(f0, f1, 1.0, 4.2, -50, -55)
@@ -688,7 +688,7 @@ def s6b(f0, f1):   # water surging around the ground floor; Mia + extras up on t
     point(MP, f0 + 6)
     for k, c in enumerate(CARS[10:14]):
         drift_car(c, f0, f1, (HX - 20 + k * 9, HY + 12), (HX - 24 + k * 9, HY + 2), 3.2, 4.0, random.uniform(-40, 40))
-    camk(f0, (HX + 16, HY + 22, 27), (HX, HY + 3, 22), 24); camk(f1, (HX + 13, HY + 20, 28), (HX - 1, HY + 3, 22.5), 24); handheld(f0, f1, .05); return CAM
+    camk(f0, (HX + 8, HY + 15, 26.5), (HX - 2, HY + 4, 23.5), 24); camk(f1, (HX + 6, HY + 14, 27), (HX - 3, HY + 4, 23.6), 24); handheld(f0, f1, .05); return CAM
 @shot('7a', 7, -XF, 1.8)
 def s7a(f0, f1):   # the crowd charges up the dirt path on the hill, camera tracking backward up the slope
     y0, y1 = -118, -132; px = lambda y: -20 + (y + 110) * .35
@@ -710,7 +710,7 @@ def s8a(f0, f1):   # FOUR WINS: Leo, Kai and Mia on the hilltop cheer; the camer
     for k, ((r, P), e) in enumerate(((PEOPLE['leo'], 'happy'), (PEOPLE['kai'], 'smirk'), (PEOPLE['mia'], 'happy'))):
         stand(r, hx + (k - 1) * 1.3, hy + .3 * k, 180 + (k - 1) * 12); expr(P, f0, e)
     cheer(LP, f0, f1); cheer(MP, f0 + 2, f1); idle(KAI, KP, f0, f1); point(KP, f0 + 4, 'arm_r', 120)
-    camk(f0, (hx + 2.0, hy + 4.6, H(hx, hy) + 1.5), (hx, hy, H(hx, hy) + 1.3), 28); camk(f1, (hx - 2.0, hy + 4.4, H(hx, hy) + 1.8), (hx, hy, H(hx, hy) + 1.3), 28)
+    camk(f0, (hx + 1.2, hy + 4.9, H(hx, hy) + 1.5), (hx, hy, H(hx, hy) + 1.3), 26); camk(f1, (hx - 1.2, hy + 4.7, H(hx, hy) + 1.8), (hx, hy, H(hx, hy) + 1.3), 26)
     dof(3.5, None, 4.6); handheld(f0, f1, .02); return CAM
 @shot('8b', 8, 2.0, T(8))
 def s8b(f0, f1):   # ...but the first wave floods the town, and a bigger second wave rises behind it
@@ -727,7 +727,7 @@ def s9a(f0, f1):   # PHUKET, 2004: a busy beach; the sea rushes out; tourists wa
         run(r, P, f0, f1, (x0, y0), (x0 + random.uniform(-1, 1), y0 + 3.5), .45, k); expr(P, f0, random.choice(('surprised', 'happy', 'neutral')))
     stand(GIRL, 1.0, -12, 180); expr(GP, f0, 'surprised'); idle(GIRL, GP, f0, f1)
     stand(MOM, 2.6, -13.5, 200); expr(MOMP, f0, 'neutral')
-    camk(f0, (3.2, -17.5, 1.5), (0, 4, .9), 28); camk(f1, (2.6, -16.5, 1.4), (0, 5, .8), 30); handheld(f0, f1, .03); return CAM
+    camk(f0, (-3.0, -17.0, 1.5), (1, 4, .9), 28); camk(f1, (-2.6, -16.2, 1.4), (1, 5, .8), 30); handheld(f0, f1, .03); return CAM
 @shot('9b', 9, 2.3, T(9))
 def s9b(f0, f1):   # close on the girl: she knows that sign
     stand(GIRL, 1.0, -12, 180); idle(GIRL, GP, f0, f1); expr(GP, f0, 'surprised'); expr(GP, f0 + 20, 'worried')
@@ -754,16 +754,16 @@ def s11b(f0, f1):   # the empty beach, umbrellas alone; the wave arrives with no
 @shot('12a', 12, -XF, 1.3)
 def s12a(f0, f1):   # LOOP 1: the sea draining past the camera across the wet sand
     key(SEA, 'location', f0, Vector((0, 300, -.2))); key(SEA, 'location', f1, Vector((0, 300, -1.6)))
-    flop(FISH[0], f0, f1, 1.5, 5.0, 0)
-    camk(f0, (0, -1.5, .5), (0, 30, .2), 20); camk(f1, (0, .5, .55), (0, 30, .3), 20); handheld(f0, f1, .03); return CAM
+    flop(FISH[0], f0, f1, 1.5, 5.0, 0); flop(FISH[1], f0, f1, 2.4, 6.2, 1.7)
+    camk(f0, (.8, 3.2, .4), (2.0, 12, .0), 28); camk(f1, (.9, 3.6, .38), (2.2, 14, .0), 28); dof(3.0, None, 2.0); handheld(f0, f1, .02); return CAM
 @shot('12b', 12, 1.3, T(12))
 def s12b(f0, f1):   # LOOP 2: the lip of the wave fills the sky again, matching frame 1
     wave_at(WAVE, f0, f1, 24, 13, 0, -.6); sea_level(f0, -1.2)
     run(LEO, LP, f0, f1, (-5.5, 0.0), (-6.5, -4.0), 1.3); expr(LP, f0, 'scared')
-    camk(f0, (-16, -13, 1.0), (4, 10, 7.5), 18); camk(f1, (-12, -12.5, 1.1), (4, 6, 8.0), 18)
+    camk(f0, (-16, -13, 1.0), (4, 10, 7.5), 18); camk(f1, (-10.2, -10.8, 1.0), (4, 6, 8.0), 18)
     handheld(f0, f1, .1, 1.1); return CAM
 
-INKSHOTS = {'0b', '2a', '4a', '5a', '8a', '9b', '10a', '11a'}
+INKSHOTS = {'2a', '4a', '8a', '9b'}
 # =================================================================== render
 if PREVIEW == 'mid':
     PV = []
