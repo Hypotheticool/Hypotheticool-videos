@@ -658,13 +658,18 @@ def s4c(f0, f1):   # close: one car tips and rolls in the brown water
 @shot('5a', 5, -XF, 1.7)
 def s5a(f0, f1):   # Leo hugging the hero palm, scrambling up
     p = HERO_PALM.location; LEO.rotation_mode = 'XYZ'
-    key(LEO, 'location', f0, Vector((p.x - .45, p.y, p.z + 1.4))); key(LEO, 'location', f1, Vector((p.x - .3, p.y, p.z + 3.0)))
+    yw = HERO_PALM.rotation_euler.z
+    def tp(zl):   # point on the (leaning) trunk at local height zl, in world space
+        xl = .57 / 3.3 * zl if zl < 3.3 else .57 + (zl - 3.3) * .95 / 3.35
+        return Vector((p.x + xl * math.cos(yw), p.y + xl * math.sin(yw), p.z + zl))
+    a0, a1 = tp(2.5), tp(4.0)
+    key(LEO, 'location', f0, Vector((a0.x - .32, a0.y, p.z + 1.4))); key(LEO, 'location', f1, Vector((a1.x - .32, a1.y, p.z + 2.9)))
     key(LEO, 'rotation_euler', f0, (0, 0, math.radians(90))); expr(LP, f0, 'scared')
     for f in range(f0, f1 + 1, 4):
         s = (f - f0) // 4 % 2
         key(LP['arm_l'], 'rotation_euler', f, (math.radians(-120 - 30 * s), math.radians(-30), 0)); key(LP['arm_r'], 'rotation_euler', f, (math.radians(-150 + 30 * s), math.radians(30), 0))
         key(LP['leg_l'], 'rotation_euler', f, (math.radians(-40 * s - 10), 0, 0)); key(LP['leg_r'], 'rotation_euler', f, (math.radians(-40 * (1 - s) - 10), 0, 0))
-    camk(f0, (p.x - 2.9, p.y - 3.6, p.z + 1.6), (p.x - .4, p.y, p.z + 2.4), 30); camk(f1, (p.x - 2.6, p.y - 3.2, p.z + 3.0), (p.x - .3, p.y, p.z + 3.9), 30)
+    camk(f0, (a0.x - 2.9, a0.y - 3.6, p.z + 1.6), (a0.x - .3, a0.y, p.z + 2.4), 30); camk(f1, (a1.x - 2.6, a1.y - 3.2, p.z + 3.0), (a1.x - .3, a1.y, p.z + 3.9), 30)
     handheld(f0, f1, .03); return CAM
 @shot('5b', 5, 1.7, T(5))
 def s5b(f0, f1):   # wide: palms standing in the churning flood, debris (a car) sweeping between them
@@ -674,7 +679,7 @@ def s5b(f0, f1):   # wide: palms standing in the churning flood, debris (a car) 
 @shot('6a', 6, -XF, 1.75)
 def s6a(f0, f1):   # people rushing along the hotel balconies to the stairs, upper floors
     for k, (r, P) in enumerate(XS[:5]):
-        fl_ = 4 + k % 3; z = .6 + fl_ * FLR + .12; x0 = HX - 12 + k * 3
+        fl_ = 5; z = .6 + fl_ * FLR + .12; x0 = HX - 13 + k * 2.3
         run(r, P, f0, f1, (x0 + 7, HY + 8.0), (x0, HY + 8.0), 1.0, k, ground=False)
         for f in range(f0, f1 + 1, 2): r.location.z = z + abs(math.cos((f - f0) * .55 + k)) * .1; r.keyframe_insert('location', index=2, frame=f)
         expr(P, f0, 'worried')
@@ -684,11 +689,11 @@ def s6b(f0, f1):   # water surging around the ground floor; Mia + extras up on t
     flood(f0, f1, 1.0, 4.2, -50, -55)
     zr = .6 + FLR * NFL + .6
     for k, (r, P) in enumerate([PEOPLE['mia']] + XS[5:9]):
-        place(r, (HX - 8 + k * 4, HY + 4.5, zr), 0); idle(r, P, f0, f1, k); expr(P, f0, 'worried' if k else 'surprised')
+        place(r, (HX + (-13.5, -11.5, -9.5, 10, 12.5)[k], HY + 5.8 - .6 * (k % 2), zr), 0); idle(r, P, f0, f1, k); expr(P, f0, 'worried' if k else 'surprised')
     point(MP, f0 + 6)
     for k, c in enumerate(CARS[10:14]):
         drift_car(c, f0, f1, (HX - 20 + k * 9, HY + 12), (HX - 24 + k * 9, HY + 2), 3.2, 4.0, random.uniform(-40, 40))
-    camk(f0, (HX + 8, HY + 15, 26.5), (HX - 2, HY + 4, 23.5), 24); camk(f1, (HX + 6, HY + 14, 27), (HX - 3, HY + 4, 23.6), 24); handheld(f0, f1, .05); return CAM
+    camk(f0, (HX - 4, HY + 17, 27.5), (HX - 9, HY + 5, 23.5), 26); camk(f1, (HX - 6, HY + 16, 28), (HX - 10, HY + 5, 23.6), 26); handheld(f0, f1, .05); return CAM
 @shot('7a', 7, -XF, 1.8)
 def s7a(f0, f1):   # the crowd charges up the dirt path on the hill, camera tracking backward up the slope
     y0, y1 = -118, -132; px = lambda y: -20 + (y + 110) * .35
