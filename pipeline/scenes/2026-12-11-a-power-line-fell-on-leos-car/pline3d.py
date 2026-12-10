@@ -710,7 +710,7 @@ def s10b(f0, f1):
 def s11a(f0, f1):
     out_of_car()   # safe on the far sidewalk: Leo exhales, then grins
     wire_down(f0); 
-    LEO.location = (-4.0, -4.0, .13); LEO.rotation_euler = (0, 0, math.radians(215)); MIA.location = (-4.7, -4.5, .13); MIA.rotation_euler = (0, 0, math.radians(230))
+    LEO.location = (-4.0, -4.0, .13); LEO.rotation_euler = (0, 0, math.radians(25)); MIA.location = (-4.7, -4.5, .13); MIA.rotation_euler = (0, 0, math.radians(40))
     for P in (LP, MP):
         P['leg_l'].rotation_euler = P['leg_r'].rotation_euler = (0, 0, 0)
         for p in ('leg_l', 'leg_r'): P[p].keyframe_insert('rotation_euler', frame=f0)
@@ -721,7 +721,8 @@ def s11a(f0, f1):
     camk(f0, (-2.7, -6.3, 1.15), (-4.3, -4.2, .9), 30); camk(f1, (-2.85, -6.0, 1.12), (-4.3, -4.2, .9), 30); dof(2.6, LP['head']); rain(f0, f1); return CAM
 @shot('11b', 11, 1.6, T(11))
 def s11b(f0, f1):   # Leo blows a kiss toward the car's tires (low on the front tire, the car smoking behind)
-    wire_down(f0); 
+    wire_down(f0)
+    out_of_car(); LEO.location = (-4.0, -4.0, .13); MIA.location = (-4.7, -4.5, .13); 
     camk(f0, L2W((-1.6, 2.6, .25)), L2W((-.74, 1.1, .3)), 28); camk(f1, L2W((-1.35, 2.2, .26)), L2W((-.74, 1.1, .32)), 28)
     dof(2.4, None, 1.7); rain(f0, f1); return CAM
 
