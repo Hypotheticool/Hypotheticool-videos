@@ -291,7 +291,7 @@ SPARKS = []
 for k in range(26):
     bpy.ops.mesh.primitive_ico_sphere_add(radius=.011, subdivisions=1, location=(0, 0, -900)); s = bpy.context.object; s.data.materials.append(spm); s.visible_shadow = False; SPARKS.append(s)
 smk = bpy.data.materials.new('smoke'); nt, N, L = kit.nodes(smk); _o = N.new('ShaderNodeOutputMaterial'); _vs = N.new('ShaderNodeVolumePrincipled')
-_vs.inputs['Color'].default_value = (.62, .62, .64, 1); _vs.inputs['Density'].default_value = 1.0; _nz = N.new('ShaderNodeTexNoise'); _nz.inputs['Scale'].default_value = 2.5
+_vs.inputs['Color'].default_value = (.62, .62, .64, 1); _vs.inputs['Emission Strength'].default_value = .25; _vs.inputs['Emission Color'].default_value = (1, .45, .18, 1); _vs.inputs['Density'].default_value = 1.0; _nz = N.new('ShaderNodeTexNoise'); _nz.inputs['Scale'].default_value = 2.5
 _mr = N.new('ShaderNodeMapRange'); _mr.inputs['From Min'].default_value = .42; _mr.inputs['From Max'].default_value = .7; _mr.inputs['To Max'].default_value = 1.4
 L.new(_nz.outputs['Fac'], _mr.inputs[0]); L.new(_mr.outputs[0], _vs.inputs['Density']); L.new(_vs.outputs[0], _o.inputs['Volume'])
 PUFFS = []
@@ -347,6 +347,39 @@ def merge_static():
             except Exception: pass
     bpy.context.view_layer.objects.active = obs[0]; bpy.ops.object.join(); print('merged', len(obs), flush=True)
 merge_static()
+
+def bake_modifiers():
+    """apply every modifier once (subdivision on the cast, bevels on the car) so nothing is re-evaluated per frame"""
+    n = 0
+    for o in list(sc.objects):
+        if o.type != 'MESH' or not o.modifiers or o.data.shape_keys: continue
+        if o.data.users > 1: o.data = o.data.copy()
+        bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+        for m in list(o.modifiers):
+            if m.type == 'SUBSURF': m.levels = min(m.levels, 1); m.render_levels = min(m.render_levels, 1)
+            try: bpy.ops.object.modifier_apply(modifier=m.name); n += 1
+            except Exception as e: print('mod fail', o.name, m.name, e)
+    print('baked modifiers', n, flush=True)
+bake_modifiers()
+def dedupe_materials():
+    """merge simple single-Principled materials with identical settings (fewer shaders to compile every frame)"""
+    canon = {}; remap = {}
+    for m in list(bpy.data.materials):
+        if not m.node_tree: continue
+        ns = [n for n in m.node_tree.nodes]
+        if len(ns) != 2 or not any(n.type == 'BSDF_PRINCIPLED' for n in ns): continue
+        b = [n for n in ns if n.type == 'BSDF_PRINCIPLED'][0]
+        if any(i.is_linked for i in b.inputs): continue
+        sig = tuple(round(v, 3) for nm in ('Base Color', 'Roughness', 'Metallic', 'Coat Weight', 'Emission Color', 'Emission Strength', 'Transmission Weight', 'Alpha')
+                    for v in (list(b.inputs[nm].default_value) if hasattr(b.inputs[nm].default_value, '__len__') else [b.inputs[nm].default_value]))
+        if sig in canon: remap[m] = canon[sig]
+        else: canon[sig] = m
+    for o in bpy.data.objects:
+        if o.type in ('MESH', 'CURVE'):
+            for sl in o.material_slots:
+                if sl.material in remap: sl.material = remap[sl.material]
+    print('materials merged', len(remap), 'kept', len(bpy.data.materials) - len(remap), flush=True)
+dedupe_materials()
 
 # ------------------------------------------------------------------ cheap night air (distance fog in every material)
 def add_haze(k=.012, skip=('rain', 'smoke', 'ring', 'path', 'gd', 'spark', 'winlit', 'plamp', 'beacon', 'sodium', 'hlm', 'tlm', 'thlm', 'pscreen', 'endglow', 'arcglow', 'yline', 'gauge', 'cscreen')):
@@ -481,7 +514,7 @@ def smoke(f0, f1, start=0.0):
     r = random.Random(8); base = Vector((CX, 1.2, .9))
     for k, p in enumerate(PUFFS):
         t0 = f0 + int(k * 4 - start * 24)
-        a = base + Vector((r.uniform(-.5, .5), r.uniform(-.4, .4), 0)); b = a + Vector((r.uniform(-.3, .9), r.uniform(-.6, .6), 2.6 + r.uniform(0, 1)))
+        a = base + Vector((r.uniform(-.5, .5), r.uniform(-.4, .4), 0)); b = a + Vector((r.uniform(-.3, .9), r.uniform(-1.6, -.4), 2.6 + r.uniform(0, 1)))
         key(p, 'location', t0, a, 'LINEAR'); key(p, 'scale', t0, (.4, .4, .4), 'LINEAR')
         key(p, 'location', t0 + 60, b, 'LINEAR'); key(p, 'scale', t0 + 60, (2.6, 2.6, 2.2), 'LINEAR')
     fl = FIRE.data
@@ -576,7 +609,7 @@ def s2(f0, f1):   # Leo turns to the door, hand reaching for the handle, talking
 @shot('3a', 3, -XF, 1.9)
 def s3a(f0, f1):   # the silent line on the wet road: no sparks, just rain ticking on it; low dolly along it
     wire_down(f0)
-    camk(f0, (2.6, 6.4, .4), (1.7, 3.2, .05), 26); camk(f1, (2.3, 5.7, .33), (1.6, 3.0, .05), 26); dof(3.0, TIP); rain(f0, f1); return CAM
+    camk(f0, L2W((-.6, 2.4, .55)), L2W((.6, 3.9, .0)), 24); camk(f1, L2W((-.45, 2.6, .45)), L2W((.7, 3.9, .0)), 24); dof(3.0, TIP); rain(f0, f1); return CAM
 @shot('3b', 3, 1.9, T(3))
 def s3b(f0, f1):   # Leo's hand freezes an inch from the handle (outside view through the side glass)
     wire_down(f0); expr(LP, f0, 'scared')
@@ -591,7 +624,7 @@ def s4(f0, f1):   # Mia grabs Leo's arm: "stay in the car!" (two-shot from the b
     key(MP['arm_l'], 'rotation_euler', f0, (0, math.radians(-12), 0)); key(MP['arm_l'], 'rotation_euler', f0 + 8, (math.radians(-80), 0, math.radians(-60)))
     key(MIA, 'rotation_euler', f0, (0, 0, math.pi)); key(MIA, 'rotation_euler', f0 + 8, (0, 0, math.pi - math.radians(25)))
     key(LEO, 'rotation_euler', f0, (0, 0, math.pi + math.radians(35))); key(LEO, 'rotation_euler', f0 + 12, (0, 0, math.pi - math.radians(15)))
-    camk(f0, L2W((.08, .7, 1.33)), L2W((0, -.1, 1.0)), 17); camk(f1, L2W((.04, .64, 1.3)), L2W((0, -.1, 1.0)), 17)
+    camk(f0, L2W((.02, .7, 1.33)), L2W((0, -.15, 1.0)), 15); camk(f1, L2W((.0, .66, 1.31)), L2W((0, -.15, 1.0)), 15)
     dof(2.2, MP['head']); handheld(f0, f1, .006); rain(f0, f1); return CAM
 
 @shot('5a', 5, -XF, T(5))
@@ -629,7 +662,7 @@ def s7b(f0, f1):   # neighbors on the sidewalk step back from the car, the headl
 @shot('8a', 8, -XF, T(8))
 def s8(f0, f1):   # smoke curls out from under the hood, an orange glow beneath; push in low over the hood toward the windshield
     wire_down(f0); smoke(f0, f1, .3); expr(LP, f0, 'scared'); expr(MP, f0, 'scared')
-    camk(f0, L2W((.9, 3.6, 1.0)), L2W((0, .6, .95)), 26); camk(f1, L2W((.6, 2.9, 1.05)), L2W((0, .4, 1.0)), 26); rain(f0, f1); return CAM
+    camk(f0, L2W((1.5, 4.6, 1.5)), L2W((0, .7, 1.1)), 26); camk(f1, L2W((1.1, 3.9, 1.4)), L2W((0, .6, 1.1)), 26); rain(f0, f1); return CAM
 
 @shot('9a', 9, -XF, 2.3)
 def s9a(f0, f1):   # the driver's door swings open (away from the line); Leo stands up on the sill, crosses his arms
@@ -656,7 +689,7 @@ def s10a(f0, f1):
     out_of_car()   # ground level: two sneakers glued together, shuffling across the glazed road in tiny steps
     wire_down(f0); smoke(f0, f1, 4.5); LEO.location = (CX - 1.77, .05, 0); cross_arms(LP, f0); expr(LP, f0, 'worried')
     shuffle(LEO, LP, f0, f1, (CX - 1.77, .05), (CX - 2.45, -.25), -110)
-    camk(f0, (CX - 2.9, .9, .14), (CX - 1.9, -.05, .12), 30); camk(f1, (CX - 3.3, .55, .14), (CX - 2.5, -.3, .12), 30)
+    camk(f0, (CX - 2.8, .8, .16), (CX - 1.8, -.05, .2), 40); camk(f1, (CX - 3.3, .45, .16), (CX - 2.45, -.3, .2), 40)
     dof(2.0, None, 1.2); rain(f0, f1); return CAM
 @shot('10b', 10, 1.8, T(10))
 def s10b(f0, f1):
@@ -667,7 +700,7 @@ def s10b(f0, f1):
         P['leg_l'].rotation_euler = P['leg_r'].rotation_euler = (0, 0, 0); P['leg_l'].keyframe_insert('rotation_euler', frame=f0); P['leg_r'].keyframe_insert('rotation_euler', frame=f0)
     shuffle(LEO, LP, f0, f1, (CX - 2.45, -.25), (CX - 3.9, -2.4), -145); shuffle(MIA, MP, f0, f1, (CX - .5, -2.6), (CX - .9, -4.6), -170)
     expr(LP, f0, 'worried'); expr(MP, f0, 'worried')
-    camk(f0, (CX - 1.0, -9.5, 2.4), (CX - 1.6, -1.0, .9), 26); camk(f1, (CX - 1.3, -8.6, 2.2), (CX - 2.0, -1.8, .8), 26); rain(f0, f1); return CAM
+    camk(f0, (CX - 1.8, -7.4, 1.7), (CX - 2.0, -1.6, .65), 26); camk(f1, (CX - 2.1, -6.8, 1.6), (CX - 2.4, -2.4, .6), 26); rain(f0, f1); return CAM
 
 @shot('11a', 11, -XF, 1.6)
 def s11a(f0, f1):
@@ -707,7 +740,7 @@ def s12b(f0, f1):
         expr(P, f0, 'happy')
     for o in (LEO, MIA): o.keyframe_insert('location', frame=f0); o.keyframe_insert('rotation_euler', frame=f0)
     idle(LEO, LP, f0, f1); idle(MIA, MP, f0, f1, 1)
-    camk(f0, (-2.6, -.6, 1.4), (-3.4, -8, 1.0), 26); camk(f1, (-2.5, -1.2, 1.3), (-3.3, -9, 1.0), 26); rain(f0, f1); return CAM
+    camk(f0, (-3.1, .1, 1.35), (-4.0, -8, 1.0), 26); camk(f1, (-3.0, -.5, 1.3), (-3.9, -9, 1.0), 26); rain(f0, f1); return CAM
 
 @shot('13a', 13, -XF, 1.7)
 def s13a(f0, f1):   # LOOP 1: rewind to before: the iced limb cracks over the span (looking up past the pole)
@@ -721,6 +754,7 @@ def s13b(f0, f1):   # LOOP 2: frame-1 angle again, the broken line already swing
     camk(f0, L2W((.2, 2.9, 1.3)), L2W((-.38, .0, 1.05)), 22); camk(f1, L2W((-.05, 2.35, 1.15)), L2W((-.38, .0, 1.02)), 22)
     dof(4.0, LP['head']); rain(f0, f1); return CAM
 
+TWOS = {'0a', '0b', '2a', '4a', '9b', '13b'}   # dialogue, the jump and the loop on twos; the rest on threes (render budget)
 INKSHOTS = {'0b', '2a', '3b', '4a', '7a', '9a', '11a'}
 # =================================================================== render
 def frames_of(line, t0, t1):
@@ -741,6 +775,9 @@ for (name, line, t0, t1, fn) in SHOTS:
     for _o in (LEO, MIA):
         if _o.parent is None: _o.parent = CAR; _o.matrix_parent_inverse.identity()
     reset_state(); c = fn(f0, f1); sc.camera = c
+    for r_, P_ in XS:
+        h_ = (r_.location - FAR).length < 1 and not (r_.animation_data and r_.animation_data.action)
+        for ch in [r_] + list(r_.children_recursive): ch.hide_render = h_
     sc.render.use_freestyle = name in INKSHOTS and os.environ.get('FREESTYLE', '0') == '1'
     if PREVIEW:
         os.makedirs(f'{ROOT}/preview', exist_ok=True)
@@ -749,13 +786,30 @@ for (name, line, t0, t1, fn) in SHOTS:
             bpy.ops.render.render(write_still=True); print('preview', name, fp, round(time.time() - t_, 1), flush=True)
         continue
     os.makedirs(f'{ROOT}/s{line}', exist_ok=True)
-    sc.frame_start, sc.frame_end = f0, f1; sc.frame_step = int(os.environ.get('STEP', 2)); sc.render.filepath = f'{ROOT}/s{line}/f_'
+    sc.frame_start, sc.frame_end = f0, f1; sc.frame_step = int(os.environ.get('STEP', 0)) or (2 if name in TWOS else 3); sc.render.filepath = f'{ROOT}/s{line}/f_'
     sc.render.use_overwrite = os.environ.get('OVERWRITE', '0') == '1'
     bpy.ops.render.render(animation=True)
     import shutil
     last = None
     for f in range(f0, f1 + 1):   # hold each rendered frame for 2 frames (on twos)
         p = f'{ROOT}/s{line}/f_{f:04d}.png'
-        if (f - f0) % sc.frame_step == 0 and os.path.exists(p): last = p
+        if os.path.exists(p) and (f - f0) % sc.frame_step == 0 or (os.path.exists(p) and last is None): last = p
         elif last and (not os.path.exists(p) or os.environ.get('OVERWRITE', '0') == '1'): shutil.copy(last, p)
     print('rendered', name, f0, f1, round(time.time() - T_, 1), flush=True)
+
+if os.environ.get('PROFILE'):
+    name, line, t0, t1, fn = [s_ for s_ in SHOTS if s_[0] == '1a'][0]
+    f0, f1 = frames_of(line, t0, t1); reset_state(); sc.camera = fn(f0, f1); fp = (f0 + f1) // 2
+    sc.cycles.samples = 1
+    def run(tag, f=None):
+        t_ = time.time(); sc.frame_set(f or fp); sc.render.filepath = f'/tmp/prof_{tag}.png'; bpy.ops.render.render(write_still=True); print('PROF', tag, round(time.time() - t_, 1), flush=True)
+    run('base'); run('same'); run('next', fp + 2)
+    ov = bpy.data.materials.new('ovr'); sc.view_layers[0].material_override = ov; run('matoverride'); sc.view_layers[0].material_override = None
+    mg = [o for o in sc.objects if o.type == 'MESH' and len(o.data.polygons) > 100000]; print('big', [(o.name, len(o.data.polygons)) for o in mg])
+    for o in mg: o.hide_render = True
+    run('nomerged')
+    for o in mg: o.hide_render = False
+    for r_, P_ in XS + [(LEO, LP), (MIA, MP)]:
+        for ch in [r_] + list(r_.children_recursive): ch.hide_render = True
+    run('nochars')
+    print('nobj', len(sc.objects), 'nmat', len(bpy.data.materials), 'npoly', sum(len(o.data.polygons) for o in sc.objects if o.type == 'MESH'))
