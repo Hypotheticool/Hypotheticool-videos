@@ -1,0 +1,1 @@
+{"frames": 126, "overlays": [{"type": "label", "text": "ICE STORM", "pos": [0.5, 0.17], "color": [120, 200, 255], "from": 0.1}, {"type": "badge", "value": "500", "unit": "lb of ice", "pos": [0.5, 0.27], "from": 2.0}, {"type": "label", "text": "FROM 1/2 INCH ≈ 3 ADULTS", "pos": [0.5, 0.36], "color": [255, 255, 255], "from": 2.5}]}
