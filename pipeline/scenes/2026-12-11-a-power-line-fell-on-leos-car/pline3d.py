@@ -21,6 +21,7 @@ SHOTSEL = os.environ.get('SHOTS'); PREVIEW = os.environ.get('PREVIEW')
 sc = kit.reset(res=(RX, RY), samples=SAMPLES)
 sc.cycles.adaptive_threshold = float(os.environ.get('THR', .12)); sc.cycles.max_bounces = 3; sc.cycles.transparent_max_bounces = 6; sc.cycles.transmission_bounces = 1
 sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 1; sc.cycles.volume_bounces = 0
+sc.cycles.volume_step_rate = 6.0; sc.cycles.volume_max_steps = 48
 sc.render.use_motion_blur = os.environ.get('MB', '1') == '1'; sc.render.motion_blur_shutter = .5
 sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.compression = 15
 sc.view_settings.look = 'AgX - Medium High Contrast'
@@ -697,7 +698,7 @@ def s10a(f0, f1):
 @shot('10b', 10, 1.8, T(10))
 def s10b(f0, f1):
     out_of_car()   # wide from behind the car: Leo + Mia shuffling away on both sides, smoke rising behind them
-    wire_down(f0); smoke(f0, f1, 6.0); cross_arms(LP, f0); cross_arms(MP, f0); door(f0, 62)
+    wire_down(f0); cross_arms(LP, f0); cross_arms(MP, f0); door(f0, 62)
     MIA.location = (CX + .4, 3.2, 0); MIA.rotation_euler = (0, 0, 0)
     for P in (MP,):
         P['leg_l'].rotation_euler = P['leg_r'].rotation_euler = (0, 0, 0); P['leg_l'].keyframe_insert('rotation_euler', frame=f0); P['leg_r'].keyframe_insert('rotation_euler', frame=f0)
