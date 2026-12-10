@@ -291,8 +291,8 @@ SPARKS = []
 for k in range(26):
     bpy.ops.mesh.primitive_ico_sphere_add(radius=.011, subdivisions=1, location=(0, 0, -900)); s = bpy.context.object; s.data.materials.append(spm); s.visible_shadow = False; SPARKS.append(s)
 smk = bpy.data.materials.new('smoke'); nt, N, L = kit.nodes(smk); _o = N.new('ShaderNodeOutputMaterial'); _vs = N.new('ShaderNodeVolumePrincipled')
-_vs.inputs['Color'].default_value = (.62, .62, .64, 1); _vs.inputs['Emission Strength'].default_value = .25; _vs.inputs['Emission Color'].default_value = (1, .45, .18, 1); _vs.inputs['Density'].default_value = 1.0; _nz = N.new('ShaderNodeTexNoise'); _nz.inputs['Scale'].default_value = 2.5
-_mr = N.new('ShaderNodeMapRange'); _mr.inputs['From Min'].default_value = .42; _mr.inputs['From Max'].default_value = .7; _mr.inputs['To Max'].default_value = 1.4
+_vs.inputs['Color'].default_value = (.3, .3, .32, 1); _vs.inputs['Emission Strength'].default_value = .06; _vs.inputs['Emission Color'].default_value = (1, .45, .18, 1); _vs.inputs['Density'].default_value = 1.0; _nz = N.new('ShaderNodeTexNoise'); _nz.inputs['Scale'].default_value = 7.0; _nz.inputs['Detail'].default_value = 8; _nz.inputs['Roughness'].default_value = .65
+_mr = N.new('ShaderNodeMapRange'); _mr.inputs['From Min'].default_value = .5; _mr.inputs['From Max'].default_value = .75; _mr.inputs['To Max'].default_value = 2.5
 L.new(_nz.outputs['Fac'], _mr.inputs[0]); L.new(_mr.outputs[0], _vs.inputs['Density']); L.new(_vs.outputs[0], _o.inputs['Volume'])
 PUFFS = []
 for k in range(7):
@@ -511,12 +511,15 @@ def rings(f0, f1, strength=14):
             key(r, 'scale', f, (s, s, .3), 'LINEAR')
             if e is not None: e.default_value = strength * (1 - ph) ** 1.5; e.keyframe_insert('default_value', frame=f)
 def smoke(f0, f1, start=0.0):
-    r = random.Random(8); base = Vector((CX, 1.2, .9))
+    """looping puffs that keep curling up off the hood for the whole shot"""
+    r = random.Random(8); base = Vector((CX, 1.2, .95)); life = 44
     for k, p in enumerate(PUFFS):
-        t0 = f0 + int(k * 4 - start * 24)
-        a = base + Vector((r.uniform(-.5, .5), r.uniform(-.4, .4), 0)); b = a + Vector((r.uniform(-.3, .9), r.uniform(-1.6, -.4), 2.6 + r.uniform(0, 1)))
-        key(p, 'location', t0, a, 'LINEAR'); key(p, 'scale', t0, (.4, .4, .4), 'LINEAR')
-        key(p, 'location', t0 + 60, b, 'LINEAR'); key(p, 'scale', t0 + 60, (2.6, 2.6, 2.2), 'LINEAR')
+        a = base + Vector((r.uniform(-.5, .5), r.uniform(-.35, .35), 0)); b = a + Vector((r.uniform(-.2, .5), r.uniform(-.5, .1), 1.5 + r.uniform(0, .5)))
+        prev = None
+        for f in range(f0, f1 + 3, 2):
+            age = (((f - f0) + k * 7 + int(start * 24)) % life) / life
+            interp = 'CONSTANT' if prev is not None and age < prev else 'LINEAR'
+            key(p, 'location', f, a.lerp(b, age), interp); sc_ = .25 + 1.1 * age; key(p, 'scale', f, (sc_, sc_, sc_ * 1.2), interp); prev = age
     fl = FIRE.data
     for k, f in enumerate(range(f0, f1 + 1, 2)): key(fl, 'energy', f, 60 + 40 * abs(math.sin(k * 1.7)) + 20 * math.sin(k * 3.1), 'LINEAR')
 def beacons(f0, f1):
@@ -687,7 +690,7 @@ def s9b(f0, f1):   # the jump: arms crossed, clear of the car, lands with both f
 @shot('10a', 10, -XF, 1.8)
 def s10a(f0, f1):
     out_of_car()   # ground level: two sneakers glued together, shuffling across the glazed road in tiny steps
-    wire_down(f0); smoke(f0, f1, 4.5); LEO.location = (CX - 1.77, .05, 0); cross_arms(LP, f0); expr(LP, f0, 'worried')
+    wire_down(f0); LEO.location = (CX - 1.77, .05, 0); cross_arms(LP, f0); expr(LP, f0, 'worried')
     shuffle(LEO, LP, f0, f1, (CX - 1.77, .05), (CX - 2.45, -.25), -110)
     camk(f0, (CX - 2.8, .8, .16), (CX - 1.8, -.05, .2), 40); camk(f1, (CX - 3.3, .45, .16), (CX - 2.45, -.3, .2), 40)
     dof(2.0, None, 1.2); rain(f0, f1); return CAM
@@ -705,7 +708,7 @@ def s10b(f0, f1):
 @shot('11a', 11, -XF, 1.6)
 def s11a(f0, f1):
     out_of_car()   # safe on the far sidewalk: Leo exhales, then grins
-    wire_down(f0); smoke(f0, f1, 8.0)
+    wire_down(f0); 
     LEO.location = (-4.0, -4.0, .13); LEO.rotation_euler = (0, 0, math.radians(215)); MIA.location = (-4.7, -4.5, .13); MIA.rotation_euler = (0, 0, math.radians(230))
     for P in (LP, MP):
         P['leg_l'].rotation_euler = P['leg_r'].rotation_euler = (0, 0, 0)
@@ -717,7 +720,7 @@ def s11a(f0, f1):
     camk(f0, (-2.7, -6.3, 1.15), (-4.3, -4.2, .9), 30); camk(f1, (-2.85, -6.0, 1.12), (-4.3, -4.2, .9), 30); dof(2.6, LP['head']); rain(f0, f1); return CAM
 @shot('11b', 11, 1.6, T(11))
 def s11b(f0, f1):   # Leo blows a kiss toward the car's tires (low on the front tire, the car smoking behind)
-    wire_down(f0); smoke(f0, f1, 9.5)
+    wire_down(f0); 
     camk(f0, L2W((-1.6, 2.6, .25)), L2W((-.74, 1.1, .3)), 28); camk(f1, L2W((-1.35, 2.2, .26)), L2W((-.74, 1.1, .32)), 28)
     dof(2.4, None, 1.7); rain(f0, f1); return CAM
 
@@ -754,7 +757,7 @@ def s13b(f0, f1):   # LOOP 2: frame-1 angle again, the broken line already swing
     camk(f0, L2W((.2, 2.9, 1.3)), L2W((-.38, .0, 1.05)), 22); camk(f1, L2W((-.05, 2.35, 1.15)), L2W((-.38, .0, 1.02)), 22)
     dof(4.0, LP['head']); rain(f0, f1); return CAM
 
-TWOS = {'0a', '0b', '2a', '4a', '9b', '13b'}   # dialogue, the jump and the loop on twos; the rest on threes (render budget)
+TWOS = {'0a', '0b', '2a', '9b'}   # dialogue, the jump and the loop on twos; the rest on threes (render budget)
 INKSHOTS = {'0b', '2a', '3b', '4a', '7a', '9a', '11a'}
 # =================================================================== render
 def frames_of(line, t0, t1):
