@@ -1,2 +1,4 @@
 format: story
-topic: A power line fell on Leo's car (ice storm; half an inch of ice adds 500 lb to a line; no sparks != dead; stay in, call 911, school-bus distance; fire = only exit: arms crossed, jump feet together, shuffle 30 ft; twist: tires do not protect you, you just are not the path to ground; loops)
+topic: A power line fell on Leo's car (ice storm; half an inch of ice adds ~500 lb to a line; live downed lines often do not spark; stay in, call 911, honk; ground can be live; car + ground = you are the path; only for fire: arms crossed, jump feet together, shuffle 60 ft on wet ground; twist: rubber tires do not protect you, they conduct; loops)
+status: made 2026-12-10; video videos/2026-12-11-a-power-line-fell-on-leos-car.mp4 (49.3 s)
+scheduled: Metricool 2026-12-11 16:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=1900612419750545415
