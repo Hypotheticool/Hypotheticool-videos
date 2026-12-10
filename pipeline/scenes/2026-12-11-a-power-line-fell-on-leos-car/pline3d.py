@@ -622,7 +622,7 @@ def s3b(f0, f1):   # Leo's hand freezes an inch from the handle (outside view th
 def s4(f0, f1):   # Mia grabs Leo's arm: "stay in the car!" (two-shot from the back seat)
     wire_down(f0); expr(MP, f0, 'angry'); kit.talk(MP, f0 + 3, f1 - 4, 10); expr(LP, f0, 'scared')
     key(MP['arm_l'], 'rotation_euler', f0, (0, math.radians(-12), 0)); key(MP['arm_l'], 'rotation_euler', f0 + 8, (math.radians(-80), 0, math.radians(-60)))
-    key(MIA, 'rotation_euler', f0, (0, 0, math.pi)); key(MIA, 'rotation_euler', f0 + 8, (0, 0, math.pi - math.radians(25)))
+    key(MIA, 'rotation_euler', f0, (0, 0, math.pi)); key(MIA, 'rotation_euler', f0 + 8, (0, 0, math.pi - math.radians(6)))
     key(LEO, 'rotation_euler', f0, (0, 0, math.pi + math.radians(35))); key(LEO, 'rotation_euler', f0 + 12, (0, 0, math.pi - math.radians(15)))
     camk(f0, L2W((.02, .7, 1.33)), L2W((0, -.15, 1.0)), 15); camk(f1, L2W((.0, .66, 1.31)), L2W((0, -.15, 1.0)), 15)
     dof(2.2, MP['head']); handheld(f0, f1, .006); rain(f0, f1); return CAM
