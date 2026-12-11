@@ -465,7 +465,7 @@ def s7b(f0, f1):   # the pack: four wolves lope across the open snow below the r
     for k, (r, i) in enumerate([(WOLF, WI)] + PACK):
         off = Vector(((k % 2) * 1.6 - .8, k * 1.9, 0)); p0 = base + off; p1 = p0 + hd * 9
         move(r, f0, f1, (p0.x, p0.y), (p1.x, p1.y)); kit.gait(i, f0, f1, 'trot', 2, phase0=k * .37, tail_amp=6)
-    camk(f0, (TRX(36) - 2, 33, 7.5), base + Vector((-3, 2, 0)), 40); camk(f1, (TRX(36) - 3.5, 34, 6.0), base + Vector((-8, 0, 0)), 40)
+    camk(f0, base + hd * 1.0 + Vector((-4.5, -9.5, 6.5)), base + hd * 1.5 + Vector((0, 2.8, .3)), 34); camk(f1, base + hd * 6.5 + Vector((-4.5, -9.5, 5.8)), base + hd * 7.5 + Vector((0, 2.8, .3)), 34)
     handheld(f0, f1, .02); flakes_follow(f0, f1); return CAM
 
 @shot('8a', 8, -XF, 2.9)
@@ -476,12 +476,12 @@ def s8a(f0, f1):   # the wolf stops on the trail, sees Nora far off... and turns
     camk(f0, (TRX(13) - 1.6, 12.6, 1.1), (TRX(16), 16, .7), 45); camk(f1, (TRX(13) - 1.0, 13.3, 1.2), (TRX(17) + 3, 17.5, .8), 45)
     handheld(f0, f1, .01); dof(4.0, WI['head']); flakes_follow(f0, f1); return CAM
 @shot('8b', 8, 2.9, T(8))
-def s8b(f0, f1):   # vast valley at sunset: the pack tiny against the snowfields, slow aerial (all of North America: only two)
-    base = Vector((-30, 70, 0))
+def s8b(f0, f1):   # low tracking side shot: the whole pack lopes down the open trail, snowy peaks glowing behind (only two deaths in all of N. America)
     for k, (r, i) in enumerate([(WOLF, WI)] + PACK):
-        p0 = base + Vector((k * 2.2, k * .8, 0)); p1 = p0 + Vector((10, -3, 0)); move(r, f0, f1, (p0.x, p0.y), (p1.x, p1.y)); kit.gait(i, f0, f1, 'trot', 3, phase0=k * .3)
-    camk(f0, (-14, 48, 30), (-24, 72, 0), 30); camk(f1, (-16, 51, 27), (-22, 71, 0), 30)
-    handheld(f0, f1, .03); flakes_follow(f0, f1); return CAM
+        y0 = 50 + k * 1.7; dx = (-.7, .6, -.2, .8)[k]; y1 = y0 - 8.5
+        move(r, f0, f1, (TRX(y0) + dx, y0), (TRX(y1) + dx, y1)); kit.gait(i, f0, f1, 'trot', 2, phase0=k * .31, tail_amp=6)
+    camk(f0, (TRX(50) + 6.5, 50.5, .9), (TRX(51) , 51.5, .9), 28); camk(f1, (TRX(42) + 6.5, 42.0, .9), (TRX(43), 43.0, .9), 28)
+    handheld(f0, f1, .015); dof(5.6, WI['head']); flakes_follow(f0, f1); return CAM
 
 @shot('9a', 9, -XF, 1.7)
 def s9a(f0, f1):   # "Still, don't run": Nora backs away, facing a wolf on the trail, poles raised (OTS from behind the wolf)
