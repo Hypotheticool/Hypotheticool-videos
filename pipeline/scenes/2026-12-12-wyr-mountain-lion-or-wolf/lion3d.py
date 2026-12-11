@@ -369,7 +369,7 @@ def s0a(f0, f1):   # HOOK: the lion launches off the ledge straight at the lens:
     h0 = p0 + d * .78 + Vector((0, 0, .82)); h1 = p1 + d * .78 + Vector((0, 0, .82))
     sd_ = Vector((-d.y, d.x, 0)); c0 = h0 + d * 1.25 + sd_ * 1.05 + Vector((0, 0, -.7)); c1 = h1 + d * 1.0 + sd_ * .95 + Vector((0, 0, -.65))
     t0 = p0 + d * .25 + Vector((0, 0, .72)); t1 = p1 + d * .25 + Vector((0, 0, .72))
-    camk(f0, t0 + d * 1.75 + sd_ * 1.05 + Vector((0, 0, -.6)), t0 + Vector((0, 0, .05)), 24); camk(f1, t1 + d * 1.5 + sd_ * .95 + Vector((0, 0, -.55)), t1 + Vector((0, 0, .05)), 24)
+    camk(f0, t0 + d * 1.75 + sd_ * 1.05 + Vector((0, 0, -.6)), t0 + Vector((0, 0, .05)), 24, 'LINEAR'); camk(f1, t1 + d * 1.5 + sd_ * .95 + Vector((0, 0, -.55)), t1 + Vector((0, 0, .05)), 24, 'LINEAR')
     handheld(f0, f1, .025, .9); dof(2.8, CI['head']); KEY2.location = h0 + Vector((1.5, -2.5, .5)); KEY2.data.energy = 140
     flakes_follow(f0, f1); return CAM
 
