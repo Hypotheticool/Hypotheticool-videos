@@ -1,3 +1,4 @@
 format: would-you-rather
 topic: Would you rather meet a mountain lion or a wolf on a trail? (lion up to 8 ft (NPS/USFS); stalks + leaps on the back, neck bite (NPS/CPW/USFS); New Year's Day 2026 Crosier Mtn hiker killed, CO (ABC/CPR); never run, stand tall, fight back (NPS/USFS/Big Bend); wolf ~100 lb, packs (CPW/NPS); since 2000 healthy wild wolves killed 2 in N. America (Outdoor Life/Wildlife Society/ADF&G); lions killed 3 in CA (2004, 2024, CDFW) + CO (2026) alone; B wins; loops)
 status: made 2026-12-11; video videos/2026-12-12-wyr-mountain-lion-or-wolf.mp4 (48.0 s)
+scheduled: Metricool 2026-12-12 16:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=9215263966216081295
