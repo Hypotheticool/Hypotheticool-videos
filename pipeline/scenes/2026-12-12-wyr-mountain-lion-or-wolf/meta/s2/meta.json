@@ -1,1 +1,1 @@
-{"frames": 107, "overlays": [{"type": "choice", "a": "Mountain lion", "b": "Wolf", "instant": true}, {"type": "prompt", "text": "Comment A or B", "pos": [0.5, 0.42], "from": 0.1}, {"type": "countdown", "secs": 3, "pos": [0.5, 0.55]}]}
+{"frames": 107, "overlays": [{"type": "choice", "a": "Mountain lion", "b": "Wolf", "instant": true}, {"type": "prompt", "text": "Comment A or B", "pos": [0.5, 0.54], "from": 0.1}, {"type": "countdown", "secs": 3, "pos": [0.5, 0.63]}]}

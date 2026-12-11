@@ -368,7 +368,7 @@ def s0a(f0, f1):   # HOOK: the lion launches off the ledge straight at the lens:
     puff(PUFFS[0], f0 - 6, cpos((.8, .5, .05)), 1.1, 40, .5); clumps(f0 - 4, cpos((.5, .2, .1)), (-1.6, -1.4, 2.0), 1.4, 12)
     h0 = p0 + d * .78 + Vector((0, 0, .82)); h1 = p1 + d * .78 + Vector((0, 0, .82))
     sd_ = Vector((-d.y, d.x, 0)); c0 = h0 + d * 1.25 + sd_ * 1.05 + Vector((0, 0, -.7)); c1 = h1 + d * 1.0 + sd_ * .95 + Vector((0, 0, -.65))
-    t0 = p0 + d * .25 + Vector((0, 0, .72)); t1 = p1 + d * .25 + Vector((0, 0, .72))
+    t0 = p0 + d * .55 + Vector((0, 0, .75)); t1 = p1 + d * .55 + Vector((0, 0, .75))
     camk(f0, t0 + d * 1.75 + sd_ * 1.05 + Vector((0, 0, -.6)), t0 + Vector((0, 0, .05)), 24, 'LINEAR'); camk(f1, t1 + d * 1.5 + sd_ * .95 + Vector((0, 0, -.55)), t1 + Vector((0, 0, .05)), 24, 'LINEAR')
     handheld(f0, f1, .025, .9); dof(2.8, CI['head']); KEY2.location = h0 + Vector((1.5, -2.5, .5)); KEY2.data.energy = 140
     flakes_follow(f0, f1); return CAM
@@ -391,7 +391,7 @@ def s2a(f0, f1):   # Nora's face close: eyes darting from the ledge to the wolf,
     nstand(f0, (TRX(2), 2), 180); look(f0, 15); look(f0 + 14, -20); look(f0 + 30, 15); expr(f0, 'worried')
     arms(f0, (0, 12), (0, 12)); arms(f1, (-10, 20), (-10, 20))
     puff(PUFFS[1], f0 + 6, (TRX(2), 1.55, 1.42), .12, 20, .15)
-    camk(f0, (TRX(3.6) + .45, 3.6, 1.45), (TRX(2), 2, 1.25), 28); camk(f1, (TRX(3.4) + .4, 3.4, 1.42), (TRX(2), 2, 1.28), 30)
+    camk(f0, (TRX(4.9) + .6, 4.9, 1.55), (TRX(2), 2, 1.02), 30); camk(f1, (TRX(4.6) + .55, 4.6, 1.52), (TRX(2), 2, 1.04), 32)
     handheld(f0, f1, .006); dof(2.8, NP['head']); KEY2.location = (TRX(3) + 1.5, 3.5, 2.0); KEY2.data.energy = 60; flakes_follow(f0, f1); return CAM
 @shot('2b', 2, 1.7, T(2))
 def s2b(f0, f1):   # orbit between them: the lion's eyes on the ledge, the wolf's eyes on the trail (both still, both watching)
@@ -403,14 +403,17 @@ def s2b(f0, f1):   # orbit between them: the lion's eyes on the ledge, the wolf'
 
 @shot('3a', 3, -XF, 1.8)
 def s3a(f0, f1):   # A: the lion pads along the top of the boulders, full body side-on, tracking dolly (8 ft nose to tail)
-    move(COUG, f0, f1, cpos((-1.4, -1.6, 0)), cpos((1.2, 1.0, 0)), z0=LEDGE_TOP.z - .1, z1=LEDGE_TOP.z - .05); kit.gait(CI, f0, f1, 'walk', 2, tail_amp=10)
-    camk(f0, cpos((1.0, -3.6, -.2)), cpos((-1.0, -1.2, .5)), 30); camk(f1, cpos((2.8, -2.2, -.2)), cpos((1.0, .9, .5)), 30)
+    move(COUG, f0, f1, cpos((-.5, -.6, 0)), cpos((1.0, .8, 0)), z0=LEDGE_TOP.z - .05, z1=LEDGE_TOP.z - .05); kit.gait(CI, f0, f1, 'walk', 2, tail_amp=10)
+    camk(f0, cpos((1.6, -3.0, .1)), cpos((-.2, -.3, .5)), 30); camk(f1, cpos((2.8, -1.8, .1)), cpos((.9, .7, .5)), 30)
     handheld(f0, f1, .015); dof(4.0, CI['body']); KEY2.location = cpos((1, -3, 2.5)); KEY2.data.energy = 300; flakes_follow(f0, f1); return CAM
 @shot('3b', 3, 1.8, T(3))
 def s3b(f0, f1):   # the long tail sweeping, black tip flicking against the sunset (a third of its length is tail)
-    place(COUG, cpos((.5, .4, 0)), 45, z=LEDGE_TOP.z - .06); kit.gait(CI, f0, f1, 'walk', 2, speed=.0001, tail_amp=30, head_yaw=20)
-    camk(f0, cpos((1.9, -1.3, .25)), cpos((-.1, .1, .5)), 34); camk(f1, cpos((1.6, -1.7, .3)), cpos((-.2, .2, .55)), 34)
-    handheld(f0, f1, .01); dof(3.5, CI['tail'][3]); flakes_follow(f0, f1); return CAM
+    place(COUG, cpos((.5, .4, 0)), 45, z=LEDGE_TOP.z - .06); kit.gait(CI, f0, f1, 'walk', 2, speed=.0001, tail_amp=30, head_yaw=28)
+    hd = Vector((math.cos(math.radians(45)), math.sin(math.radians(45)), 0)); sd2 = Vector((-hd.y, hd.x, 0)); hp = cpos((.5, .4, -.06)) + hd * .85 + Vector((0, 0, .78))
+    sc.frame_set(f0); bpy.context.view_layer.update(); hp = CI['head'].matrix_world @ Vector((.1, 0, .0))
+    camk(f0, hp + hd * 1.25 + sd2 * .75 + Vector((0, 0, .02)), hp + Vector((0, 0, -.03)), 40); camk(f1, hp + hd * 1.05 + sd2 * .6 + Vector((0, 0, .03)), hp + Vector((0, 0, -.02)), 42)
+    snarl(CI, f0, 4); snarl(CI, f0 + 20, 4); snarl(CI, f1, 28)
+    handheld(f0, f1, .006); dof(2.8, CI['head']); KEY2.location = hp + hd * 1.5 - sd2 * 1.2 + Vector((0, 0, .8)); KEY2.data.energy = 120; flakes_follow(f0, f1); return CAM
 
 @shot('4a', 4, -XF, 1.7)
 def s4a(f0, f1):   # stalking from cover: belly low, shoulders rolling, between snowy boulders; camera low at snow level
@@ -520,7 +523,7 @@ def s11b(f0, f1):   # LOOP: coiled on the ledge, then launching: builds into the
     move(COUG, f1 - 7, f1, cpos((.6, .3, 0)), p0, yaw=225, z0=LEDGE_TOP.z - .05, z1=p0.z)
     pounce(CI, f0, 'crouch'); pounce(CI, f1 - 8, 'crouch'); pounce(CI, f1 - 3, 'launch'); pounce(CI, f1, 'air'); snarl(CI, f0, 10); snarl(CI, f1, 30)
     sd_ = Vector((-d.y, d.x, 0)); c0 = h0 + d * 1.25 + sd_ * 1.05 + Vector((0, 0, -.7))
-    t0 = p0 + d * .25 + Vector((0, 0, .72))
+    t0 = p0 + d * .55 + Vector((0, 0, .75))
     camk(f0, t0 + d * 3.0 + sd_ * 1.4 + Vector((0, 0, -.3)), t0 + Vector((0, 0, -.25)), 28); camk(f1, t0 + d * 1.75 + sd_ * 1.05 + Vector((0, 0, -.6)), t0 + Vector((0, 0, .05)), 24)
     handheld(f0, f1, .02, .8); dof(2.8, CI['head']); KEY2.location = h0 + Vector((1.5, -2.5, .5)); KEY2.data.energy = 140; flakes_follow(f0, f1); return CAM
 

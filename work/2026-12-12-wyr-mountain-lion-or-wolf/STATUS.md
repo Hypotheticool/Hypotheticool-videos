@@ -8,4 +8,4 @@ To resume: copy pipeline/kit.py, compose.py, audio_prep.py, lion3d.py to /home/c
   then python3 pipeline/scenes/2026-12-12-wyr-mountain-lion-or-wolf/encode_done.py  -> work/<slug>/shots/s<i>.mp4
   Already-encoded lines can be restored from work/<slug>/shots/s<i>.mp4 (ffmpeg -i s<i>.mp4 /home/claude/b3d/lion/s<i>/f_%04d.png).
 Render: 540x960, 6 spp, motion blur, hook + loop on twos, the rest on threes (2-CPU budget), no Freestyle.
-Done lines: 0 1 2 (encoded in work/<slug>/shots). Line 0 must be RE-RENDERED (camera fix: linear keys) before compose.
+Done lines: 0 1 2 3 4 5 (encoded). AFTER the main pass: re-render ALL of line 0 (STEP=2), shot 2a (SHOTS=2a STEP=3 ... lion3d.py 2) and ALL of line 3 (STEP=3), then re-encode s0 s2 s3 (delete their mp4s first).
