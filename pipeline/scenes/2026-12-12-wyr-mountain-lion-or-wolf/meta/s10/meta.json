@@ -1,0 +1,1 @@
+{"frames": 139, "overlays": [{"type": "choice", "a": "Mountain lion", "b": "Wolf", "win": "b", "instant": true}, {"type": "badge", "value": "3", "unit": "lion deaths since 2000, CA + CO", "pos": [0.5, 0.36], "from": 1.6, "size": 70, "bg": [120, 20, 25]}]}

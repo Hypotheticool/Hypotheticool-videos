@@ -1,0 +1,1 @@
+{"frames": 124, "overlays": [{"type": "choice", "a": "Mountain lion", "b": "Wolf", "instant": true}, {"type": "label", "text": "B: WOLF", "pos": [0.5, 0.3], "color": [110, 170, 255], "from": 0.2}, {"type": "badge", "value": "~100", "unit": "pounds", "pos": [0.5, 0.38], "from": 1.4}]}

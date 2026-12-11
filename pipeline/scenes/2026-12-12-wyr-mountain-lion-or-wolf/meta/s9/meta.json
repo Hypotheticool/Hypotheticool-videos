@@ -1,0 +1,1 @@
+{"frames": 108, "overlays": [{"type": "choice", "a": "Mountain lion", "b": "Wolf", "instant": true}, {"type": "label", "text": "DON'T RUN", "pos": [0.5, 0.31], "color": [255, 222, 40], "from": 0.2, "to": 1.4}, {"type": "label", "text": "LOOK BIG \u00b7 BACK AWAY", "pos": [0.5, 0.31], "color": [255, 222, 40], "from": 1.5}]}

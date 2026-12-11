@@ -1427,3 +1427,259 @@ def _outward(ob, center_offset=(0, 0, 0)):
     for p in me.polygons:
         if p.normal.dot(p.center - c) < 0: p.flip()
     me.update()
+
+# ---------------------------------------------------------------- cougar (mountain lion) and gray wolf (procedural, reusable), with a gait animator
+def mat_pelt(name, top, belly, z0, z1, tip=None, redness=.6, rough=.38, random=.2, axis='Z'):
+    """Principled Hair (melanin): melanin goes from `belly` (below object-local z0) to `top` (above z1) -> pale belly, darker back.
+    tip: melanin of the hair tips (grizzled agouti guard hairs on a wolf)"""
+    m = bpy.data.materials.new(name); nt, N, L = nodes(m); o = N.new('ShaderNodeOutputMaterial')
+    h = N.new('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'MELANIN'
+    h.inputs['Melanin Redness'].default_value = redness; h.inputs['Roughness'].default_value = rough; h.inputs['Random Color'].default_value = random
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9; L.new(tc.outputs['Object'], nz.inputs[0])
+    ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; L.new(nz.outputs['Fac'], ad.inputs[0]); ad.inputs[1].default_value = .06; L.new(sp.outputs[axis], ad.inputs[2])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = z0; mr.inputs['From Max'].default_value = z1
+    mr.inputs['To Min'].default_value = belly; mr.inputs['To Max'].default_value = top; L.new(ad.outputs[0], mr.inputs[0])
+    if tip is None: L.new(mr.outputs[0], h.inputs['Melanin'])
+    else:
+        hi = N.new('ShaderNodeHairInfo'); mt = N.new('ShaderNodeMapRange'); L.new(hi.outputs['Intercept'], mt.inputs['Value'])
+        mt.inputs['From Min'].default_value = .6; mt.inputs['From Max'].default_value = .95
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'FLOAT'; L.new(mt.outputs[0], mx.inputs['Factor']); L.new(mr.outputs[0], mx.inputs['A']); mx.inputs['B'].default_value = tip
+        L.new(mx.outputs['Result'], h.inputs['Melanin'])
+    L.new(h.outputs[0], o.inputs['Surface']); return m
+
+def mat_pelt_rgb(name, top, belly, z0, z1, tip=None, rough=.4, random=.25):
+    """Principled Hair with direct colouring (true greys a melanin model can't make): colour goes belly -> top over object-local z0..z1,
+    hair tips blend toward `tip` (grizzled agouti banding of a gray wolf)"""
+    m = bpy.data.materials.new(name); nt, N, L = nodes(m); o = N.new('ShaderNodeOutputMaterial')
+    h = N.new('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'COLOR'; h.inputs['Roughness'].default_value = rough
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9; L.new(tc.outputs['Object'], nz.inputs[0])
+    ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; L.new(nz.outputs['Fac'], ad.inputs[0]); ad.inputs[1].default_value = .08; L.new(sp.outputs['Z'], ad.inputs[2])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = z0; mr.inputs['From Max'].default_value = z1; L.new(ad.outputs[0], mr.inputs[0])
+    cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*belly, 1); cr.color_ramp.elements[1].color = (*top, 1); L.new(mr.outputs[0], cr.inputs[0])
+    hi = N.new('ShaderNodeHairInfo'); rr = N.new('ShaderNodeMapRange'); L.new(hi.outputs['Random'], rr.inputs['Value']); rr.inputs['To Min'].default_value = 1 - random; rr.inputs['To Max'].default_value = 1 + random
+    col = cr.outputs[0]
+    if tip is not None:
+        mt = N.new('ShaderNodeMapRange'); L.new(hi.outputs['Intercept'], mt.inputs['Value']); mt.inputs['From Min'].default_value = .7; mt.inputs['From Max'].default_value = .97
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(mt.outputs[0], mx.inputs[0]); L.new(cr.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*tip, 1); col = mx.outputs[2]
+    mu = N.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs[0].default_value = 1.0; L.new(col, mu.inputs[6]); L.new(rr.outputs[0], mu.inputs[7])
+    L.new(mu.outputs[2], h.inputs['Color']); L.new(h.outputs[0], o.inputs['Surface']); return m
+
+def _seg(par, ln, r0, r1, mat, loc=(0, 0, 0)):
+    """a limb segment hanging down -Z from its parent pivot, with a ball at the end (joint)"""
+    bpy.ops.mesh.primitive_cone_add(vertices=18, radius1=r1, radius2=r0, depth=ln); s = bpy.context.object; s.parent = par; s.location = (loc[0], loc[1], loc[2] - ln / 2)
+    s.data.materials.append(mat); smooth(s, 1)
+    return s
+
+def predator(kind='cougar', name=None, fur=True, fur_mul=1.0, gape=0.0, scale=1.0):
+    """adult animal at real size (1 unit = 1 m), facing +X, feet on z=0.
+    kind='cougar' (Puma concolor, adult male): ~2.4 m nose to tail tip, about a third of it tail (NPS), ~0.7 m at the shoulder; small round head,
+      short muzzle, small rounded ears with black backs, tan-brown unspotted coat, whitish muzzle/throat/belly/inner legs, black whisker patches,
+      long heavy tail with a black tip (CPW, NPS).
+    kind='wolf' (Canis lupus, gray wolf): ~1.7 m nose to tail tip, ~0.8 m at the shoulder; long legs, deep narrow chest, long muzzle,
+      tall pointed ears, bushy tail carried low, grizzled grey coat (dark saddle, pale legs/belly/cheeks), amber eyes.
+    Returns (root, info): info keys 'body' (spine empty: tilt it), 'head', 'neck', 'jaw', 'tail' (list of tail empties), 'legs'
+    {fl,fr,bl,br: [pivot, joint1, joint2]}, 'rest' (rest angles), 'eyes', 'kind'."""
+    C = kind == 'cougar'; nm = name or kind
+    root = link(bpy.data.objects.new(nm, None)); R = math.radians
+    if C:
+        skin = mat_principled(f'{nm}_skin', (.26, .15, .07), .8)
+        pelt = mat_pelt(f'{nm}_pelt', .55, .1, -.11, .05, None, .62, .36, .12)
+        pelt_l = mat_pelt(f'{nm}_peltl', .36, .36, 0, 1, None, .6, .36, .12)
+        pelt_h = mat_pelt(f'{nm}_pelth', .46, .25, -.05, .06, None, .55, .36, .1)
+        white_h = mat_pelt(f'{nm}_white', .1, .06, 0, 1, None, .4, .4, .05)
+        dark_h = mat_pelt(f'{nm}_darkh', 1.0, 1.0, 0, 1, None, .3, .4, .05)
+        light = mat_principled(f'{nm}_light', (.62, .56, .48), .75); nose = mat_principled(f'{nm}_nose', (.28, .13, .11), .55, coat=.1)
+        iris = (.55, .3, .03)
+    else:
+        skin = mat_principled(f'{nm}_skin', (.13, .12, .11), .8)
+        pelt = mat_pelt_rgb(f'{nm}_pelt', (.03, .028, .026), (.36, .33, .29), -.12, .06, (.3, .285, .26))
+        pelt_l = mat_pelt_rgb(f'{nm}_peltl', (.28, .23, .17), (.4, .35, .28), -.1, .1, (.42, .38, .32))
+        pelt_h = mat_pelt_rgb(f'{nm}_pelth', (.06, .055, .05), (.45, .42, .38), -.05, .06, (.3, .28, .26))
+        white_h = mat_pelt_rgb(f'{nm}_white', (.62, .6, .56), (.62, .6, .56), 0, 1)
+        dark_h = mat_pelt_rgb(f'{nm}_darkh', (.02, .02, .02), (.02, .02, .02), 0, 1, (.3, .28, .25))
+        light = mat_principled(f'{nm}_light', (.62, .6, .57), .7); nose = mat_principled(f'{nm}_nose', (.015, .012, .012), .5, coat=.15)
+        iris = (.6, .38, .04)
+    dark = mat_principled(f'{nm}_dark', (.01, .008, .008), .4, coat=.2); earm = mat_principled(f'{nm}_ear', (.025, .02, .018), .85); padm = mat_principled(f'{nm}_pad', (.5, .42, .34) if C else (.4, .37, .33), .8); lidm = mat_principled(f'{nm}_lid', (.1, .05, .025) if C else (.05, .045, .04), .8)
+    eye_m = mat_principled(f'{nm}_eye', iris, .15, coat=.6, emit=iris, emit_str=.12)
+    gum = mat_principled(f'{nm}_gum', (.16, .03, .04), .35, coat=.4); tooth = mat_principled(f'{nm}_tooth', (.9, .86, .76), .3, coat=.4)
+    # spine empty: everything hangs on it so the whole torso can pitch/roll (pounce, gallop flex)
+    hipz, shz = (.64, .62) if C else (.70, .74)
+    spine = link(bpy.data.objects.new(f'{nm}_spine', None), root); spine.location = (0, 0, hipz)
+    if C: B = [(-.68, .02, .02, .02, .6), (-.64, .11, .11, .1, .6), (-.52, .15, .15, .125, .59), (-.3, .14, .15, .12, .56), (-.05, .14, .16, .115, .55),
+               (.2, .16, .18, .12, .56), (.36, .16, .18, .115, .58), (.46, .13, .13, .095, .62), (.52, .1, .09, .08, .66), (.56, .02, .02, .02, .68)]
+    else: B = [(-.6, .02, .02, .02, .7), (-.56, .1, .11, .09, .7), (-.44, .13, .14, .105, .69), (-.2, .12, .15, .1, .67), (.05, .14, .2, .105, .68),
+               (.25, .15, .23, .11, .71), (.38, .14, .19, .1, .74), (.47, .1, .1, .08, .79), (.52, .07, .07, .06, .83), (.55, .02, .02, .02, .85)]
+    body = _loft(f'{nm}_body', list(range(len(B))), [b[0] for b in B], [b[1] for b in B], [b[2] for b in B], [b[3] for b in B], [b[4] - hipz for b in B], 0, 2 * math.pi, 36)
+    body.data.materials.append(skin); body.parent = spine; smooth(body, 1)
+    # neck + head
+    neck = link(bpy.data.objects.new(f'{nm}_neck', None), spine); neck.location = (B[-3][0], 0, B[-3][4] - hipz)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1); nkm = bpy.context.object; nkm.parent = neck
+    nkm.location = ((.09, 0, .03) if C else (.1, 0, .04)); nkm.scale = ((.15, .085, .1) if C else (.17, .075, .1)); nkm.rotation_euler = (0, math.radians(-25 if C else -32), 0)
+    nkm.data.materials.append(skin); smooth(nkm, 1)
+    head = link(bpy.data.objects.new(f'{nm}_head', None), neck); head.location = ((.19, 0, .1) if C else (.2, 0, .13)); head.scale = ((1.15,) * 3 if C else (1.05,) * 3)
+    if C: Hd = [(-.04, .07, .06, .065, 0), (0, .095, .085, .1, .01), (.06, .1, .085, .1, .01), (.11, .08, .07, .08, -.005), (.142, .058, .052, .06, -.022),
+                (.162, .044, .04, .048, -.027), (.174, .022, .02, .027, -.029), (.178, .005, .005, .008, -.029)]
+    else: Hd = [(-.05, .07, .07, .065, 0), (0, .095, .085, .09, .01), (.06, .09, .075, .085, 0), (.11, .06, .055, .055, -.03), (.18, .045, .04, .038, -.045),
+                (.24, .035, .03, .03, -.05), (.27, .022, .02, .02, -.05), (.28, .005, .005, .006, -.05)]
+    up = _loft(f'{nm}_upper', list(range(len(Hd))), [h[0] for h in Hd], [h[1] for h in Hd], [h[1] for h in Hd], [h[3] for h in Hd], [h[4] for h in Hd], -.1, math.pi + .1, 28)
+    up.data.materials.append(skin); up.parent = head; _outward(up); smooth(up, 1)
+    jx = .03 if C else .05
+    jaw = link(bpy.data.objects.new(f'{nm}_jaw', None), head); jaw.location = (jx, 0, -.015)
+    lo = _loft(f'{nm}_lower', list(range(len(Hd))), [h[0] - jx for h in Hd], [h[2] * .8 for h in Hd], [h[2] * .8 for h in Hd], [h[3] * .85 for h in Hd], [h[4] + .015 for h in Hd],
+               math.pi - .1, 2 * math.pi + .1, 28)
+    lo.data.materials.append(skin); lo.parent = jaw; _outward(lo); smooth(lo, 1)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=1); mi = bpy.context.object; mi.parent = head
+    mi.location = (Hd[3][0], 0, Hd[3][4] - .025); mi.scale = ((Hd[-2][0] - Hd[2][0]) * .8, Hd[3][3] * .6, .01 + .012 * gape); mi.data.materials.append(gum)
+    tip = Hd[-3]
+    def tooth_(par, loc, ln, r, down=True):
+        bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=r, radius2=r * .12, depth=ln); t = bpy.context.object; t.parent = par
+        t.location = loc; t.rotation_euler = (math.pi if down else 0, 0, 0); t.data.materials.append(tooth); return t
+    for sd in (-1, 1):
+        tooth_(head, (tip[0] - .012, sd * (tip[3] * .95 + .005), tip[4] - .04), .03 if C else .028, .0065)
+        tooth_(jaw, (tip[0] - jx - .03, sd * (tip[3] * .8 + .003), tip[4] - .012), .024 if C else .022, .0055, False)
+    # nose, eyes (round pupils), ears, muzzle pads
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=.022 if C else .024); ns = bpy.context.object; ns.parent = head
+    ns.location = (Hd[-1][0] - .008, 0, Hd[-1][4] + .01); ns.scale = ((.55, .95, .6) if C else (.7, 1.0, .75)); ns.data.materials.append(nose); smooth(ns, 1)
+    eyes = []
+    for sd in (-1, 1):
+        ex, ey, ez = ((.12, .047, .05) if C else (.1, .046, .033))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=.021 if C else .015); e = bpy.context.object; e.parent = head
+        e.location = (ex, sd * ey, ez); e.scale = (.55, 1, .8); e.rotation_euler = (0, math.radians(-10), sd * math.radians(-28 if C else -38)); e.data.materials.append(eye_m); eyes.append(e)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=.009 if C else .006); pu = bpy.context.object; pu.parent = e
+        pu.location = (.02 if C else .015, 0, 0); pu.scale = (.45, 1, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1); lid = bpy.context.object; lid.parent = head   # heavy upper lid -> a hunter's stare
+        lid.location = (ex - .002, sd * ey, ez + (.009 if C else .007)); lid.scale = ((.013, .024, .012) if C else (.011, .018, .01))
+        lid.rotation_euler = (sd * math.radians(-22), math.radians(-12), sd * math.radians(-28 if C else -38)); lid.data.materials.append(lidm); smooth(lid, 1)
+        if fur: _bear_fur(lid, pelt_h, 60, .005, (-1, 0, .2), 70 + (sd > 0), children=6, clump=.1); pu.data.materials.append(dark)
+        # ear: rounded (cougar) or tall pointed (wolf); outer shell + pale inner
+        if C:
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.05); ea = bpy.context.object; ea.scale = (.3, .85, 1.05)
+            ea.location = (.005, sd * .06, .1); ea.rotation_euler = (sd * R(-22), R(-8), sd * R(15))
+        else:
+            bpy.ops.mesh.primitive_cone_add(vertices=14, radius1=.042, radius2=.004, depth=.11); ea = bpy.context.object; ea.scale = (.45, 1, 1)
+            ea.location = (-.005, sd * .055, .11); ea.rotation_euler = (sd * R(-18), R(-8), 0)
+        ea.parent = head; ea.data.materials.append(earm if C else skin); smooth(ea, 1)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=.03); ei = bpy.context.object; ei.parent = ea
+        ei.location = (.017 if C else .012, 0, -.004 if C else -.02); ei.scale = (.3, .7, .75 if C else 1.1); ei.data.materials.append(light)
+        # muzzle pad (white on a cougar, with the black whisker patch behind it)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.021); mp = bpy.context.object; mp.parent = head
+        mp.location = (Hd[-3][0] - .008, sd * .017, Hd[-3][4] - .014); mp.scale = (.8, .75, .55); mp.data.materials.append(padm); smooth(mp, 1)
+        if C:
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=.022); wp = bpy.context.object; wp.parent = head
+            wp.location = (Hd[-4][0] + .005, sd * .043, Hd[-4][4] - .01); wp.scale = (.7, .5, .9); wp.data.materials.append(dark)
+            for q in range(4):   # whiskers
+                bpy.ops.mesh.primitive_cylinder_add(vertices=4, radius=.0007, depth=.1); wk = bpy.context.object; wk.parent = head
+                wk.location = (Hd[-3][0] - .03, sd * .085, Hd[-3][4] - .01 - q * .005); wk.rotation_euler = (R(90 + sd * (8 - q * 4)), 0, R(sd * (-18 + q * 6)))
+                wk.data.materials.append(light)
+    # tail: chain of empties so it can sway/curl
+    tail = []; tp = spine; nt_ = 7 if C else 5; tl = (.8 if C else .45) / nt_
+    for k in range(nt_):
+        e = link(bpy.data.objects.new(f'{nm}_tail{k}', None), tp); e.location = ((B[0][0] + .04, 0, B[0][4] - hipz + .02) if k == 0 else (0, 0, -tl)); tail.append(e)
+        r0 = (.045 - k * .002) if C else (.05 + .012 * min(k, 3)); r1 = r0 * .95
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=7, radius=1); s = bpy.context.object; s.parent = e; s.location = (0, 0, -tl / 2)
+        s.scale = (r0, r0, tl * .78); s.data.materials.append(dark if (C and k == nt_ - 1) else skin); smooth(s, 1)
+        if fur:
+            hm = dark_h if (C and k == nt_ - 1) else (dark_h if (not C and k == nt_ - 1) else pelt_l)
+            _bear_fur(s, hm, int((260 if C else 700) * fur_mul), (.02 if C else .085), (0, 0, -1.5), 40 + k, children=10 if C else 18, clump=.3)
+        tp = e
+    rest_tail = [((0, R(115), 0) if k == 0 else (0, R(-10 if C else 5), 0)) for k in range(nt_)]
+    if C: rest_tail[-1] = (0, R(-40), 0); rest_tail[-2] = (0, R(-30), 0)
+    for e, r in zip(tail, rest_tail): e.rotation_euler = r
+    # legs: pivot -> joint1 -> joint2, each segment hanging -Z; rest angles are absolute pitch per segment
+    if C: FL = (.2, .241, .07, .03); HL = (.232, .232, .17, .03); fx, bx, wy = .34, -.47, .1
+    else: FL = (.22, .3775, .08, .035); HL = (.257, .257, .2, .035); fx, bx, wy = .33, -.42, .085
+    legs = {}; rest = {}
+    for key_, lx, ly, front in (('fl', fx, wy, True), ('fr', fx, -wy, True), ('bl', bx, wy, False), ('br', bx, -wy, False)):
+        Ls = FL if front else HL; pz = (shz if front else hipz)
+        piv = link(bpy.data.objects.new(f'{nm}_{key_}', None), spine); piv.location = (lx, ly, pz - hipz)
+        r0 = (.065 if C else .05) if front else (.075 if C else .058)
+        _seg(piv, Ls[0], r0, r0 * .72, skin)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=1); mus = bpy.context.object; mus.parent = piv   # scapula / thigh muscle mass
+        mus.location = ((0, 0, -.02) if front else (-.01, 0, -.04)); mus.scale = (((.085, .06, .15) if C else (.075, .05, .14)) if front else ((.12, .075, .17) if C else (.1, .06, .16)))
+        mus.data.materials.append(skin); smooth(mus, 1)
+        j1 = link(bpy.data.objects.new(f'{nm}_{key_}1', None), piv); j1.location = (0, 0, -Ls[0])
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=7, radius=r0 * .74); jb = bpy.context.object; jb.parent = j1; jb.data.materials.append(skin); smooth(jb, 1)
+        _seg(j1, Ls[1], r0 * .66, r0 * .5, skin)
+        j2 = link(bpy.data.objects.new(f'{nm}_{key_}2', None), j1); j2.location = (0, 0, -Ls[1])
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=7, radius=r0 * .52); jb2 = bpy.context.object; jb2.parent = j2; jb2.data.materials.append(skin); smooth(jb2, 1)
+        _seg(j2, Ls[2], r0 * .48, r0 * .44, skin)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1); pw = bpy.context.object; pw.parent = j2
+        pw.location = (.02, 0, -Ls[2] - .005); pw.scale = ((.055 if C else .045), (.045 if C else .035), .025); pw.data.materials.append(light if C else skin); smooth(pw, 1)
+        legs[key_] = [piv, j1, j2]
+        A = (15, 0, -20) if front else (-25, 25, 0)
+        rest[key_] = (R(A[0]), R(A[1] - A[0]), R(A[2] - A[1]))
+        piv.rotation_euler = (0, rest[key_][0], 0); j1.rotation_euler = (0, rest[key_][1], 0); j2.rotation_euler = (0, rest[key_][2], 0)
+        if fur:
+            _bear_fur(mus, pelt, int((900 if C else 900) * fur_mul), (.02 if C else .05), (-.6, 0, -1.0), 60 + len(legs), children=14, clump=.3)
+            for m_, ch in enumerate([c for c in piv.children_recursive if c.type == 'MESH' and c is not pw and c is not mus]):
+                _bear_fur(ch, pelt_l, int((350 if C else 600) * fur_mul), (.016 if C else .03) * (1.2 if m_ == 0 else .8), (0, 0, -1.2), 50 + m_ + len(legs) * 3, children=12, clump=.3)
+    neck.rotation_euler = (0, R(-10 if C else -20), 0); head.rotation_euler = (0, R(15 if C else 22), 0)
+    jaw.rotation_euler = (0, R(40 * gape), 0)
+    if fur:
+        n = fur_mul
+        _bear_fur(body, pelt, int((5000 if C else 6500) * n), (.022 if C else .045), (-1.2, 0, -.3), 1, children=16, clump=.25)
+        _bear_fur(up, pelt_h, int((900 if C else 1300) * n), (.007 if C else .018), (-1.6, 0, .2), 2, children=12, clump=.1)
+        _bear_fur(lo, white_h, int(300 * n), (.006 if C else .015), (-.9, 0, -.4), 3, children=10, clump=.1)
+        _bear_fur(nkm, pelt, int((900 if C else 1200) * n), (.02 if C else .055), (-1.2, 0, -.3), 7, children=14, clump=.25)
+        if not C:   # ruff: longer hair around the neck and cheeks
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=1); rf = bpy.context.object; rf.parent = neck
+            rf.location = (.03, 0, -.02); rf.scale = (.1, .11, .13); rf.data.materials.append(skin)
+            _bear_fur(rf, pelt_h, int(1400 * n), .075, (-1.0, 0, -.5), 5, children=16, clump=.3)
+        else:
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=1); th = bpy.context.object; th.parent = neck
+            th.location = (.06, 0, -.07); th.scale = (.07, .07, .07); th.data.materials.append(light)   # whitish throat
+            _bear_fur(th, white_h, int(500 * n), .018, (-.6, 0, -.6), 6, children=10, clump=.2)
+    root.scale = (scale, scale, scale); bpy.context.view_layer.update()
+    return root, {'body': spine, 'head': head, 'neck': neck, 'jaw': jaw, 'tail': tail, 'tail_rest': rest_tail, 'legs': legs, 'rest': rest,
+                  'eyes': eyes, 'kind': kind, 'hipz': hipz, 'mats': {'pelt': pelt, 'skin': skin}}
+
+GAITS = {   # phase offsets per leg (fraction of a stride), stride period in frames @24 fps, swing amplitude (deg), body bob (m)
+    'walk':   dict(off={'bl': 0, 'fl': .25, 'br': .5, 'fr': .75}, period=26, amp=22, bob=.012),
+    'stalk':  dict(off={'bl': 0, 'fl': .25, 'br': .5, 'fr': .75}, period=40, amp=16, bob=.006),
+    'trot':   dict(off={'fl': 0, 'br': 0, 'fr': .5, 'bl': .5}, period=16, amp=30, bob=.02),
+    'gallop': dict(off={'bl': 0, 'br': .1, 'fl': .5, 'fr': .6}, period=11, amp=48, bob=.05),
+}
+def _kp(o, path, f, val):
+    setattr(o, path, val); o.keyframe_insert(path, frame=f)
+
+def gait(info, f0, f1, kind='walk', step=1, crouch=0.0, head_pitch=0.0, head_yaw=0.0, tail_amp=8.0, phase0=0.0, speed=1.0):
+    """key a cyclic gait on the legs + spine bob/pitch + tail sway between frames f0..f1 (move the root yourself along a path).
+    crouch 0..1 bends all legs and lowers the body (stalking low). head_pitch/yaw in degrees."""
+    G = GAITS[kind]; R = math.radians; per = G['period'] / max(speed, .05)
+    hz = info['hipz']; sp = info['body']
+    for f in range(f0, f1 + 1, step):
+        ph = phase0 + (f - f0) / per
+        for k, (piv, j1, j2) in info['legs'].items():
+            a = 2 * math.pi * (ph + G['off'][k]); r = info['rest'][k]; front = k[0] == 'f'
+            sw = G['amp'] * math.sin(a); lift = max(0.0, math.sin(a + math.pi / 2))   # lift during the forward swing
+            c_ = crouch * (28 if front else 32)
+            if front:
+                _kp(piv, 'rotation_euler', f, (0, r[0] + R(-sw + c_), 0)); _kp(j1, 'rotation_euler', f, (0, r[1] + R(-c_ * 1.6 - 0 * lift), 0))
+                _kp(j2, 'rotation_euler', f, (0, r[2] + R(55 * lift + c_ * .6), 0))
+            else:
+                _kp(piv, 'rotation_euler', f, (0, r[0] + R(-sw - c_), 0)); _kp(j1, 'rotation_euler', f, (0, r[1] + R(45 * lift + c_ * 2.0), 0))
+                _kp(j2, 'rotation_euler', f, (0, r[2] + R(-30 * lift - c_ * 1.1), 0))
+        bob = G['bob'] * math.sin(4 * math.pi * ph); pitch = (6 * math.sin(2 * math.pi * ph) if kind == 'gallop' else 1.2 * math.sin(4 * math.pi * ph))
+        _kp(sp, 'location', f, (0, 0, hz + bob - crouch * .17)); _kp(sp, 'rotation_euler', f, (R(1.5 * math.sin(2 * math.pi * ph)), R(pitch + crouch * 2), 0))
+        _kp(info['neck'], 'rotation_euler', f, (0, R(-10 - head_pitch * .5 + crouch * 18), R(head_yaw * .5)))
+        _kp(info['head'], 'rotation_euler', f, (0, R(15 + head_pitch * .5 - crouch * 6 + 2 * math.sin(4 * math.pi * ph)), R(head_yaw * .5)))
+        for k, e in enumerate(info['tail']):
+            rx, ry, rz = info['tail_rest'][k]
+            _kp(e, 'rotation_euler', f, (rx + R(tail_amp * math.sin(2 * math.pi * ph * .5 - k * .6)), ry + (R(-crouch * 8) if k == 0 else 0), rz))
+
+def pose_key(info, f, legs=None, spine=None, spine_z=None, neck=None, head=None, jaw=None, tail=None):
+    """key an explicit pose (degrees, relative to the rest pose for legs: {'fl': (a, b, c), ...}); spine = (roll, pitch) deg"""
+    R = math.radians
+    for k, v in (legs or {}).items():
+        r = info['rest'][k]
+        for o, rr, d in zip(info['legs'][k], r, v): _kp(o, 'rotation_euler', f, (0, rr + R(d), 0))
+    if spine is not None: _kp(info['body'], 'rotation_euler', f, (R(spine[0]), R(spine[1]), 0))
+    if spine_z is not None: _kp(info['body'], 'location', f, (0, 0, spine_z))
+    if neck is not None: _kp(info['neck'], 'rotation_euler', f, (0, R(neck[0]), R(neck[1])))
+    if head is not None: _kp(info['head'], 'rotation_euler', f, (0, R(head[0]), R(head[1])))
+    if jaw is not None: _kp(info['jaw'], 'rotation_euler', f, (0, R(jaw), 0))
+    if tail is not None:
+        for k, e in enumerate(info['tail']):
+            rx, ry, rz = info['tail_rest'][k]; _kp(e, 'rotation_euler', f, (rx, ry + R(tail[k] if k < len(tail) else 0), rz))
