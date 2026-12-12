@@ -1,3 +1,4 @@
 format: what-if
 topic: What if the Moon were twice as close? (looks 2x wide, 4x bright; tide-raising force ~1/d^3 = 8x (NOAA, Comins/Live Science); sea surges past high-tide line, islands underwater much of the day (Comins); flexes rock, might trigger more quakes/eruptions (Scarlett, QMUL); Io most volcanic world, tidal squeezing (NASA); twist: Moon really was closer, 1.4 Gya day just over 18 h (Meyers & Malinverno 2018, UW-Madison/ScienceDaily); drifting away 3.82 cm/yr ~ fingernail growth; loops)
 status: made 2026-12-12; video videos/2026-12-13-what-if-the-moon-were-twice-as-close.mp4 (48.6 s)
+scheduled: Metricool 2026-12-13 16:00 America/New_York (YouTube + Instagram), https://app.metricool.com/planner/calendar?blogId=8192121&openWithPostUuid=-8403585101966587778
