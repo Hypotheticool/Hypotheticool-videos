@@ -1,0 +1,1 @@
+{"frames": 110, "overlays": [{"type": "label", "text": "TODAY", "color": [190, 225, 255], "pos": [0.5, 0.3], "from": 0.1, "to": 1.0}, {"type": "badge", "value": "2\u00d7", "unit": "wider", "pos": [0.5, 0.28], "from": 1.0, "to": 2.0}, {"type": "badge", "value": "4\u00d7", "unit": "brighter", "pos": [0.5, 0.28], "from": 2.1}]}

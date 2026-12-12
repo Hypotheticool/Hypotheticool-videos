@@ -425,8 +425,8 @@ to_coll(new_objs(before), C_HARB)
 C_VOLC = coll('volcano'); before = set(o.name for o in bpy.data.objects)
 VX, VY = -5200, 2600
 bpy.ops.mesh.primitive_cone_add(vertices=128, radius1=2600, radius2=180, depth=1300, location=(VX, VY, 600)); vc = bpy.context.object
-vc.data.materials.append(kit.mat_pbr('rock')); sb = vc.modifiers.new('s', 'SUBSURF'); sb.levels = 3; sb.render_levels = 3
-vd = vc.modifiers.new('d', 'DISPLACE'); txv = bpy.data.textures.new('volc', 'CLOUDS'); txv.noise_scale = 300; vd.texture = txv; vd.strength = 90
+vc.data.materials.append(kit.mat_pbr('rock'))
+vd = vc.modifiers.new('d', 'DISPLACE'); txv = bpy.data.textures.new('volc', 'CLOUDS'); txv.noise_scale = 300; vd.texture = txv; vd.strength = 40
 LAVA = kit.mat_emit('lava', (1, .32, .05), 0.0); LAVA_N = [n for n in LAVA.node_tree.nodes if n.type == 'EMISSION'][0]
 for k in range(5):   # lava rivers down the flank
     a = math.radians(-160 + k * 22); pts = []
@@ -436,7 +436,7 @@ for k in range(5):   # lava rivers down the flank
     for p_, c_ in zip(s_.points, pts): p_.co = (*c_, 1)
     cu.bevel_depth = 26 - k * 3; lv = kit.link(bpy.data.objects.new('lava', cu)); lv.data.materials.append(LAVA)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=170, location=(VX, VY, 1250)); cr_ = bpy.context.object; cr_.scale = (1, 1, .35); cr_.data.materials.append(LAVA)
-ASH = kit.volume_cloud((VX, VY, 2600), (1400, 1400, 1600), .22, kind='smoke', seed=3)
+ASH = kit.volume_cloud((VX, VY, 2600), (1400, 1400, 1600), .16, color=(.42, .4, .4), kind='smoke', seed=3)
 VLIGHT = kit.link(bpy.data.objects.new('vlight', bpy.data.lights.new('vl', 'POINT'))); VLIGHT.location = (VX, VY, 1500); VLIGHT.data.color = (1, .4, .1); VLIGHT.data.energy = 0; VLIGHT.data.shadow_soft_size = 200
 EJECTA = speck_cloud(500, (300, 300, 500), 9, 'ejecta', (1, .45, .1), 30); EJECTA.location = (VX, VY, 1900)
 to_coll(new_objs(before), C_VOLC)
@@ -512,7 +512,7 @@ bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 2.4)); hb_ = bpy.context
 bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=4.3, depth=2.6, location=(0, 0, 6.1), rotation=(0, 0, math.pi / 4)); bpy.context.object.parent = CHOUSE; bpy.context.object.data.materials.append(M('chr', (.2, .12, .1), .75))
 for wx in (-1.3, 1.3):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(wx, -2.52, 2.8)); w_ = bpy.context.object; w_.scale = (1, .05, 1.1); w_.parent = CHOUSE; w_.data.materials.append(WINM)
-NORA_C, NCP = kit.character('nora', (CX0 - 2.0, -3.0, 0), 1.65); ride(NORA_C, 15)
+NORA_C, NCP = kit.character('nora', (CX0 - 1.0, -4.5, 0), 1.65); ride(NORA_C, 15)
 TREE_C = kit.link(bpy.data.objects.new('ctree', None)); TREE_C.location = (CX0 - 9, 3, 0); ride(TREE_C, 7)
 bpy.ops.mesh.primitive_cylinder_add(radius=.25, depth=3.5, location=(0, 0, 1.75)); bpy.context.object.parent = TREE_C; bpy.context.object.data.materials.append(BARK)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=2.2, location=(0, 0, 4.6)); bpy.context.object.parent = TREE_C; bpy.context.object.data.materials.append(LEAF)
@@ -590,8 +590,8 @@ nt.links.new(crs.outputs[0], bsdf(STROM).inputs['Base Color'])
 MAT_G = M('mat_green', (.12, .2, .08), .6)
 rs_ = random.Random(14)
 for k in range(46):
-    x = AX + rs_.uniform(-5, 70); y = rs_.uniform(-40, 40); s = rs_.uniform(.5, 1.6)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=16, location=(x, y, .05)); st_ = bpy.context.object; st_.scale = (s, s * rs_.uniform(.8, 1.2), s * .65)
+    x = AX + rs_.uniform(-12, 40); y = rs_.uniform(-20, 40); s = rs_.uniform(.5, 1.6)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=16, location=(x, y, .25)); st_ = bpy.context.object; st_.scale = (s, s * rs_.uniform(.8, 1.2), s * .65)
     st_.data.materials.append(STROM if k % 3 else MAT_G); kit.smooth(st_, 0)
 to_coll(new_objs(before), C_ANC)
 ANC_FOAM = None
@@ -721,10 +721,10 @@ def s5b(f0, f1):   # low over the water: only palm tops and the hut roof left
     camk(f0, (IX + 34, -26, 5.2), (IX + 4, -2, 5), 24); camk(f1, (IX + 30, -22, 5.6), (IX + 4, -2, 5.2), 24); handheld(f0, f1, .003)
 @shot('6a', 6, -XF, T(6), 'cut')
 def s6a(f0, f1):   # cutaway diagram: the ground under Nora heaves in a slow wave (exaggerated)
-    sc.world = W['cut']; set_sun(sun_dir(4, 180), .6, (1, .6, .55)); sky_moon(2.0, 9, 25, bright=4.0); MOONLAMP.data.energy = 2.0
+    sc.world = W['cut']; set_sun(sun_dir(28, 40), 2.6, (1, .78, .6)); sky_moon(2.0, 9, 25, bright=4.0); MOONLAMP.data.energy = 1.0
     kit.set_expr(NCP, f0 + 8, 'worried'); NORA_C.rotation_euler = (0, 0, math.radians(-100))
     for k_, f in enumerate(range(f0, f1, 5)): key(NORA_C, 'rotation_euler', f, (math.radians(3 * (-1) ** k_), 0, math.radians(-100)))
-    camk(f0, (CX0 + 5, -24, -1), (CX0, 0, -3.5), 24); camk(f1, (CX0 - 4, -23, .5), (CX0, 0, -3), 24); handheld(f0, f1, .002)
+    camk(f0, (CX0 + 3, -17, -.5), (CX0 + .5, 0, -3.2), 26); camk(f1, (CX0 - 2.5, -16, .3), (CX0 + .5, 0, -2.8), 26); handheld(f0, f1, .002)
 @shot('7a', 7, -XF, 1.5, 'town')
 def s7a(f0, f1):   # quake: Leo stumbles, cars bounce, camera shakes hard
     blue_hour(); sky_moon(2.0, MEL, MAZ, bright=4.0)
@@ -770,7 +770,7 @@ def s10a(f0, f1):   # 1.4 billion years ago: a bare rocky shore, stromatolite mo
     for f, el in ((f0, 22), (f1, 2)):
         d = Vector(sun_dir(el, -30)).normalized(); SUN.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); SUN.keyframe_insert('rotation_euler', frame=f)
     SUN.data.energy = 3.2; SUN.data.color = (1, .7, .45)
-    camk(f0, (AX - 6, -2, 1.3), (AX + 60, 10, 1), 22); camk(f1, (AX - 1, 0, 1.1), (AX + 60, 8, 1.3), 24); handheld(f0, f1, .003); dof(4.0, None, 8)
+    camk(f0, (AX + 2, -24, 1.6), (AX + 10, 30, .2), 24); camk(f1, (AX + 5, -21, 1.4), (AX + 12, 30, .3), 25); handheld(f0, f1, .003); dof(4.0, None, 8)
 @shot('10b', 10, 2.6, T(10), 'ancient')
 def s10b(f0, f1):   # low over the mounds at dusk, the Moon a little bigger in the sky
     sc.world = W['ancient']; sky_moon(1.12, 5, -30, bright=2.6); ANC_SKYNODE.sun_elevation = math.radians(1.0); set_sun(sun_dir(1, -30), 2.4, (1, .55, .3))
@@ -783,8 +783,8 @@ def s11a(f0, f1):   # today: the Moon edging away along a widening orbit
 @shot('11b', 11, 2.4, T(11), 'town')
 def s11b(f0, f1):   # back on the promenade, the Moon (today's size) over the harbor; Mia watches
     blue_hour(); sky_moon(1.0, MEL, MAZ, bright=1.2)
-    place(MIA, (-62, -1.8, 0), 200); look_up(MP, f0, f1, -6, f_turn=f0); kit.set_expr(MP, f0, 'smirk')
-    camk(f0, (-57.5, -1.4, 1.8), maim((-57.5, -1.4, 1.8), -3.0, 0), 40); camk(f1, (-58.5, -1.45, 1.75), maim((-58.5, -1.45, 1.75), -2.6, 0), 45); handheld(f0, f1, .002); dof(2.8, MIA)
+    place(MIA, (-62, -2.5, 0), 200); look_up(MP, f0, f1, -6, f_turn=f0); kit.set_expr(MP, f0, 'smirk')
+    camk(f0, (-58, -1.6, 1.7), maim((-58, -1.6, 1.7), -3.0, 0), 32); camk(f1, (-58.8, -1.6, 1.68), maim((-58.8, -1.6, 1.68), -2.6, 0), 36); handheld(f0, f1, .002); dof(2.8, MIA)
 @shot('12a', 12, -XF, T(12), 'town')
 def s12a(f0, f1):   # LOOP: the Moon grows back to twice the size and the surge starts: ends on the frame-1 composition
     blue_hour(); sky_moon(1.0, MEL, MAZ, f=f0, bright=1.2); sky_moon(2.0, MEL, MAZ, f=f1 - 6, bright=4.0)
