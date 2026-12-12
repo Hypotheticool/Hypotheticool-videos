@@ -301,6 +301,10 @@ for k, (ux, uy) in enumerate(((-6, -12), (7, -16), (-14, -22))):
 for k in range(25):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=random.uniform(.3, 1.4), location=(random.uniform(-60, 60), random.uniform(-44, -30), .4)); rk = bpy.context.object
     rk.scale = (1, random.uniform(.6, 1.3), random.uniform(.4, .8)); rk.data.materials.append(kit.mat_pbr('rock'))
+WRACK = M('wrack', (.04, .07, .03), .7); rw = random.Random(31)
+for k in range(260):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(rw.uniform(-40, 40), -31 + rw.gauss(0, .35), .06)); wk = bpy.context.object
+    wk.scale = (rw.uniform(.3, 1.2), rw.uniform(.08, .3), .05); wk.rotation_euler = (0, 0, rw.uniform(0, 3.14)); wk.data.materials.append(WRACK)
 BEACH_OBJS = new_objs(before)
 NORA_B, NBP = kit.character('nora', (0, 0, .3), 1.65)
 to_coll(BEACH_OBJS + [NORA_B], C_BEACH)
@@ -695,10 +699,10 @@ def s3b(f0, f1):   # close on Earth: the water pulled into a bulge toward the Mo
     camk(f0, (1.0, -7.4, -.6), (.4, 0, 1.2), 30); camk(f1, (2.6, -6.8, -.4), (.4, 0, 1.2), 30); handheld(f0, f1, .002)
 @shot('4a', 4, -XF, 2.3, 'beach')
 def s4a(f0, f1):   # the beach: the sea runs far up past today's high-tide line (a line of seaweed), Nora backs away
-    sc.world = W['blue']; set_sun(sun_dir(4, 180), .35, (1, .55, .55)); sky_moon(2.0, 5, -88, bright=4.0); MOONLAMP.data.energy = 1.2
-    key(sea, 'location', f0, Vector((0, -1045, .15))); key(sea, 'location', f1, Vector((0, -1012, .3))); key(fo, 'location', f0, Vector((0, -46, .2))); key(fo, 'location', f1, Vector((0, -13, .34)))
-    place(NORA_B, (-3, -26, .3), 0); walk(NORA_B, NBP, f0, f1, (-3, -26, .3), (-2.5, -14, .3), 90); kit.set_expr(NBP, f0, 'scared'); recoil(NBP, f0)
-    camk(f0, (1.5, -10, 1.2), (-4, -45, 1.6), 30); camk(f1, (1.2, -8.5, 1.25), (-4, -45, 1.8), 32); handheld(f0, f1, .003)
+    sc.world = W['blue']; set_sun(sun_dir(4, 180), .35, (1, .55, .55)); sky_moon(2.0, 5, -96, bright=4.0); MOONLAMP.data.energy = 2.5
+    key(sea, 'location', f0, Vector((0, -1040, .15))); key(sea, 'location', f1, Vector((0, -1016, .3))); key(fo, 'location', f0, Vector((0, -41, .2))); key(fo, 'location', f1, Vector((0, -17, .34)))
+    place(NORA_B, (-2, -27, .3), 0); walk(NORA_B, NBP, f0, f1, (-2, -27, .3), (-1.5, -18.5, .3), 90); kit.set_expr(NBP, f0, 'scared'); recoil(NBP, f0)
+    camk(f0, (1.6, -13.5, .9), (-3, -40, 1.3), 34); camk(f1, (1.4, -12.5, .95), (-3, -40, 1.4), 36); dof(4.0, NORA_B); handheld(f0, f1, .003)
 @shot('4b', 4, 2.3, T(4), 'town')
 def s4b(f0, f1):   # the water pours up the street between parked cars, lamps reflected
     blue_hour(); sky_moon(2.0, MEL, MAZ, bright=4.0)

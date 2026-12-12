@@ -8,5 +8,5 @@ To resume: copy pipeline/kit.py, compose.py, audio_prep.py, undraco.py, faces.py
   python3 /home/claude/hypotheticool-videos/pipeline/scenes/2026-12-13-what-if-the-moon-were-twice-as-close/encode_done.py   -> work/2026-12-13-what-if-the-moon-were-twice-as-close/shots/s<i>.mp4
   Restore encoded lines: ffmpeg -i work/2026-12-13-what-if-the-moon-were-twice-as-close/shots/s<i>.mp4 /home/claude/b3d/moon2/s<i>/f_%04d.png
 Then: quality gate, compose (HC_BLOOM=0.5 python3 /home/claude/b3d/compose.py <topic json> <out.mp4>), publish.
-Done shots: (none yet)
-Remaining lines: 0 1 2 3 4 5 6 7 8 9 10 11 12
+Done shots: [0, 1, 2, 3, 4, 5, 6] (encoded in work/2026-12-13-what-if-the-moon-were-twice-as-close/shots)
+Remaining lines: [7, 8, 9, 10, 11, 12] (+ re-render shot 4a: SHOTS=4a OVERWRITE=1 python3 moon2_3d.py 4)
